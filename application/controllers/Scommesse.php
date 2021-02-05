@@ -3,8 +3,6 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 
 
-
-
 class Scommesse extends CI_Controller {
 
 
@@ -106,8 +104,8 @@ foreach ($query as  $value) {
 	$ShortEvento = str_replace("[Italia / Serie B]", "[SB] ", $ShortEvento);
 	$ShortEvento = str_replace("[Spagna / Liga]", "[Liga]", $ShortEvento);
 	$ShortEvento = str_replace("[Svezia / Svezia I Div]", "[  AllSveskan ]", $ShortEvento);
-
 	$ShortEvento = str_replace("[Germania / Bundesliga]", "[Bundesliga] ", $ShortEvento);
+
 
 	$value['evento']=$ShortEvento;
 
