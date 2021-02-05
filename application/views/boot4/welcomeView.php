@@ -1,0 +1,433 @@
+<?php
+defined('BASEPATH') OR exit('No direct script access allowed');
+?>
+
+<!doctype html>
+<html lang="en">
+<head>
+  <title>SGS - Home</title>
+
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <!--fine roba mia -->
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="./libs/bootstrap/4.1.3/css/bootstrap.min.css" >
+  <!-- Optional JavaScript -->
+
+  <script src="./libs/jquery/3.5.0/jquery-3.5.0.js"></script>
+  <!-- roba mia -->
+  <link rel="stylesheet" href="./libs/jquery-ui/jquery-ui.css">
+  <script src="./libs/jquery-ui/jquery-ui.js"></script>
+
+
+  <script src="./libs/datatable/jquery.dataTables.min.js"></script>
+  <script src="./application/javascript/mio.js"></script>
+
+
+  <link rel="stylesheet" href="./libs/datatable/jquery.dataTables.min.css">
+  <!-- fine roba mia -->
+  <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+
+  <script src="./libs/popper.js/1.14.3/umd/popper.min.js" ></script>
+  <script src="./libs/bootstrap/4.1.3/js/bootstrap.min.js" ></script>
+
+  <link rel="stylesheet" href="./awesome/css/font-awesome.min.css"> 
+
+<!-- Favicons -->
+<link rel="apple-touch-icon" href="./assets/img/favicons/apple-touch-icon.png" sizes="180x180">
+<link rel="icon" href="./assets/img/favicons/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="./assets/img/favicons/favicon-16x16.png" sizes="16x16" type="image/png">
+<link rel="manifest" href="./assets/img/favicons/manifest.json">
+<link rel="mask-icon" href="./assets/img/favicons/safari-pinned-tab.svg" color="#563d7c">
+<link rel="icon" href="./assets/img/favicons/favicon.ico">
+<meta name="msapplication-config" content="./assets/img/favicons/browserconfig.xml">
+<meta name="theme-color" content="#563d7c">
+  <style>
+    .bd-placeholder-img {
+      font-size: 1.125rem;
+      text-anchor: middle;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    @media (min-width: 768px) {
+      .bd-placeholder-img-lg {
+        font-size: 3.5rem;
+      }
+    }
+  </style>
+
+
+
+  <!-- Custom styles for this template -->
+  <link href="./libs/bootstrap/jumbotron.css" rel="stylesheet">
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+    <a class="navbar-brand" href="#">Scommesse</a>
+
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarsExampleDefault" aria-controls="navbarsExampleDefault" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarsExampleDefault">
+      <ul class="navbar-nav mr-auto">
+
+        <li class="nav-item dropdown active">
+          <a class="nav-link dropdown-toggle active" href="#" id="dropdown01" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Eventi</a>
+          <div class="dropdown-menu" aria-labelledby="dropdown01">
+            <a class="dropdown-item" href="./index.php?/welcome/?filtraData=oggi">Oggi</a>
+            <a class="dropdown-item" href="./index.php?/welcome/?filtraData=domani" >Domani</a>
+            <a class="dropdown-item" href="./index.php?/welcome/?filtraData=all" >Tutti</a>
+          </div>
+        </li>
+
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="dropdown02" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Squadre</a>
+          <div class="dropdown-menu" aria-labelledby="dropdown02">
+
+            <a class="dropdown-item" href="https://www.asianodds.com/en">Analis Extra</a>
+
+
+            <a class="dropdown-item" href="./index.php?/Commenti">Commenti</a>
+            <a class="dropdown-item" href="./index.php?/Analisi" >Analisi</a>
+            <a class="dropdown-item" href="./index.php?/Squadre" >Squadre</a>
+            <a class="dropdown-item" href="./index.php?/Risultati" aria-hidden="true" > <span class="fa fa-table"></span> Risultati</a>
+
+            <a target="_blank" href=" https://www.diretta.it/calcio/inghilterra/premier-league/"  class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span> Risultati Premier League</a> 
+
+            <a target="_blank" href="https://www.diretta.it/calcio/germania/bundesliga/"  class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span> Risultati BudenLiga</a> 
+            <a target="_blank" href="https://www.diretta.it/calcio/spagna/laliga/risultati/"  class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span> Risultati Liga Spagnola</a>   
+            <a target="svenska" href="https://www.diretta.it/calcio/svezia/allsvenskan/risultati/"  class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span> Risultati Svezia</a>   
+            <a target="_blank"  href="https://www.diretta.it/calcio/austria/tipico-bundesliga/classifiche/?t=foCMES4l&ts=OCEZ9kid" class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span>Austria Bundensliga</a>           
+
+
+            <a target="_blank"  href="https://www.diretta.it/calcio/francia/ligue-1/" class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span>Risultati Francia liga1 </a>           
+
+            <a  class="dropdown-item " href="https://www.diretta.it/serie-b/risultati/" aria-hidden="true" ><span class="fa fa-table"></span> Risultati Serie B</a>
+            <a  class="dropdown-item " href="https://www.diretta.it/squadra/crotone/d8H0SxkJ/classifiche/" aria-hidden="true" ><span class="fa fa-table"></span> Risultati Serie B 19/20</a>
+
+
+
+            <a  target="seriaa" class="dropdown-item" href="https://www.diretta.it/serie-a/risultati/" aria-hidden="true" ><span class="fa fa-table"></span> Risultati Serie A</a>   
+            <a target="germania" class="dropdown-item " href="https://www.diretta.it/calcio/germania/bundesliga/"  aria-hidden="true" > <span class="fa fa-table"></span> Risultati BudenLiga</a>   
+          </div>
+        </li>
+
+        <li class="nav-item">  </li>
+
+        <li class="nav-item">
+          <a target="_dati" class="nav-link" href="./index.php?/welcome/formPdf" >In.to Dati</a>
+        </li>
+        <li class="nav-item">
+          <a target="_risultati" class="nav-link" href="./index.php?/welcome/risInsert">&nbsp;In.to Risultati</a>
+        </li>
+
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="dropdown02" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="fa fa-credit-card"></span> Scommesse</a>
+          <div class="dropdown-menu" aria-labelledby="dropdown02">
+              <a class="dropdown-item" href="./index.php?/scommesse/?like=scommesse&limit=15" >Tutti 15</a>
+            <a class="dropdown-item" href="./index.php?/scommesse/?like=scommesse&limit=30" >Tutti 30</a>
+          </div>
+        </li>
+
+
+
+        <li class="nav-item">
+          <a class="nav-link "  href="./index.php?/welcome/BilanciamentoRiscio"><span class="fa fa-balance-scale"></span> Bilanciamento</a>
+        </li>
+
+        <li class="nav-item ">
+          <a class="nav-link  " href="./index.php?/welcome/tools"><span class="fa fa-wrench" aria-hidden="true" ></span> Strumenti</a>
+        </li>    
+
+      </ul>
+      <form class="form-inline my-2 my-lg-0">
+        <input id="SearchTeamDataSquadra" class="form-control mr-sm-2" type="text" placeholder="Cerca Squadra" aria-label="Search">
+        <button id="SearchTeamData"   class="btn btn-outline-success my-2 my-sm-0" type="submit">Search</button>
+      </form>
+    </div>
+  </nav>
+
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item active">Home</li>
+  </ol>
+<h4>Statistiche partite</h4>
+<h5>Numero di eventi  registrati:
+<span class="badge badge-pill bg-light align-text-bottom"><?php echo $totelementi; ?></span>
+/ Eventi futuri: <span class="badge badge-pill bg-light align-text-bottom"><?php echo $tot_futuri; ?> </span>
+</h5>
+<div class="memoText">
+  <span class="fa fa-chart-line"></span> <GraficButton>Grafico</GraficButton> <br>
+  <a href="./index.php?/commenti/new" target="_blank">Nuova Nota</a>
+  <span id="pulisciUltimiScontri" class="fa fa-trash">clean</span>
+  <input type="text" id="UltimiScontri" value="Juventus - Roma">
+</div>
+<div align="right">
+  <button type="button" id="ModalWindow" class="btn btn-info"><i class="fa fa-calendar fa-lg" aria-hidden="true"></i>&nbsp;Eventi prossimi giorni </button>
+  <button type="button"  id="ModalWindow0" class="btn btn-info"><i class="fa fa-bars fa-lg" aria-hidden="true"></i>&nbsp;Lista Squadre forti</button>
+  <br>
+  <br>
+</div>
+
+<div class="col-md-12">
+  <h4>Questa è la visualizzazione per eventi  :<u> <?php echo $VistaNome; ?></u></h4>
+
+  <h4>I  dati riguardano una vincita per  <?php echo $TotaleVincita; ?></h4>
+  <br>
+  <a class="btn btn-primary" href="index.php?/welcome/?filtraData=oggi">Eventi di oggi</a>/
+  <a class="btn btn-primary" href="index.php?/welcome/?filtraData=domani">Eventi di  domani</a>/
+  <a class="btn btn-primary" href="index.php?/welcome/?filtraData=all">Tutti gli eventi</a>/
+  <a class="btn btn-primary" href="index.php?/welcome/?filtraData=ieri">Eventi di ieri</a>/
+  <div class="col-auto">
+    <div class="form-check mb-2">
+      <input class="form-check-input" type="checkbox" id="autoSizingCheck">
+      <label class="form-check-label" for="autoSizingCheck">
+        Abilita la modifica dei dati.
+      </label>
+    </div>
+    <span>
+      <p>Ogni giorno vengono giocate decine e centinaia di partite, concentrati sull'oggi, ma domani ce ne sono anche di  pi&uacuto  , non giocare dopo che sei stanco perchè non riesci a valutare corretamente le partite
+      , questo mitico sofwre ti da una mano in questo senso</p>
+      <p>Il sistema è contro di te rubagli vincendo 2 euro (rosica rosica) che una mega vincita. 20 euro tutti i giorni dono 30 x 20 600 euro al mese .</p>
+      <p>Il software è creato anzi di da indicazioni senza sbagliare   sulle partite, più indicate togliendo di mezzo quello che non lo sono e indicando anche delle mix per poter vincere. Ricorda che un 1.90   è troppo rischioso .
+      </p>
+    </span>
+    Squadre che hai scelto :<?php echo $SquadreScelte; ?>
+  </div>
+</div>
+<main role="main">
+  <!-- Main jumbotron for a primary marketing message or call to action -->
+  <div class="">
+    <!-- Example row of columns -->
+    <div >
+      <div class="col-md-12">
+        <h4><?php echo $quote125testo; ?></h4>
+        <p> Sono delle squadre che hanno  buona possibilita di vittoria. Di solito hanno tendenza  alla vittoria. </p>
+        <?php echo $quote125; ?>
+      </div>
+    </div>
+    <hr>
+    </div> <!-- /container -->
+    <div class="">
+      <!-- Example row of columns -->
+      <div >
+        <div class="col-md-12">
+          <h3>Scegli tra i seguenti gol gol</h3>
+          <p> Gol gol vincite  , attenzione 1 2 x sono disabilitati solo gol e non goal  </p>
+          <?php echo $VinciteGG; ?>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3><?php echo $MassiMoVantaggioTesto; ?></h3>  Massimo vantaggio
+      <?php echo $MassiMoVantaggio; ?>
+    </div>
+  </main>
+  <br>
+  <br>
+  <div id="tabs">
+    <ul>
+      <li><a href="#tabs-1">Punti per 5 </a></li>
+      <li><a href="#tabs-2"><i class="fa fa-heart " aria-hidden="true"></i> &nbsp;SuperVittoria</a></li>
+      <li><a href="#tabs-3">Quote175</a></li>
+      <li><a href="#tabs-5">Prossimi venturi over 10</a></li>
+      <li><a href="#tabs-6">Squadre Forti</a></li>
+      <li><a href="#tabs-7">Squadre Deboli </a></li>
+      <li><a href="#tabs-8">Squadre Gol</a></li>
+      <li><a href="#tabs-9">Squadre Minority</a></li>
+    </ul>
+    <div id="tabs-2">
+      <div>
+        <h3>SuperVittoria</h3>
+        <h4>Sono le squadre che hanno il valore di inferiore a 1.7: <br>
+        <?php echo $superVittoriaTesto; ?></h4>
+        <?php echo $superVittoria; ?>
+      </div>
+    </div>
+    <div id="tabs-3">  <!-- primo tab dei tabs -->
+    <div>
+      <h4><?php echo $quote175testo; ?></h4>
+      <?php echo $quote175; ?>
+    </div>
+  </div>
+  <div id="tabs-1">
+    <div>
+      <h4>Migliore scommessa per 5 punti </h4>
+      <h4>Sono una serie di elementi che danno 5 punti. Calcolando la probabilita bassa</h4>
+      <?php echo $BestSegno1; ?>
+    </div>
+  </div>
+  <div id="tabs-5">
+    <div>
+      <h4>Eventi prossimi venturi</h4>
+      <h4> <?php echo $a_testo; ?> </h4>
+      <?php echo $a; ?>
+    </div>
+  </div>
+  <div id="tabs-6">
+    <div>
+      <h3>Squadre Forti </h3>
+      <div class="evidenzia">Strong team una selezioni di squadre che per me sono forti <br>
+        <ul>
+          <li>Graz</li>
+          <li>Barcellona </li>
+          <li>Real Madrid</li>
+        </ul>
+        <p>Ogni tanto dovresti andare a ricontrollore la situazione se ci sono stati capolgimenti di situazione, ovviamente
+          puoi verificare lo stato con le finestre di dialogo che riportano alla squadra e alla sua situazione
+          che quindi hanno facilita di vincita  sono il top a volte le
+        quote sono basse, ma andare sul sicuro !! </p>
+      </div>
+      <div id="ModalWindow1" >Lista Squadre forti</div>
+      <h4> <?php echo $SqudreFortiTesto; ?> </h4>
+      <?php echo $SelectVincente; ?>
+      <?php echo $SqudreForti; ?>
+    </div>
+  </div>
+  <div id="tabs-7">
+    <div>
+      <h4> <?php echo $SquadreDeboliTesto; ?> </h4>
+      <div id="ModalWindow2" >Lista Squadre forti</div>
+      <?php echo $SelectPerdente; ?>
+      <?php echo $SquadreDeboli; ?>
+    </div>
+  </div>
+  <div id="tabs-8">
+    <div>
+      <h4> Analisi  Gol </h4>
+      <div id="ModalWindow2" >Lista Squadre gol gol </div>
+      <?php echo $VinciteGG; ?>
+    </div>
+  </div>
+  <div id="tabs-9">
+    <div>
+      <h4> Analisi Minority  Report </h4>
+      <div id="ModalWindow2" >Lista squadre che hanno una voce 1 x 2 o gg o nc  minore di  1.5 </div>
+      <?php echo $squadreNogol; ?>
+    </div>
+  </div>
+  </div>  <!-- ultimo tab dei  tabs -->
+  <!-- Dialog Forti debogli -->
+  <div id="commento"  title="Tuo commento personale">
+    <form  id="FormCommenti" >
+      <input type="hidden" id="idanalisi" name="idanalisi" value="" >
+      <div class="form-group row">
+        <div class="col-sm-10">
+          <input type="hidden" class="form-control"  id="commentoid" name="id" >
+        </div>
+      </div>
+      <div class="form-group row">
+        <label for="commentoTesto" class="col-sm-2 col-form-label">Commento</label>
+        <div class="col-sm-10"> <input type="text" id="commentoTesto" value="" name="commento" class="form-control"></div>
+      </div>
+      <div class="form-group row">
+        <label for="inputEmail3" class="col-sm-2 col-form-label">Valore</label>
+        <div class="col-sm-10"><input type="number" placeholder="" id="commentovaloreTesto" name="valore" class="form-control"></div>
+      </div>
+      <div class="form-group row">
+        <label for="inputEmail3" class="col-sm-2 col-form-label">Match</label>
+        <div class="col-sm-10"> <input type="text" id="commentodireta" name="CmtDirettaLnk" placeholder="Linkdiretta.itxx" class="form-control" > </div>
+        <a id="commentodiretaLink"  href="" target="_blank"><i class="fa fa-anchor" aria-hidden="true"></i>link  </a>
+      </div>
+      <div class="form-group row">
+        <label for="inputEmail3" class="col-sm-2 col-form-label">Segno</label>
+        <div class="col-sm-10"><input type="text"  placeholder="" id="segno" name="segno" class="form-control"></div>
+      </div>
+      <div class="form-group row">
+        <label for="inputEmail3" class="col-sm-2 col-form-label">Val squ1</label>
+        <div class="col-sm-10"><input type="text" placeholder="" id="squadra1" name="squadra1" class="form-control"></div>
+      </div>
+      <div class="form-group row">
+        <label for="inputEmail3" class="col-sm-2 col-form-label">val sq2</label>
+        <div class="col-sm-10"><input type="text" placeholder="" id="squadra2" name="squadra2" class="form-control"></div>
+      </div>
+      <button id="CancellaComment" mk="" >Elimina Nota</button>
+      <input type="button" id="btn_submit" value="Aggiorna">
+      <div id="divAlert"  class="alert alert-danger" >
+        <strong>Danger!</strong> <span id="divAlertTxt">comment xxx cancellato</span> .
+      </div>
+    </form>
+  </div>
+  <!-- Dialog Eventi -->
+  <div id="Eventi"  title="Eventi prossimi">
+    <form method="post" action="index.php?/Welcome/">
+      <p>Date: yyyymmdd per il Db     <input type="text"  id="EventoData" name="days" value="" > </p>
+      <input type="submit" value="esegui">
+    </form>
+    <div>
+      <h3>Eventi nella data di    <?php echo $eventiGiorni; ?>.</h3>
+      <h4>  numero di eventi per oggi   <?php echo $eventiNumero; ?> </h4>
+      <?php echo $eventiOggi; ?>
+    </div>
+  </div>
+  <!-- Dialog Forti debogli -->
+  <div id="FortiDeboli"  title="Lista Squadri Forti e deboli">
+    <a href="index.php?/Squadre"> <button><i class="fa fa-plus-circle" aria-hidden="true"></i> Aggiungi</button></a>
+    <?php echo $squadreForti; ?>
+  </div>
+  <div id="GraficoChartjs"  title="Grafico">
+    <div style="width:60%">
+      <canvas id="canvas"></canvas>
+    </div>
+    <div id="MenuLaterale">doppio Click per eseguire<br>
+      <button id="addDataset">Aggiungi Squadra</button>
+      <button id="removeDataset">Rimuovi Squadra</button>
+      <button id="addData">Aggiungi Campi </button>
+      <button id="removeData">Rimuovi Campi</button>
+      <input  id="htmlSqA" value="Lazio" type="text" >
+      <input id="htmlSqB" value="Roma" type="text">
+      <input  id="htmlSqC" value="Atalanta" type="text">
+      <input id="htmlSqD" value="Atalanta" type="text">
+    </div>
+  </div>
+  <div class="disponi" >
+    <img width="100px" height="100px" src="./image/Raseone_Horseshoe.png" >
+    <img width="100px" height="100px" src="./image/horseshoe-symbol-label-good-luck-600w-721707436.webp ">
+    <img width="100px" height="100px" src="./image/little-cat-vector.webp" >
+    <img width="180px" height="209px" src="./image/locandina.jpg" >
+  </div>
+  <!-- Dialog history success -->
+  <div id="ReportEventi"  title="Risultato:" >
+  <span class="alert alert-success" role="alert" id="ReportEventiRest" >     ssssss </span >
+</div>
+<!-- Dialog history team -->
+<div id="HistoryTeam" title="Storico:"  >
+<table id="TableRisutatiTeam" ></table>
+</div>
+<link rel="stylesheet" type="text/css" href="css.css">
+<footer class="container">
+<p>&copy; Michael Lambertz 2017-2021</p>
+<p class="footer">Page rendered in <strong>{elapsed_time}</strong> seconds. <?php echo  (ENVIRONMENT === 'development') ?  'CodeIgniter Version <strong>' . CI_VERSION . '</strong>' : '' ?></p>
+</footer>
+</body>
+<script>
+$( function() {
+$( "#tabs" ).tabs();
+$( "#dialog-confirm" ).dialog({
+resizable: false,
+autoOpen: false,
+height: "auto",
+width: 400,
+modal: true,
+buttons: {
+"Delete all items": function() {
+$( this ).dialog( "close" );
+},
+Cancel: function() {
+$( this ).dialog( "close" );
+}
+}
+});
+});
+</script>
+<script src="./application/javascript/Chartjs/chart.min.js"></script>
+<script src="./application/javascript/Chartjs/utils.js"></script>
+<script src="./application/javascript/grafico.js"></script>
+</html>

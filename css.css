@@ -1,0 +1,515 @@
+p.footer {
+text-align: right;
+font-size: 11px;
+border-top: 1px solid #D0D0D0;
+line-height: 32px;
+padding: 0 10px 0 10px;
+margin: 20px 0 0 0;
+}
+
+
+todo {
+
+background-color: red
+font-size:25;
+}
+
+/* classe per licona  edit di fa awesome */
+.cancella {
+color: black ;
+}
+.edit {
+color: green ;
+
+}
+
+/* classe per licona  edit di fa awesome */
+.cancella{
+
+color:red ;
+}
+
+
+
+thead {
+background: black;
+color: white;
+}
+
+
+
+
+
+
+
+.evidenzia {
+background: #e9e9e9;
+/* font-family: comic; */
+color: black;
+width: auto;
+border: red;
+border: ;
+padding: 14px;
+/* margin-left: 10px; */
+font-size: 15px;
+}
+
+
+
+.evi {
+background:#F9F609;
+/*background: #72ff00; */
+color: black;
+
+}
+
+.evi1 {
+background:#72ff00;
+/*background: #72ff00; */
+color: black;
+
+}
+
+.evi2 {
+background:#448AF4;
+/*background: #72ff00; */
+color: black;
+
+}
+
+.evi3 {
+background:#F44444;
+/*background: #72ff00; */
+color: black;
+
+}
+.evi4 {
+background:#09E0F9;
+/*background: #72ff00; */
+color: black;
+
+}
+.evi7 {
+background: red;
+color: white;
+
+}
+
+.evi10 {
+background:#2DC307;
+color: white;
+
+}
+
+
+
+#NoGolSbagliato {
+background:red ;
+/*background: #72ff00; */
+color: black;
+
+}
+
+#NoGolGiusto {
+background:green;
+/*background: #72ff00; */
+color: black;
+
+}
+
+.vittoria {
+
+color: white;
+background: #106500e6;
+width: 23px;
+
+
+}
+.perdita {
+
+background: red ;
+
+
+}
+
+
+
+
+textarea {
+  font-size: small;
+}
+
+
+.zero {
+  background-color: #e6eef7;
+}
+
+.evidenziaSquadra {
+  text-decoration: underline;
+}
+
+.wld {
+  display: flex;
+  flex-flow: column nowrap;
+  cursor: pointer;
+  justify-self: center;
+  align-items: center;
+  align-self: center;
+  color: #fff;
+  width: 18px;
+  height: 18px;
+  margin-right: 2px;
+  background-repeat: no-repeat;
+  border-radius: 2px;
+  overflow: hidden;
+  text-align: center;
+  line-height: 18px;
+  position: relative;
+}
+
+
+
+.calendar strong {
+font-weight: 700;
+color: red;
+}
+
+.evi {
+background:#F9F609;
+/*background: #72ff00; */
+color: black;
+
+}
+
+
+
+
+
+.evi1 {
+background:#00ff00;
+/*background: #72ff00; */
+color: black;
+
+}
+.evi3 {
+background:#448AF4;
+/*background: #72ff00; */
+
+}
+.evi6 {
+background:#F44444;
+/*background: #72ff00; */
+color: black;
+
+}
+.evi4 {
+background:#09E0F9;
+/*background: #72ff00; */
+color: black;
+
+}
+
+.evi5 {
+  color: #242424;
+  background-color: #3bb;
+}
+
+.evi2 {
+  background: #2DC307;
+  box-shadow: 2px,2px,2px,aliceblue;
+  background-color: #03a415c7;
+  /* color: #000; */
+  /* background-color: black; */
+  border-color: #f40909;
+  border-width: auto;
+  border-radius: 4px;
+  padding: 4px;
+  align-content: ;
+  border-width: medium;
+  box-shadow: 5px 5px 5px hsla(143.5, 100%, 50%, 0.8);
+  width: 193px;
+  border-width: 24px;
+  text-align: center;
+}
+
+.evi7 {
+background:#fff000;
+
+}
+
+.eviAi {
+  background-color: #ffd700c7;
+  color: #000;
+  /* background-color: black; */
+  border-color: #f40909;
+  /* border-width: auto; */
+  border-radius: 4px;
+  padding: 4px;
+  align-content: ;
+  border-width: medium;
+  box-shadow: 5px 5px 5px hsla(0, 100%, 50%, 0.8);
+  /* width: 193px; */
+  border-width: 24px;
+  text-align: center;
+}
+.red{
+background: #31708f;
+text-align: center;
+color: white;
+}
+#NoGolSbagliato {
+background:red ;
+/*background: #72ff00; */
+color: black;
+
+}
+#NoGolGiusto {
+background:green;
+/*background: #72ff00; */
+color: black;
+
+}
+.vittoria {
+
+color: white;
+background: #106500e6;
+width: 23px;
+
+
+}
+.perdita {
+
+background-color: rgb(210, 0, 0);
+background-image: none;
+background-repeat: repeat;
+background-attachment: scroll;
+background-clip: border-box;
+background-origin: padding-box;
+background-position-x: 0%;
+background-position-y: 0%;
+background-size: auto auto;
+width: 23px;
+color: white;
+
+}
+
+
+.evi7 {
+  background: #ff0000d1;
+  color: white;
+  /* background-color: black; */
+  border-color: black;
+  border-width: 2px;
+  border-radius: 4px;
+  padding: 2px;
+}
+
+
+#MenuLaterale {
+  position: absolute;
+  width: 349px;
+  background: #cacaca;
+  height: 50%;
+  left: 527px;
+  top: 4px;
+
+
+
+  background-color: rgba(0, 0, 0, 0.18);
+  border-radius: 10px 10px 0 0;
+  border-right: 1px solid rgba(2, 2, 2, 0.28);
+  border-left: 1px solid rgba(2, 2, 2, 0.28);
+  border-top: 1px solid rgba(250, 250, 250, 0.27);
+  box-shadow: rgba(255,255,255,0.3) 0 1px 0, rgba(0,0,0,0.3) 0 -1px 0;
+  box-shadow: 0 0 5px rgba(1, 1, 1, 0.7);
+
+}
+
+.edit {
+  padding: 6px;
+  border-top: 10px;
+}
+
+span.green {
+  background: green;
+  color: white;
+  width: 100%;
+  /* padding: 3px; */
+}
+
+span.red {
+  background: red;
+  color: white;
+  width: 100%;
+  /* padding: 3px; */
+}
+
+
+
+span.yellow {
+  background: #c4c429;
+}
+
+.vittoria {
+  color: #2cbd10e6;
+  background: #2cbd10e6;
+  width: 23px;
+  font-size: large;
+  padding: 2px;
+}
+.perdita {
+  color: red;
+  background: #ff0000;
+  width: 23px;
+  font-size: large;
+  padding: 2px;
+}
+
+
+.memoText {
+  background: #9f9f9f;
+  width: 215px;
+  height: 92px;
+  border-radius: 4px;
+  border-color: black;
+  position: fixed;
+  border: 1px solid #bfbfbf;
+  box-shadow: 5px 5px 5px hsla(0, 0%, 26.6667%, 0.8);
+  background: linear-gradient(70deg, #0227921a 0%, #afe2ed 100%);
+  right: 10px;
+  z-index: 30;
+  top: 600px;
+}
+
+.TotaleVincita {
+  text-decoration: none;
+  font: 15px 'Arial';
+  background-color: #b01c20;
+  border-radius: 7px;
+  color: #353535;
+  padding: 1%;
+  float: right;
+  background: linear-gradient(70deg, #0227921a 0%, #afe2ed 100%);
+  margin-top: 2px;
+  box-shadow: 5px 5px 5px hsla(0, 0%, 26.6667%, 0.8);
+  text-shadow: 0px 1px black;
+  border: 1px solid #bfbfbf;
+}
+
+.evidenziaVincita {
+  color: #008000c7;
+}
+
+.evidenziaV {
+  
+color: lightblue;
+width: 200px;
+}
+
+
+::selection {
+  background-color: #FDCA02;
+  color: #090909;
+}
+
+
+.red {
+  background: #082271;
+  color: #e8dfdf;
+}
+
+.EvidenziaScelte {
+  background: #f5fd00d6;
+  color: #060000;
+}
+
+
+.lightgrey {
+  font-family: 'Alef', sans-serif;
+  background-color: lightgray;
+  font-size: 14px;
+  /* padding: 26px; */
+  height: 29px;
+}
+
+
+.white {
+  font-family: 'Alef', sans-serif;
+  font-size: 14px;
+    height: 29px;
+
+}
+
+.evidenzia {
+  background: #e9e9e9;
+  /* font-family: comic; */
+  color: black;
+  width: auto;
+  border: red;
+  border: ;
+  padding: 14px;
+  /* margin-left: 10px; */
+  font-size: 15px;
+}
+
+
+.red {
+  font-size: 14px;
+  letter-spacing: -0.006em;
+  font-weight: 500;
+  font-family: Alef;
+}
+
+p.footer {
+  text-align: right;
+  font-size: 11px;
+  border-top: 1px solid #D0D0D0;
+  line-height: 32px;
+  padding: 0 10px 0 10px;
+  margin: 20px 0 0 0;
+}
+
+#container {
+
+  color: #333333;
+  margin: 10px;
+  border: 1px solid #D0D0D0;
+  box-shadow: 0 0 8px #D0D0D0;
+}
+
+.evi {
+  background: #FFFF00;
+  /* background: #72ff00; */
+  color: black;
+}
+
+#NoGolSbagliato {
+  background:red ;
+  /*background: #72ff00; */
+  color: black;
+
+}
+#NoGolGiusto {
+  background:green;
+  /*background: #72ff00; */
+  color: black;
+
+}
+
+
+
+
+
+.calendar {
+  float: right;
+  /* z-index: 10; */
+  background-color: white;
+  border: 2px solid #D0D0D0;
+  margin-top: 0;
+  position: absolute;
+  right: 10%;
+  padding: 9px;
+  top: 164px;
+}
+
+

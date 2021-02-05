@@ -1,0 +1,467 @@
+01 February 2021 (Monday) 10:03
+
+
+
+
+scommesse vinte
+https://onedrive.live.com/redir?resid=EF01CA831A273FF0%213423&page=Edit&wd=target%28muro%20del%20pianto.one%7C67b92acf-98e8-4d4d-94b0-4bb0bc3a4a54%2F%29&wdorigin=717
+
+
+
+
+
+
+aaa
+
+
+Because i search a lot 4 this:
+
+The following should be escaped if you are trying to match that character
+
+\ ^ . $ | ( ) [ ]
+* + ? { } ,
+
+Special Character Definitions
+\ Quote the next metacharacter
+^ Match the beginning of the line
+. Match any character (except newline)
+$ Match the end of the line (or before newline at the end)
+| Alternation
+() Grouping
+[] Character class
+* Match 0 or more times
++ Match 1 or more times
+? Match 1 or 0 times
+{n} Match exactly n times
+{n,} Match at least n times
+{n,m} Match at least n but not more than m times
+More Special Character Stuff
+\t tab (HT, TAB)
+\n newline (LF, NL)
+\r return (CR)
+\f form feed (FF)
+\a alarm (bell) (BEL)
+\e escape (think troff) (ESC)
+\033 octal char (think of a PDP-11)
+\x1B hex char
+\c[ control char
+\l lowercase next char (think vi)
+\u uppercase next char (think vi)
+\L lowercase till \E (think vi)
+\U uppercase till \E (think vi)
+\E end case modification (think vi)
+\Q quote (disable) pattern metacharacters till \E
+Even More Special Characters
+\w Match a "word" character (alphanumeric plus "_")
+\W Match a non-word character
+\s Match a whitespace character
+\S Match a non-whitespace character
+\d Match a digit character
+\D Match a non-digit character
+\b Match a word boundary
+\B Match a non-(word boundary)
+\A Match only at beginning of string
+\Z Match only at end of string, or before newline at the end
+\z Match only at end of string
+\G Match only where previous m//g left off (works only with /g)
+
+http://localhost/scommesse/index.php?/commenti/new da portare a  version 4
+
+
+08 September 2020 (Tuesday) 10:11
+http://localhost/scommesse/index.php?/welcome/tools
+    in basso squadra A e B e procedura di ripulitura mezza fatta
+
+
+
+
+10:11
+
+http://localhost/scommesse/index.php?/welcome/BilanciamentoRiscio
+
+il cerca non funziona (ma troppe volte stesso codice )
+
+
+
+scommesse manca la stessa 
+
+
+
+
+
+
+
+
+
+
+
+
+$(document).ready(function() {
+    $('#tablename').dataTable( {
+        "processing": true,
+        "serverSide": true,
+        "ajax": {
+
+                "dataSrc": "Data",
+
+            "type": "POST",
+        "url": "https://test.com/api/db/select",
+        "data": function ( json ) {  return JSON.stringify( { "Sql": 12 } );},
+        "contentType": "application/json; charset=utf-8",
+        "dataType": "json",
+        "processData": true,
+            beforeSend : function(xhr){
+                        var access_token = sessionStorage.getItem('access_token');
+                        xhr.setRequestHeader('Authorization', 'Bearer ' + access_token);
+            }
+        },
+        "columns": [
+            { "data": "LOGIN" }
+        ]
+    } );
+} );
+
+
+
+//invio
+$.ajax({
+    type: "POST",
+    url: ajaxtxt ,
+    dataType: "html",
+    success: function(msg)
+    {
+
+        console.log(msg);
+
+        var mk= msg.split(",");
+
+            var colorName = colorNames[config.data.datasets.length % colorNames.length];
+            console.info(colorName);
+            var newColor = window.chartColors[colorName];
+            var newDataset = {
+                label: 'Sq: ' + squadra ,
+                borderColor: newColor,
+                backgroundColor: color(newColor).alpha(0.2).rgbString(),
+                pointBackgroundColor: newColor,
+                data: [],
+            };
+
+
+            for (var index = 0; index < mk.length; ++index) {
+                newDataset.data.push(mk[index]);
+            };
+
+
+
+            newDataset.data.push();         
+            config.data.datasets.push(newDataset);
+            window.myRadar.update();
+     
+
+
+
+
+    },
+    error: function()
+    {
+        alert("Chiamata fallita, si prega di riprovare...");
+        
+    }
+
+});//ajax
+
+
+
+
+
+Il sistema X Factor
+
+Tra le migliori tattiche da utilizzare quando si scommette sul calcio vi è senza ombra di dubbio quella conosciuta come sistema X Factor. Perché questa metodologia di gioco prende il nome dal popolare talent show musicale? Semplice, perché prevede di piazzare un sistema giocando solo sui pronostici di pareggio. Si tratta di una strategia altamente redditizia perché generalmente le quote assegnate ai pareggi non scendono mai sotto il 3.00, essendo la X il risultato più aleatorio, ma non meno probabile tra i tre possibili. Il segreto sta nel cercare bene le squadre più avvezze a questo risultato. Non disdegnate le serie inferiori: in Serie B ad esempio, il pareggio si verifica statisticamente più spesso che in Serie A. Poichè tutte le quote inserite in schedina sono molto alte, il vostro sistema garantirà margini di guadagno alti anche in presenza di più errori.    
+
+
+/*
+
+    Roma      this/06/2020
+    TODO:        this
+
+    Commento php
+
+*/
+
+
+Ci sono delle squadre come  Pars SG  il  deportivo Alaves -> Alaves
+Manchester invece di Manchester City  che  in Staney Bet sono lugne mentre su diretta  non lo sono
+poi le riceche fallsicono  bisonga utilizzar queello di diretta  
+
+
+
+
+
+
+
+css  class="shadow p-3 mb-5 bg-white rounded"   shadow
+
+
+
+
+
+
+
+
+----------------------------
+
+
+
+<button class="btn btn-sm btn-outline-secondary dropdown-toggle">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-calendar"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                This week
+              </button>
+
+              ---------------------------------------
+
+
+              table table-striped table-sm
+
+
+              ----------------------------------------------------
+              <div class="p-3 mb-2 bg-primary text-white">.bg-primary</div>
+<div class="p-3 mb-2 bg-secondary text-white">.bg-secondary</div>
+<div class="p-3 mb-2 bg-success text-white">.bg-success</div>
+<div class="p-3 mb-2 bg-danger text-white">.bg-danger</div>
+<div class="p-3 mb-2 bg-warning text-dark">.bg-warning</div>
+<div class="p-3 mb-2 bg-info text-white">.bg-info</div>
+<div class="p-3 mb-2 bg-light text-dark">.bg-light</div>
+<div class="p-3 mb-2 bg-dark text-white">.bg-dark</div>
+<div class="p-3 mb-2 bg-white text-dark">.bg-white</div>
+<div class="p-3 mb-2 bg-transparent text-dark">.bg-transparent</div>
+
+--------------------------------------
+
+
+
+
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css" integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous">
+
+
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js" integrity="sha384-OgVRvuATP1z7JjHLkuOU7Xw704+h835Lr+6QL9UvYjZE3Ipu6Tp75j7Bh/kR0JKI" crossorigin="anonymous"></script>
+
+
+
+
+
+-----------------------------------------------------------------------------------------------------------
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css" integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous">
+
+    <title>Hello, world!</title>
+  </head>
+  <body>
+    <h1>Hello, world!</h1>
+
+    <!-- Optional JavaScript -->
+    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js" integrity="sha384-OgVRvuATP1z7JjHLkuOU7Xw704+h835Lr+6QL9UvYjZE3Ipu6Tp75j7Bh/kR0JKI" crossorigin="anonymous"></script>
+  </body>
+</html>
+
+
+-------------------------------.TotaleVincita {
+    text-decoration: none;
+    font: 15px 'Arial';
+    background-color: #b01c20;
+    border-radius: 7px;
+    color: #353535;
+    padding: 1%;
+    /* float: left; */
+    background: linear-gradient(70deg, #0227921a 0%, #afe2ed 100%);
+    margin-top: 2px;
+    box-shadow: 5px 5px 5px hsla(0, 0%, 26.6667%, 0.8);
+    text-shadow: 0px 1px black;
+    border: 1px solid #bfbfbf;
+}
+.TotaleVincita {
+    text-decoration: none;
+    font: 15px 'Arial';
+    background-color: #b01c20;
+    border-radius: 7px;
+    color: #353535;
+    padding: 1%;
+    /* float: left; */
+    background: linear-gradient(70deg, #0227921a 0%, #afe2ed 100%);
+    margin-top: 2px;
+    box-shadow: 5px 5px 5px hsla(0, 0%, 26.6667%, 0.8);
+    text-shadow: 0px 1px black;
+    border: 1px solid #bfbfbf;
+}
+
+
+
+Roma  06/06/2020
+
+
+            Problema l'aggiornamento di questo dati statistiche sulle partite ha
+            delle lacune
+
+            A ) se la squadra non sta in squadre  tabella le sue statistiche non possono venire prese
+            perchè indica e spiega che la squadra. Mancano tutte le squadre della Serie A e vuoi mettere
+            tutte le squadre del mondo .
+
+            B) il nome della Squadra deve essere Pulito  tipo Bayer Monaco = Bayer e senza campionati
+            altrimenti sono sempre chiamate INutili
+
+
+           La store proceure è stata corretta oggi 6 giugno 2020  ma viene chiamta inutilimente
+
+             Meglio fare una vista e interrogare solo quella,  e una follia . il resto
+
+
+
+Realizzato ma poco pensato 
+
+
+
+
+
+
+
+
+
+Roma 14 gennaio 2018 
+
+
+<nome>Walter</nome>
+
+
+Il suo gioco analisi che fa sono le NON uscite del gioco  e quindi punta sugli eventi
+che non sono stati usciti  dividendo le squadre in  
+
+Squadre in Casa e risultati Fuori casa
+
+al che ci mette una serie di incognite 
+
+Gioca sistemi diversi a 5 euro con .50 per ogni giocata con probabilita anche di 500 euro
+
+io molto di meno 
+
+
+<todo>TODO</todo>
+
+un panello di controllo che gestisce alcuni parametri max mix 
+
+TODO
+
+
+mettere dei grafici che sono sempre molto carini 
+
+file:///home/mlambertz/Scaricati/highcharts/examples/bubble/index.htm
+
+file:///home/mlambertz/Scaricati/highcharts/examples/pie-basic/index.htm
+
+
+
+roma 27 
+
+
+pagina tools
+
+salva database 
+importa database
+
+connection parameter
+
+
+livelli di 1.40 , 145  
+
+
+un analisi tra diverse partite e vedere se un 1.7 uguale in Italia come germania come Austria capito ...
+
+
+toccando su 1 x 2  vinee attivato il datatable
+
+
+perche il datatable non perde i click
+
+
+roma 13/10/2017
+
+
+1  mettere le squadre serie a con il filtrao   
+
+    ITALIA 0 I DIVISION 
+    EUROPA 0 CHAMPIONS LEAGUE
+
+
+
+2 un clic metti il flag un altro lo togli!
+
+
+mettere una stellina dove ci sono i commenti !!!
+
+
+
+
+
+
+
+
+
+
+
+jquery 
+
+$("*") 	Selects all elements 	
+$(this) 	Selects the current HTML element 	
+$("p.intro") 	Selects all <p> elements with class="intro" 	
+$("p:first") 	Selects the first <p> element 	
+$("ul li:first") 	Selects the first <li> element of the first <ul> 	
+$("ul li:first-child") 	Selects the first <li> element of every <ul> 	
+$("[href]") 	Selects all elements with an href attribute 	
+$("a[target='_blank']") 	Selects all <a> elements with a target attribute value equal to "_blank" 	
+$("a[target!='_blank']") 	Selects all <a> elements with a target attribute value NOT equal to "_blank" 	
+$(":button") 	Selects all <button> elements and <input> elements of type="button" 	
+$("tr:even") 	Selects all even <tr> elements 	
+$("tr:odd") 	Selects all odd <tr> elements
+
+
+// todo 
+
+SELECT distinct Genius.evento, Genius.segno, analisi.commento,  analisi.squadra1, analisi.squadra2, pronostici.evento,pronostici.data
+                    from 
+                    schedine.Genius  
+                    left join
+                        schedine.analisi 
+        ON analisi.note= Genius.evento 
+        
+        inner join
+        schedine.pronostici
+        ON analisi.note = pronostici.note
+
+
+
+
+
+
+        concat('<a href=./index.php?/welcome/add?id=',idnew_table ,'&seg=segnoGG>',segnoGG,'</a>' ) , 
+        concat('<a href=./index.php?/welcome/add?id=',idnew_table ,'&seg=segnoNoGol>',segnoNoGol,'</a>' ) , 
+        concat('<a href=./index.php?/welcome/add?id=',idnew_table ,'&seg=segnoUO2>',segnoUO2,'</a>' ) , 
+        concat('<a href=./index.php?/welcome/add?id=',idnew_table ,'&seg=segnoUnder25>',segnoUnder25,'</a>')  , 
+
+        concat('<a href=./index.php?/welcome/add?id=',idnew_table ,'&seg=dc1x>',dc1x,'</a>' ) , 
+
+        concat('<a href=./index.php?/welcome/add?id=',idnew_table ,'&seg=dc2x>',dc2x,'</a>' ) , 
+
+        concat('<a href=./index.php?/welcome/add?id=',idnew_table ,'&seg=dc12>',dc12,'</a>' ) , 

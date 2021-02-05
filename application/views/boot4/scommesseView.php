@@ -1,0 +1,543 @@
+<?php
+defined('BASEPATH') OR exit('No direct script access allowed');
+?>
+
+<!doctype html>
+<html lang="en">
+  <head>
+  <title>SGS - Bilanciamento Rischio</title>
+
+    <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <!--fine roba mia -->
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="./libs/bootstrap/4.1.3/css/bootstrap.min.css" >
+  <!-- Optional JavaScript -->
+  <script src="./libs/jquery/3.5.0/jquery-3.5.0.js"></script>
+  <!-- roba mia -->
+  <link rel="stylesheet" href="./libs/jquery-ui/jquery-ui.css">
+  <script src="./libs/jquery-ui/jquery-ui.js"></script>
+  <script src="./libs/datatable/jquery.dataTables.min.js"></script>
+
+  <script src="./application/javascript/mio.js"></script>
+
+
+  <link rel="stylesheet" href="./libs/datatable/jquery.dataTables.min.css">
+  <!-- fine roba mia -->
+  <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+
+   <script src="./libs/popper.js/1.14.3/umd/popper.min.js" ></script>
+    <script src="./libs/bootstrap/4.1.3/js/bootstrap.min.js" ></script>
+
+<link rel="stylesheet" href="./awesome/css/font-awesome.min.css"> 
+
+
+
+    <!-- Favicons -->
+<link rel="apple-touch-icon" href="./assets/img/favicons/apple-touch-icon.png" sizes="180x180">
+<link rel="icon" href="./assets/img/favicons/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="./assets/img/favicons/favicon-16x16.png" sizes="16x16" type="image/png">
+<link rel="manifest" href="./assets/img/favicons/manifest.json">
+<link rel="mask-icon" href="./assets/img/favicons/safari-pinned-tab.svg" color="#563d7c">
+<link rel="icon" href="./assets/img/favicons/favicon.ico">
+<meta name="msapplication-config" content="./assets/img/favicons/browserconfig.xml">
+<meta name="theme-color" content="#563d7c">
+
+
+    <style>
+      .bd-placeholder-img {
+        font-size: 1.125rem;
+        text-anchor: middle;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+      }
+
+      @media (min-width: 768px) {
+        .bd-placeholder-img-lg {
+          font-size: 3.5rem;
+        }
+      }
+
+
+  /* classe per licona  edit di fa awesome */
+    
+    .edit {
+      color: green ;
+
+    }
+
+    /* classe per licona  edit di fa awesome */
+    .cancella{
+
+      color:red ;
+    }
+
+   #datepicker {
+  position: fixed;
+  right: 10px;
+  top: 61px;
+}
+  
+
+
+
+    </style>
+    <!-- Custom styles for this template -->
+    <link href="./libs/bootstrap/jumbotron.css" rel="stylesheet">
+</head>
+
+ <body>
+<nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+  <a class="navbar-brand" href="#">Scommesse</a>
+
+
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarsExampleDefault" aria-controls="navbarsExampleDefault" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="navbarsExampleDefault">
+    <ul class="navbar-nav mr-auto">
+      
+
+
+
+
+  <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="dropdown01" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Eventi</a>
+        <div class="dropdown-menu" aria-labelledby="dropdown01">
+          <a class="dropdown-item" href="./index.php?/welcome/?filtraData=oggi">Oggi</a>
+          <a class="dropdown-item" href="./index.php?/welcome/?filtraData=domani" >Domani</a>
+          <a class="dropdown-item" href="./index.php?/welcome/?filtraData=all" >Tutti</a>
+        </div>
+    </li>
+
+
+    <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="dropdown02" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Squadre</a>
+        <div class="dropdown-menu" aria-labelledby="dropdown02">
+          <a class="dropdown-item" href="./index.php?/Commenti">Commenti</a>
+          <a class="dropdown-item" href="./index.php?/Analisi" >Analisi</a>
+          <a class="dropdown-item" href="./index.php?/Squadre" >Squadre</a>
+
+        <a  class="dropdown-item" href="./index.php?/Risultati" aria-hidden="true" > <span class="fa fa-table"></span> Risultati</a>
+
+    <a target="_blank" href="https://www.diretta.it/calcio/germania/bundesliga/"  class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span> Risultati BudenLiga</a> 
+        <a target="_blank" href="https://www.diretta.it/calcio/spagna/laliga/risultati/"  class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span> Risultati Liga Spagnola</a>   
+        <a target="svenska" href="https://www.diretta.it/calcio/svezia/allsvenskan/risultati/"  class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span> Risultati Svezia</a>   
+        <a target="_blank"  href="https://www.diretta.it/calcio/austria/tipico-bundesliga/classifiche/?t=foCMES4l&ts=OCEZ9kid" class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span>Austria Bundensliga</a>           
+  
+
+        <a  class="dropdown-item " href="https://www.diretta.it/serie-b/risultati/" aria-hidden="true" ><span class="fa fa-table"></span> Risultati Serie B</a>
+
+
+            <a  class="dropdown-item " href="https://www.diretta.it/squadra/crotone/d8H0SxkJ/classifiche/" aria-hidden="true" ><span class="fa fa-table"></span> Risultati Serie B 19/20</a>
+
+
+        
+        <a  target="seriaa" class="dropdown-item" href="https://www.diretta.it/serie-a/risultati/" aria-hidden="true" ><span class="fa fa-table"></span> Risultati Serie A</a>   
+        <a target="germania" class="dropdown-item " href="https://www.diretta.it/calcio/germania/bundesliga/"  aria-hidden="true" > <span class="fa fa-table"></span> Risultati BudenLiga</a>   
+        <a target="francia" class="dropdown-item " href="https://www.diretta.it/calcio/francia/ligue-1/"  aria-hidden="true" > <span class="fa fa-table"></span> Risultati Franica Liga1</a>   
+
+        <a target="premierLeag" class="dropdown-item " href="https://www.diretta.it/calcio/inghilterra/premier-league/"  aria-hidden="true" > <span class="fa fa-table"></span> Risultati Inghilterra Premier League</a>   
+
+
+        <a target="premierLeag1" class="dropdown-item " href="https://www.sofascore.com/it/torneo/calcio/sweden/allsvenskan/40
+"  aria-hidden="true" > <span class="fa fa-table"></span> Risultati Svezia Sofa Score</a>  
+
+
+
+        </div>
+      </li>
+
+      <li class="nav-item  ">  </li>
+
+      <li class="nav-item">
+        <a target="_dati" class="nav-link" href="./index.php?/welcome/formPdf" >In.to Dati</a>
+      </li>
+      <li class="nav-item">
+        <a target="_risultati" class="nav-link" href="./index.php?/welcome/risInsert">&nbsp;In.to Risultati</a>
+      </li>
+
+
+
+
+
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="dropdown02" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="fa fa-credit-card"></span> Scommesse</a>
+        <div class="dropdown-menu" aria-labelledby="dropdown02">
+            <a class="dropdown-item" href="./index.php?/scommesse/?like=scommesse&limit=15" >Tutti 15</a>
+          <a class="dropdown-item" href="./index.php?/scommesse/?like=scommesse&limit=30" >Tutti 30</a>
+        </div>
+      </li>
+
+
+
+  <li class="nav-item">
+        <a class="nav-link  "  href="./index.php?/welcome/BilanciamentoRiscio"><span class="fa fa-balance-scale"></span> Bilanciamento</a>
+  </li>
+
+
+        <li class="nav-item ">
+        <a class="nav-link  " href="./index.php?/welcome/tools"><span class="fa fa-wrench" aria-hidden="true" ></span> Strumenti</a>
+      </li>    
+
+
+
+    </ul>
+    <form class="form-inline my-2 my-lg-0">
+      <input id="SearchTeamDataSquadra" class="form-control mr-sm-2" type="text" placeholder="Cerca Squadra" aria-label="Search">
+      <button id="SearchTeamData"   class="btn btn-outline-success my-2 my-sm-0" type="submit">Search</button>
+    </form>
+  </div>
+</nav>
+
+ 
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item"><a href="#">Home</a></li>
+  <li class="breadcrumb-item ">Analisi</li>
+  <li class="breadcrumb-item active">Analisi Scommesse</li>
+</ol>
+
+
+
+<main role="main">
+  <div id="datepickerno"></div>
+
+  <!-- Main jumbotron for a primary marketing message or call to action -->
+  <div class="jumbotron">
+
+
+
+    <div class="container">
+ <h2>Analisi Automatica partite</h2>
+
+            <div >
+
+
+              Con una piccolo rischio  spesa  grandi entrate
+              suddivisione del rischio max 5 squadre
+
+              Se va in crisi per un risultato  NON tutti gli altri vengono danneggiati
+              <br>Bisogna valutare di non mettere tutti i match buoni in un punto solo. E non tutti il risultato, se dividi per 3 e una va in errore cmq ti rimane il 66% della scommessa e non zero.
+              Per 8 squadre vengono divisi in due gruppi, per 15 squadre  sono 3 gruppi da 5 fino ad un max di 18 eventi. Di solito sono 7 o 8 
+
+              <p><a class="btn btn-primary btn-lg" href="#" role="button">Learn more &raquo;</a>
+
+              </div>
+
+
+            </p>
+
+
+      
+      </p>
+
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Example row of columns -->
+    <div class="row">
+      
+
+      <div class="col-md-12">
+        <a href="./index.php?/Scommesse/?like=passato" class="btn btn-primary">Eventi: passati</a> 
+        <a href="./index.php?/Scommesse/?like=ieri" class="btn btn-primary">Eventi: Ieri</a> 
+        <a href="./index.php?/scommesse/?like=scommesse&limit=10" class="btn btn-primary">Eventi: 12</a> 
+        <a href="./index.php?/scommesse/?like=scommesse&limit=20" class="btn btn-primary">Eventi: 20</a> 
+        <a href="./index.php?/scommesse/?like=scommesse20&limit=20" class="btn btn-primary">Eventi: 20</a> 
+
+
+        
+        <br>
+<br>
+
+
+              Sono eventi passati e analizzati in automatico dal programma con una data dall' inizio del campionato, circa Settembre ad un giorno prima
+
+              <p>
+                
+                https://www.superscommesse.it/guide/8.9/metodo-delle-scommesse-singole.html
+                https://www.superscommesse.it/guide/8.12/metodo-poisson-scommesse.html
+
+                REGOLA 1<br>
+
+               Come pronosticare il gol/no gol: le migliori strategie e sistemi
+
+                Per puntare sulle scommesse sui gol occorre, in primis, conoscere lo stato di forma delle due squadre a confronto in una determinata partita. A tal proposito, soffermarsi sui precedenti e sulle ultime 5 uscite stagionali dei due club è sicuramente utile. Parliamo di un vero e proprio calcolo su gol/no gol o meglio conosciuto come metodo statistico gol no gol, ovvero che si basa su risultati già acquisti. Rispetto al passato, inoltre, i bookmaker hanno ampliato notevolmente il proprio palinsesto relativo alle scommesse sui gol, introducendo - ad esempio - le scommesse gol/no gol sui singoli tempi di gioco. A riguardo una delle strategie scommesse gol no gol per provare a vincere con questo genere di giocata potrebbe essere quella di scegliere la frazione di gioco nella quale, statisticamente, una squadra va maggiormente a segno. 
+
+                Solitamente è opportuno tenere in cosiderazione tali fattori se si vogliono piazzare giocate nel mercato gol/no goal. Precisiamo che tali punti sono semplici riflessioni e non dati di fatto, poiché ogni partita fa storia a sé.
+
+                - Quando si affrontano due top club il segno gol sì è più indicato, poiché, sulla carta, la gara potrebbe essere contraddistinta dallo spettacolo e, di conseguenza, dalle reti. Inoltre il maggior tasso tecnico delle squadre aumenta la probabilità nel corso del match di una giocata individuale risolutiva. Ovviamente se la sfida è importante per la classifica e il rischio di pareggio è alto è conveniente evitare questa scelta.
+
+                - Se ad affrontarsi sono due squadre in crisi di risultati, il segno consigliato è il no gol, perché l'attenzione tattica potrebbe spingere a un atteggiamento reciproco assai prudente. 
+
+                - Quando si sfidano una squadra in forma e una in difficoltà è opportuno puntare sul no gol, soprattutto se la squadra in forma è quella in casa. Questo perché la gara potrebbe essere "a senso unico", con una squadra in netto predominio sull'altra. In caso opposto una soluzione Gol potrebbe essere quella giusta.
+
+               <a href="  https://www.superscommesse.it/guide/8.20/strategie-metodi-gol-no-gol.html
+"> https://www.superscommesse.it/guide/8.20/strategie-metodi-gol-no-gol.html</a>
+
+              </p>
+
+              <p>
+                
+                REGOLA 1<br>
+                X factor .
+                La regola [1] uno è relativa al fatto che l elemento X e al di sotto di 3 punti, questo di solito è indice di pareggio. O squadre che ormai hanno ottenuto i punti necessari e non fanno grosse  vittorie e scontri. Stanley Bet mette dei valori quando è certa del pareggio. Su  tre eventi, forse più il  pareggio ha dato questo risultato. Purtroppo riuscire a trovare una soluzione non è semplice. Statisticamente, è capitato.
+
+              </p>
+              <p>
+                
+                REGOLA 2<br>
+                X factor .
+                Vittorie A e Vittorie B sono la differenza della partite vinte (Vit A - Vit B) > 3 , con maggiore di 3 partite di scarto e finora ha dato ottimi risultati. Molto buona , sono riuscito ad ottenere molti punti.
+
+              </p>
+
+              <p>
+                
+                REGOLA 3<br>
+                Gol+Gol- / partite <br>
+                La regola [2]  è relativa al fatto che l'indice delle squadre dato dai gol fatti e quelli subiti e maggiore di uno a volte arriva anche a tre , in certe anche a 3 valori molto alti. Di solito il valore della Gol Gol si abbassa considerevolmente indicando che le scommessa è corretta.
+
+
+              </p>
+              <p> 
+                REGOLA 4<br>
+                Power , alcune squadre hanno una Squadra che ho dato dei valori di Potenza. Un esempio è l'Atalanta che più di una volta è riuscita a ribaltare il risultato, anche ultimamente l' Inter è passato da 2 gol sotto il primo tempo a 3 gol sopra. Finendo 3-2 questa capacità di ribaltare il risultato è l'indice di potenza.A volte tale indice è dato dallo stato psicologico dei giocatori che vincendo sempre hanno meno stress e meno critiche.
+                Paris Sant Germain, hanno squadri mediocri ma vincendo sempre alla fine risultano più efficenti.
+                Atalanta, Inter , Crotone .
+              </p>
+
+              <p> 
+                REGOLA 5<br>
+                Molte squadre inglese non accettano la sconfitta, ci sono molti dc/12 e pochi pareggi spesso sono squadre con formazioni molto offensive dove alla fine il pareggio non acontenta nessuno.
+              </p>
+
+      </div>
+    </div>
+
+   
+
+Data <input  type=text  name="dataEvento" value="2020-10-14">
+
+
+  </div> <!-- /container -->
+
+
+ <div class="container">
+    <!-- Example row of columns -->
+    <div class="row">
+      
+
+      <div class="col-md-12">
+        <h2>Grafico:  </h2>
+
+
+       
+       <div id="GraficoChartjs"  title="Grafico"> 
+
+       <div style="width:60%">
+          <canvas id="canvas"></canvas>
+        </div>
+
+        <div id="MenuLaterale">doppio Click per eseguire<br>
+          <button id="addDataset">Aggiungi Squadra</button>
+          <button id="removeDataset">Rimuovi Squadra</button>
+          <button id="addData">Aggiungi Campi </button>
+          <button id="removeData">Rimuovi Campi</button>
+          <input type="text" id="htmlSqA" value="Lazio" >
+          <input type="text" id="htmlSqB" value="Roma">
+          <input type="text" id="htmlSqC" value="Atalanta"> 
+          <input type="text" id="htmlSqD" value="Atalanta"> 
+
+        </div>
+
+
+
+       </div>
+
+
+       <button> <GraficButton>Grafico</GraficButton>  </button><input type="text"  id="UltimiScontri"></input>
+       <input type="button" value="pulisci" id="pulisciUltimiScontri">
+      </div>
+    </div>
+
+    <hr>
+
+  </div> <!-- /container -->
+
+
+
+ <div class="container">
+    <!-- Example row of columns -->
+    <div class="row">
+      
+
+      <div class="col-md-12">
+        <h2><?php echo $Scommessetesto; ?></h2>
+      <div class="col-auto">
+      <div class="form-check mb-2">
+        <input class="form-check-input" type="checkbox" id="autoSizingCheck">
+        <label class="form-check-label" for="autoSizingCheck">
+          Abilita la modifica dei dati.
+        </label>
+      </div>
+    </div>
+
+        Nascondi colonne che non servono 
+        <a class="toggle-vis" data-column="3">1 </a>
+        <a class="toggle-vis" data-column="4">x</a>
+        <a class="toggle-vis" data-column="5">2</a>
+        <a class="toggle-vis" data-column="6">No Goal </a>
+        <a class="toggle-vis" data-column="7">Goal</a>
+        <a class="toggle-vis" data-column="8">Over25</a>
+        <a class="toggle-vis" data-column="9">Under25</a>
+        <a class="toggle-vis" data-column="10">DCX1</a>
+        <a class="toggle-vis" data-column="11">DX2</a>
+        <a class="toggle-vis" data-column="12">DC12</a>
+
+
+        <br>
+        <a id="AbilitaDataTable" class="btn btn-primary" >Abilita Magic data table</a>
+        
+
+        
+        <?php echo $Scommesse; ?>   
+
+        <!-- Dialog Forti debogli -->
+        <div id="commento"  title="Tuo commento personale">
+          <form  id="FormCommenti" >
+            <input type="hidden" id="idanalisi" name="idanalisi" value="" >
+
+            <div class="form-group row">
+
+              <div class="col-sm-10">
+                <input type="hidden" class="form-control"  id="commentoid" name="id" > 
+              </div>
+
+            </div>
+            <div class="form-group row">      
+              <label for="commentoTesto" class="col-sm-2 col-form-label">Commento</label>
+              <div class="col-sm-10"> <input type="text" id="commentoTesto" value="" name="commento" class="form-control"></div>
+
+            </div>
+            <div class="form-group row">
+
+              <label for="inputEmail3" class="col-sm-2 col-form-label">Valore</label>
+              <div class="col-sm-10"><input type="number" placeholder="cod 100 buoni cod 1000 pari " id="commentovaloreTesto" name="valore" class="form-control"></div>
+
+            </div>
+            <div class="form-group row">
+
+              <label for="inputEmail3" class="col-sm-2 col-form-label">Match</label>
+              <div class="col-sm-10"> <input type="text" id="commentodireta" name="CmtDirettaLnk" placeholder="Linkdiretta.it" class="form-control" >         </div>
+              <a id="commentodiretaLink"  href="" target="_blank"><i class="fa fa-anchor" aria-hidden="true"></i>link  </a> 
+            </div>
+
+
+            <div class="form-group row">
+
+              <label for="inputEmail3" class="col-sm-2 col-form-label">Segno</label>
+              <div class="col-sm-10"><input type="text"  placeholder="" id="segno" name="segno" class="form-control"></div>
+
+            </div>
+            <div class="form-group row">
+
+              <label for="inputEmail3" class="col-sm-2 col-form-label">Val squ1</label>
+              <div class="col-sm-10"><input type="text" placeholder="" id="squadra1" name="squadra1" class="form-control"></div>
+
+            </div>
+            <div class="form-group row">
+
+              <label for="inputEmail3" class="col-sm-2 col-form-label">val sq2</label>
+              <div class="col-sm-10"><input type="text" placeholder="" id="squadra2" name="squadra2" class="form-control"></div>
+
+            </div>
+
+            <button id="CancellaComment" mk="" >Elimina Nota</button> 
+
+            <input type="button" id="btn_submit" value="Aggiorna">
+            <div id="divAlert"  class="alert alert-danger" >
+              <strong>Aggiorna!</strong> <span id="divAlertTxt">comment xxx cancellato</span> .
+            </div>
+          </form>
+        </div> <!--fine commenti -->
+      
+
+
+
+
+
+
+      </div><!--find me12 -->
+    </div>
+
+    <hr>
+
+  </div> <!-- /container -->
+
+      <hr>Legenda colori
+      <span class="evi">evi poco usato  </span>
+
+  <span class="evi1">evi1 Sicuro squadre A  </span>
+  <span class="evi2">evi2 Sicuro squadre AA  </span>
+
+  <span class="evi3"> evi Sicuro squadre B  </span>
+
+  <span class="evi4"> evi Sicuro squadre BB  </span>
+
+  <span class="evi5"> evi5 :Squadre B  </span>
+
+  <span class="evi6"> evi 6:da controllare  </span>
+  <span class="eviAi"> eviAI: AADati doppie combinazioni </span>
+
+</main>
+        <!-- Dialog history success -->    
+
+<!-- Dialog history team -->
+
+<div id="HistoryTeam" title="Storico:">           
+  <table id="TableRisutatiTeam" ></table>     
+</div>
+
+
+
+
+  <link rel="stylesheet" type="text/css" href="css.css"> 
+
+
+
+  <footer class="container">
+    <p>&copy; Michael Lambertz 2017-2021</p>
+    <p class="footer">Page rendered in <strong>{elapsed_time}</strong> seconds. <?php echo  (ENVIRONMENT === 'development') ?  'CodeIgniter Version <strong>' . CI_VERSION . '</strong>' : '' ?></p>
+  </footer>
+</body>
+
+ <script>
+      $( function() {
+
+
+    $( "#datepicker" ).datepicker( $.datepicker.regional[ "it" ] );
+
+
+    
+
+
+
+
+
+});
+</script>
+
+
+<script src="./application/javascript/Chartjs/chart.min.js"></script>
+<script src="./application/javascript/Chartjs/utils.js"></script>
+<script src="./application/javascript/grafico.js"></script>
+
+</html>
+

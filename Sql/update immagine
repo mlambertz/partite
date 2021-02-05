@@ -1,0 +1,1 @@
+update schedine.squadre set squadraImmagine = replace(    squadraImmagine ,'https://www.diretta.it/res/image/data/','./image/squadre/'   );

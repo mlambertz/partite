@@ -1,0 +1,113 @@
+
+
+
+
+  alter USER 'mlambertz'@'localhost' IDENTIFIED BY 'admin';
+  GRANT ALL PRIVILEGES ON *.* TO 'mlambertz'@'localhost';
+  FLUSH PRIVILEGES;
+
+
+
+
+
+
+10:49 25 January 2021 (Monday)
+
+quando inserisco le partite  deve caricare il campionato e i valori delle  Giornata 
+
+Attenzione verificare e controllare che hai messo  date(YY) per l'anno  Y=20 Y =20
+mentre il 2021 è date(Y)
+
+
+
+
+
+https://www.asianodds.com/en
+
+devi vered
+
+
+Manchester City Fc
+
+Sheffield Utd Fc
+
+ West Ham United Fc 
+
+
+
+
+le 4 tipologie di Austria
+
+
+
+
+https://www.diretta.it/calcio/austria/tipico-bundesliga/classifiche/?t=foCMES4l&ts=OCEZ9kid
+
+
+
+
+
+
+ 	$('textarea').bind("enterKey",function(e){
+alert("Enter");
+});
+$('textarea').keyup(function(e){
+if(e.keyCode == 13)
+{
+  $(this).trigger("enterKey");
+}
+});
+ 
+
+
+
+
+Bias
+
+Si parla anche di bias o polarizzazione nei circuiti elettronici di amplificazione dei segnali audio, sia realizzati a valvole che allo stato solido. Nei circuiti amplificatori a stato solido, ed in particolare in quelli funzionanti in classe AB, il bias ha la funzione di eliminare la distorsione di crossover, che è un'alterazione della forma d'onda del segnale che avviene quando l'inviluppo del segnale passa per lo zero (crossover region). Essendo i circuiti a stato solido realizzati con transistor bipolari, la loro conduzione ha una caduta fissa di circa 0.6 V, il che significa che i segnali tra +0.6 V e -0.6 V non vengono amplificati, creando così la distorsione di crossover. Il bias applica, tramite un circuito, una leggera polarizzazione che porta i transistor al di sopra di tali soglie e fa quindi sì che l'amplificazione sia lineare anche nella regione di crossover. L'entità di tale polarizzazione si regola con un controllo di tipo semifisso detto "bias trimmer" e va regolato da un tecnico specializzato che valuta con l'ausilio di un multimetro o di un oscilloscopio, che il valore sia corretto. Valori troppo bassi del bias portano a leggere distorsioni di crossover, mentre valori troppo alti,pur non avendo effetto sull'amplificazione del segnale, portano ad un anomalo surriscaldamento dei transistor finali, che verrebbero a quel punto quasi forzati a lavorare in classe A.
+
+La particolarità dei transistor di possedere una deriva termica positiva, ovvero la caratteristica di aumentare la propria conducibilità elettrica al salire della temperatura in maniera del tutto autonoma, fa sì che i circuiti di regolazione del bias negli amplificatori a stato solido incorporino obbligatoriamente un sistema di compensazione del bias a caldo, senza il quale il circuito tende ad autodistruggersi per surriscaldamento (effetto valanga). 
+
+
+
+Quando escono fuori le squadre in rosso le perdite e in verde le vittorie
+e in fondo un grafichino in aiuto 
+
+
+
+
+Ordinamento  per valori.
+
+
+
+
+
+
+26 10 2017 
+Datatable non funziona molto bene dopo che filtra gli elementi si perde l onclick
+nelle scommesseView.php
+
+
+
+
+una divisione piu netta traquelli di oggi e gli altri giorni 
+
+**aggiunta degli insert cioe ne metti di piu nella vista pdf insert   e li accodi e  poi li passi tutti insieme 
+ al submit successivo 
+
+
+
+errore .
+ci sono degli elementi che fregano, tipo il Dortum che primo in classifica in Germania e pareggia con la 
+4 in classifica  del Cipro ha perso il totenham perso con il Real Madrid  e pareggiato con co Apoel
+
+
+
+
+bisogna  evidenziare delle squadre che stanno andando giu tipo dortumd prima che ha perso con il lipsia
+e doveva essere un campanello
+
+Anche la juve che ha perso con la Lazio. scende con olympiakos !!
+
+
+i champions molto probabili  i gol gol e no gol con squadre ecczionalmente forti

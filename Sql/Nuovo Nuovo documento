@@ -1,0 +1,1 @@
+SELECT concat (" UPDATE schedine.pronostici set  evento = REPLACE ( evento,","'" ,squadraStanley,"','",squadraDiretta ,"');")     FROM schedine.config where parametro like "sq%";
