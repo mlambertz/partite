@@ -121,7 +121,7 @@ foreach ($query as  $value) {
 			 
 
 		if ( strlen($squadraA)>25  ) {
-			echo "preg match da rifare ";
+			echo "preg match da rifare attivazione nel caso ci siano dei return nel database (caratteri errati nel database)";
 			echo $squadraA ."<br>";
 		}
 
