@@ -1,4 +1,7 @@
 <?php
+
+defined('BASEPATH') OR exit('No direct script access allowed');
+
 class Squadre_model  extends CI_Model {
 
 //   public $idnew_table ; 
@@ -60,14 +63,24 @@ public function select_squadre( $TipologiaSquadra) {
     $sql = " SELECT squadra_nome, cod_diretta_it FROM schedine.squadre where  squadra_valore <60 order by squadra_nome ";
     break;
 
+
+    case  'TopPlayer':
+            # code...
+    $sql = "SELECT squadra as squadra_nome, 1 as cod_diretta_it FROM schedine.TopTeam where last5 > 10";
+    break;
+
+
     default:
             # code...
     break;
   }
 
-  $query = $this->db->query( $sql );
-  $temparr =  $query->result_array();
-  $opt= null ;
+
+    $query = $this->db->query( $sql );
+    $temparr =  $query->result_array();
+    $opt= null ;
+
+
 
 
     foreach ($temparr as  $value) {
@@ -78,6 +91,8 @@ public function select_squadre( $TipologiaSquadra) {
 $s = "<select> ";
 $s .= $opt ;
 $s .= "</select>";
+
+
 return $s ;
 }
 

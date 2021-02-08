@@ -250,12 +250,16 @@ class Welcome extends CI_Controller {
 	 $data['SqudreFortiTesto']= "Sono le squadre piu forti, elementi trovati: ". $StrongTeam[1] ;
 
 
+
+	 
+
+
 	 $weakTeam =	$this->genius->WeakTeam();	
 	 $this->table->set_heading($c4);
 	 $data['SquadreDeboli'] =  $this->table->generate($weakTeam);	
 	 $data['SquadreDeboliTesto']= "Sono le squadre piu deboli dei campionati: " ;
 	 $this->load->model('Squadre_model','squadre');
-	 $data['SelectVincente']=	 $this->squadre->select_squadre('vincente');
+	 $data['SelectVincente']=	 $this->squadre->select_squadre('TopPlayer');
 	 $data['SelectPerdente']  =  $this->squadre->select_squadre('perdente');
 	 
 	 /*
@@ -1587,6 +1591,9 @@ public   function SquadraNome($sqa)
 
 
 					$check[]= ['squadra'=>'Eintracht Francoforte','nome'=>'Francoforte'];
+
+
+					$check[]= ['squadra'=>'Vicenza','nome'=>'L.R. Vicenza'];
 
 					
 					  

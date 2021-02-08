@@ -395,8 +395,15 @@ public function WeakTeam(){
 	*/
 	$sql ="Select  squadra_nome from  schedine.squadre where TipologiaSquadra='vincente'  ; ";
 	// ottengo il valore che cercavo 
+	
+
+	$sql ="SELECT Squadra as 'squadra_nome' FROM `schedine`.`TopTeam`  order by `TopTeam`.`Last5` desc limit 12";
+
+
 	$query = $this->db->query( $sql );
 	$res =  $query->result_array();
+
+
 	$squ = array();
 	$sql = "   Select idnew_table,
 	data, 
@@ -419,6 +426,7 @@ public function WeakTeam(){
 	schedine.Genius ON pronostici.note = Genius.evento
 	where ";
 	//   $sql .= "  data > now() -1 and ";
+
 	$x =0 ;
 	$num = count($res);
 	foreach ($res as $key=> $value) {
@@ -432,7 +440,8 @@ public function WeakTeam(){
 		}
 		$x++;
 	}
-	$sql .= "  order by data ";
+	$sql .= "  order by data   ";
+
 	$query = $this->db->query( $sql );
 	$temparr =  $query->result_array();
 	$squ[]= $temparr;
