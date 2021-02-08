@@ -12,8 +12,6 @@ public  $all ;
 
 public function index()	{	
 
-	
-
 
 	$template = array(
 		'table_open'            => '<table  id=tableScommesse width=100% border=1 >',
@@ -104,14 +102,14 @@ foreach ($query as  $value) {
 	$ShortEvento = str_replace("[Italia / Serie B]", "[SB] ", $ShortEvento);
 	$ShortEvento = str_replace("[Spagna / Liga]", "[Liga]", $ShortEvento);
 	$ShortEvento = str_replace("[Svezia / Svezia I Div]", "[  AllSveskan ]", $ShortEvento);
-	$ShortEvento = str_replace("[Germania / Bundesliga]", "[Bundesliga] ", $ShortEvento);
+	$ShortEvento = str_replace("[Germania / Bundesliga]", "[Bunden] ", $ShortEvento);
 
 
 	$value['evento']=$ShortEvento;
 
 	$squadre = explode("-", $evento );	
 
-	var_dump($squadre);
+	
 
 	$string =$squadre[0];
 	$pattern = '/\[(\w*) \/ (\w*|\w*\s\w*|\w*\s\w*\s\w+)\] (\w*|\w*\s\w*)/i';
@@ -121,24 +119,26 @@ foreach ($query as  $value) {
 			 
 
 		if ( strlen($squadraA)>25  ) {
+
 			echo "preg match da rifare attivazione nel caso ci siano dei return nel database (caratteri errati nel database)";
+
 			echo $squadraA ."<br>";
+			die("caratteri spuri nel database");
 		}
+
 
 		$squadraB = trim($squadre[1]);
 
+
 		$AValobj =  	$this->AggiornaSquadra($squadraA);	
 		$BValobj =		$this->AggiornaSquadra($squadraB);		
-
-
-
 
 		$id  = $value['note'];				
 
 
 		if ( $test ){
 
-		//	 var_export($AValobj);
+			// var_export($AValobj);
 		}
 
 	
@@ -165,11 +165,14 @@ foreach ($query as  $value) {
 			}
 
 			$retAIanalisi = null ;
-				 if ($AValobj->Giocate > 0 && $BValobj->Giocate > 0 ){
+			
+			if ($AValobj->Giocate > 0 && $BValobj->Giocate > 0 ){
+
 						$Ai = new ArtificialIntelligence();
 							$Ai->Set_Analisi_A($AValobj);
 							$Ai->Set_Analisi_B($BValobj);
 							$Ai->Set_quote($stat);
+
 						  $retAIanalisi= $Ai->logica();
 
 			}
@@ -304,6 +307,9 @@ private function AggiornaSquadra($squadra)
 			$dati->StatMediaGol = $sq1[0]['StatMediaGol'];
 			$dati->PuntiTotali=	$sq1[0]['PuntiTotali'];
 			$dati->Nomesquadra = $squadra ;
+			$dati->Last5  = $sq1[0]['Last5'];
+			$dati->Last10 = $sq1[0]['Last10'];
+
 		}
 
 return $dati;
@@ -544,11 +550,27 @@ class ArtificialIntelligence  {
 			 }
 			 			 
 					
-	$ret[]= $this->AiPesi($this->sqA_Vinte, $this->sqB_Vinte,$this->sqA_Potenza, $this->sqB_Potenza, $this->sqA_Giocate , $this->sqB_Giocate , $this->sqA_sconfitte , $this->sqB_sconfitte);					 
+	      $ret[]= $this->AiPesi($this->sqA_Vinte,
+					      	       $this->sqB_Vinte,
+					      	       $this->sqA_Potenza,
+							       $this->sqB_Potenza,
+							       $this->sqA_Giocate ,
+							       $this->sqB_Giocate ,
+							       $this->sqA_sconfitte ,
+							       $this->sqB_sconfitte,
+							       $this->sqA_Punti5 ,$this->sqB_Punti5
+							   	);		
+
+
+
+		//	var_export($ret); 19:1707 February 2021 (Sunday)
+
+			 
 
 					 /* continua e squadre con tanti pareggi  */
 			if ( $this->segnox < 3 ) {
-					 	$ret[]= array(  "segno"=>$this->segnox, "scelta" => "xfactor"  );	
+					 	$ret[]= array(  "segno"=>$this->segnox,
+					 	 "scelta" => "xfactor"  );	
 
 					 }
 					 
@@ -561,10 +583,10 @@ class ArtificialIntelligence  {
 
 						sort($ret); // lascia la doppia sort 
 						arsort($ret);
-						echo"<br>";
+					//	echo"<br>";
 					//    echo $this->sqA_nomeSquadra;
 					//	var_export($ret);
-						echo   $ret[$x]['scelta'] ." " . $ret[$x]['segno'];
+					//	echo   $ret[$x]['scelta'] ." " . $ret[$x]['segno'];
 						return $this->converti($ret[$x]['scelta']);
 
 				} else {
@@ -585,8 +607,12 @@ class ArtificialIntelligence  {
 				$this->sqA_nomeSquadra = $sqa->Nomesquadra;
 				$this->sqA_StatMediaGol = $sqa->StatMediaGol;
 				$this->sqA_Potenza = $sqa->Potenza ;
+
 				$this->sqA_PuntiTotali=	$sqa->PuntiTotali;
-				$this->sqA_pareggi=$sqa->Giocate -( $sqa->Vittorie + $sqa->Perse);
+				$this->sqA_pareggi=$sqa->Giocate - $sqa->Vittorie  - $sqa->Perse;
+
+				$this->sqA_Punti5 =$sqa->Last5 ;
+				$this->sqA_Punti10= $sqa->Last10 ;
 
 
 
@@ -603,6 +629,9 @@ class ArtificialIntelligence  {
 
 
 			$this->sqB_pareggi=$sqb->Giocate -( $sqb->Vittorie + $sqb->Perse);
+
+			$this->sqB_Punti5 =$sqb->Last5 ;
+			$this->sqB_Punti10= $sqb->Last10 ;
 
 
 
@@ -626,156 +655,151 @@ class ArtificialIntelligence  {
 
 
 
+public function AiSommaGol(){
 
- private function AiPesi ($avittorie,$bvittorie,$apotenza,$bpotenza ,$aGiocate, $bGiocate,$aSconfitte,$bSconfitte){
-			
- 	$thissegno1 	=  $this->segno1;
- 	$thissegno2 	=  $this->segno2;
- 	$thissegnoX2 	= $this->dc2x;
- 	$thissegnoX 	= $this->segnox; 
+	$ret  = null ;
 
+	$ret  = ( $this->sqA_StatMediaGol  > 1.4 )? "MediaGolAltaA":"no media";
 
- 	$indexLostteamA = $aSconfitte / $aGiocate ;
- 	$indexLostteamB = $bSconfitte / $bGiocate ;
- 	$indexWinTeamA 	= $avittorie  / $aGiocate ;
- 	$indexWinTeamB 	= $bvittorie  / $bGiocate ;
-
- 	echo "***" . $indexLostteamA ;
-	$retur ="";
-	$indiceMoltiplicazione = 2;
-
-	/*Attenzione:  l'if gestisce uno evento true  */
-
-	if ( ($avittorie - $bvittorie) > 2  ) {
-		$k = $avittorie - $bvittorie ;
-		$apotenza = $apotenza + ( $indiceMoltiplicazione * $k);
-
-	 		if($apotenza == $bpotenza ){
-					$retur =  "pari A=";
-				} elseif ( $apotenza > $bpotenza){
-					$retur =  "squadraA1";
-				} elseif ( $apotenza < $bpotenza){
-					$retur =  "squadraA2";
-				}
-			} 
-			elseif ( ($bvittorie - $avittorie ) > 2 )  {
-				$k = $bvittorie - $avittorie ;
-				$bpotenza = $bpotenza + ( $indiceMoltiplicazione * $k);
-				echo  "\n ". $bpotenza  . "   B potenza " ;
-				echo  "\n ". $apotenza  . "   A potenza " ;
-
-		   		if($apotenza == $bpotenza ){
-					$retur =  "pariB=";
-				} elseif ( $apotenza > $bpotenza){
-					$retur =  "squadraB1";
-				} elseif ( $apotenza < $bpotenza){
-					$retur =  "squadraB2";
-				}
-			}
-			else {
-				$retur =  "pariforze";
-			}
-	//stiamo definendo valori bassi di classifca tra meta e la fine .
-	if( $apotenza < 20   and   $bpotenza < 20 ){
-		if( $indexLostteamA > $indexLostteamB ){
-		$retur= "MerdaX2";
-	} else {
-		$retur ="Merda1X";  // valore piu vicino al pareggio 0 0  
-	}}
-
-//	echo $retur ;
+	$ret  = ($this->sqB_StatMediaGol > 1.4)? "MediaGolAltaB":"no media ";
 
 
-	if( $retur === "MerdaX2"  ){
-	return 	 array(  "segno"=>$thissegnoX2, "scelta" => $retur  );	
-	}
+return $ret ;
 
-	if( $retur === "Merda1X"  ){
-	return 	 array(  "segno"=>$this->dc1x, "scelta" => $retur  );	
-	}
-
-	if( $retur === "squadraA1" || $retur ==="squadraA2" ){
-	return 	 array(  "segno"=>$thissegno1, "scelta" => $retur  );	
-	}
-
-	if( $retur === "squadraB1" || $retur ==="squadraB2" ){
-	return 	 array(  "segno"=>$thissegno2, "scelta" => $retur  );	
-	}
-
-	if( $retur === "pariforze"  ){
-	return 	 array(  "segno"=>$thissegnoX, "scelta" => $retur  );	
-	}
-
-//		echo $retur ;
-
-	return $retur ;
 }
 
 
 
 
+public function AiPesi ($avittorie,$bvittorie,$apotenza,$bpotenza ,$aGiocate, $bGiocate,$aSconfitte,$bSconfitte,$aLastFive,$bLastFive){
+
+$thissegno1 	=0;    //$this->segno1;
+$thissegno2 	=0;		//$this->segno2
+$thissegnoX2 	=0;	   //$this->segnoX2;
+$thissegnoX 	=0;		//$this->segnoX; 
+
+
+// ci mettiamo anche il random
+ $rda  = rand(1,3); 			
+
+//echo  $rda;
+
+$aNome=$this->sqA_nomeSquadra;
+$bNome =$this->sqB_nomeSquadra;
+
+
+$indexWinTeamA =null;
+$indexWinTeamB =null;
+
+$ret = null ;
+
+$indexLostteamA =round( $aSconfitte / $aGiocate ,2 );
+$indexLostteamB =round( $bSconfitte / $bGiocate ,2 );
+
+$indexWinTeamA 	=round( $avittorie  / $aGiocate ,3 );
+$indexWinTeamB 	=round( $bvittorie  / $bGiocate ,3 );
+
 /*
+echo "*********************************";
+
+echo "\n" ;
+echo $indexWinTeamA  . "=A Win B=". $indexWinTeamB . " /";
+echo "\n" ;
+
+echo $indexLostteamA ."A Lost B ". $indexLostteamB ;
+*/
+
+$retur =NULL;
+$indiceMoltiplicazione = 2;
+
+/*Attenzione:  l'if gestisce uno evento true  */
+
+if (  ($indexWinTeamA > $indexWinTeamB)  && ($indexLostteamA < $indexLostteamB )) 
+{
+// se la squadra A un indice vittorie e un indice  perdite piu piccole di B
+// grande squadra
+// ultimo dato indice vittore 5 e 10  e dato da 13 su 15 punti massimi e 10  su 30 
+#due vittore e un pareggio
+
+	if ($aLastFive > 9 ) {
+		$ret = "Eccezionale  A 3V1X ". $aNome ;
+		$thissegno = "111";
 
 
-private function AiPesi ($avittorie,$bvittorie,$apotenza,$bpotenza){
-			
-		$retur =Null;
-		$indiceMoltiplicazione = 2;
-
-		if ( ($avittorie - $bvittorie) > 2  ) {
-
-			$k = $avittorie - $bvittorie ;
-			$apotenza = $apotenza + ( $indiceMoltiplicazione * $k);
-		if($apotenza == $bpotenza ){
-						$retur =  "pari A=";
-					} elseif ( $apotenza > $bpotenza){
-						$retur =  "squadraA1";
-					} elseif ( $apotenza < $bpotenza){
-						$retur =  "squadraA2";
-					}
-
-			} elseif ( ($bvittorie - $avittorie ) > 2 )  {
-				$k = $bvittorie - $avittorie ;
-				$bpotenza = $bpotenza + ( $indiceMoltiplicazione * $k);
-
-		if($apotenza == $bpotenza ){
-					$retur =  "pariB=";
-				} elseif ( $apotenza > $bpotenza){
-					$retur =  "squadraB1";
-				} elseif ( $apotenza < $bpotenza){
-					$retur =  "squadraB2";
-				}
-
-			} else {
-				$retur =  "pariforze";
-			}
+	} else if ($aLastFive > 7 ){
+		$ret = "Ottima A". $aNome;
+		$thissegno = "11";
 
 
-		if( $retur === "squadraA1" || $retur ==="squadraA2" ){
-		return 	 array(  "segno"=>$this->segno1, "scelta" => $retur  );	
-		}
+	} else 	if ($aLastFive > 4 ){
 
-		if( $retur === "squadraB1" || $retur ==="squadraB2" ){
-		return 	 array(  "segno"=>$this->segno2, "scelta" => $retur  );	
-		}
+		$ret = "Benino1v2pareggi ". $aNome;
+		$thissegno = "1";
 
-		if( $retur === "pariforze"  ){
-		return 	 array(  "segno"=>$this->segnox, "scelta" => $retur  );	
-		}
 
-		echo $retur ;
+	} else {
+		$ret ="schifezza A ". $aNome;
+		$thissegno = "ZeroA" ;
 
-		return $retur ;
+
 	}
 
-**/
+
+
+} else 
+{
+// valori a decrescere
+
+	if ($bLastFive > 9 ) {
+		$ret = "Eccezionale B 3V1Pari ". $bNome ;
+		$thissegno = "222";
+
+	}else if ($bLastFive > 7 ){
+
+
+		$ret = "Ottima B ". $bNome ;
+		$thissegno = "22";
+
+
+
+	} else 	if ($bLastFive > 4 ){
+
+		$ret = "Buona  B ". $bNome ;
+		$thissegno = "2";
+
+
+	}else {
+		$ret ="schifezza B". $bNome ;
+		$thissegno = "zeroB";
+
+
+	}
+
+}
+return 	 array(  "segno"=>$ret, "scelta" => $thissegno  );	
+
+//return $ret ;
+
+}
+
+
+
 
 private function converti($st){
 
 
 			switch ($st) {
 
+
 				
+				case "MediaGolAltaA":
+				$StrValore = "<span class='evi6'>AI:Sq A> 1.5</span>";
+				break;
+
+				case "MediaGolAltaB":
+				$StrValore = "<span class='evi6'>AI:SqB >1.5 </span>";
+				break;
+
 				case "pariforze":
 				$StrValore = "<span class='evi6'>AI: powerA</span>";
 				break;	
@@ -789,17 +813,28 @@ private function converti($st){
 				$StrValore = "<span class='evi6'>X Factor</span>";
 				break;	
 
-				case "squadraB2":
-				$StrValore = "<span class='eviAi'>Power Win B1</span>";
+				case "222":
+				$StrValore = "<span class='evi2'>Power Win BBB</span>";
 				break;	
 				
 						
+				case "22":
+				case "squadraB2":
+				$StrValore = "<span class='eviAi'>Power Win B</span>";
+				break;				
+						
+
+
 				case "squadraB1":
 				$StrValore = "<span class='eviAi'>Power Win B2</span>";
 				break;	
+				case "111":
+				$StrValore = "<span class='evi2'>Power Win AAA</span>";
+				break;	
 				
+				case "11":
 				case "squadraA2":
-				$StrValore = "<span class='eviAi'>Power Win A2</span>";
+				$StrValore = "<span class='eviAi'>Power Win A</span>";
 				break;	
 				case "squadraA1":
 				$StrValore = "<span class='evi2'>Power Win A1</span>";

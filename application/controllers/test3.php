@@ -50,6 +50,18 @@
 
 	$squadraA = preg_replace($pattern, $replacement, $string);
 			 
-   var_export($squadraA);
+   //var_export($squadraA);
 
-   echo $ShortEvento;
+   //echo $ShortEvento;
+
+
+
+   
+
+   	if ( .4 < .6 ){
+
+   		echo "true ";
+   	} else 
+
+
+   
