@@ -82,8 +82,48 @@ return $s ;
 }
 
 
+public function ViewTopTeam(){
+
+  $query = $this->db->query("select * from TopTeam order by last5 desc ");
+  $res =  $query->result_array();// ARRAY RESTITUITO
+
+  //var_export($res);
+
+return $res;
+
+}
 
 
+public function ViewOtherTeam($campionato ='Serie A'){
+
+ 
+          //   $query = $this->db->get('commenti',100 );
+ $query = $this->db->query(" SELECT 
+ CONCAT('<a class=\'cancella\'  href=\'index.php?/Squadre/delete?id=',
+ idnew_table,     '  \' >',
+
+ '</a>'),
+ CONCAT('<a class=\'edit\' href=\'index.php?/Squadre/edit?id=',   idnew_table,   '  \'>',     '</a>'),
+ squadra_nome,
+ squadra_campionato,
+
+ concat ('<img src=',  squadraImmagine ,' width=50px height=50px>'),
+ squadra_note,
+ squadra,
+ squadra_valore,
+ CONCAT('<a href=',cod_diretta_it,' target=_blank> link </a>'),
+ squadraScommessa,
+ TipologiaSquadra
+
+ FROM squadre   where squadra_campionato like '%".$campionato."%' order by TipologiaSquadra ");
+
+
+            //console.log(a ); 
+             $res[0] =  $query->result_array();// ARRAY RESTITUITO
+              $res[1] = $query->num_rows(); // numero di eventi
+              return $res ;
+
+}
 
 public function ViewSquadre()
 {
@@ -107,15 +147,17 @@ squadraScommessa,
 TipologiaSquadra
 
 FROM squadre  order by TipologiaSquadra ");
+
+
            //console.log(a ); 
             $res[0] =  $query->result_array();// ARRAY RESTITUITO
              $res[1] = $query->num_rows(); // numero di eventi
              return $res ;
            }
-           public function delete(){
+public function delete(){
 
             $this->db->delete('squadre',  array('idnew_table' =>  $_GET['id']));
-          }
+        }
 
 
 public function insert_squadre( )

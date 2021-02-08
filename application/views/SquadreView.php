@@ -1,4 +1,3 @@
-
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 ?><!DOCTYPE html>
@@ -27,57 +26,38 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 	<nav class="navbar navbar-inverse">
 			<div class="container-fluid">
-			<div class="navbar-header">
-			<span   class="navbar-brand" >Scommesse</span>
-			</div>
-			<ul class="nav navbar-nav">
+  			<div class="navbar-header"><span   class="navbar-brand" >Scommesse</span></div>
+      			<ul class="nav navbar-nav">
+          			<li ><a href="./index.php?/Welcome" class="fa fa-home" aria-hidden="true" >&nbsp;Home</a></li>
 
-			<li ><a href="./index.php?/Welcome" class="fa fa-home" aria-hidden="true" >&nbsp;Home</a></li>
+          			<li  class="nav-item dropdown">
+              			<a class="nav-link dropdown-toggle fa fa-table" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Squadre</a>
+                			<div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    			<a href="./index.php?/Commenti" class="fa fa-table dropdown-item " aria-hidden="true" >&nbsp;Commenti</a>
+                    			<a href="./index.php?/Analisi" class="dropdown-item  fa fa-table " aria-hidden="true" >&nbsp;Analisi</a>
+                    			<div class="dropdown-divider"></div>
+                    			<a href="./index.php?/Squadre" class="dropdown-item fa fa-table" aria-hidden="true">&nbsp;Squadre  </a>
+                    			<a href="./index.php?/Risultati" class="dropdown-item fa fa-table" aria-hidden="true" >&nbsp;Risultati</a>
+                    			<a href="https://www.diretta.it/serie-b/risultati/" class="dropdown-item fa fa-table" aria-hidden="true" >&nbsp;Risultati Serie B</a>
+                    			<a href="https://www.diretta.it/serie-a/risultati/" class="dropdown-item fa fa-table" aria-hidden="true" >&nbsp;Risultati Serie A</a>
+            			   </div>
+          			</li>
 
-			<li  class="nav-item dropdown">
-			<a class="nav-link dropdown-toggle fa fa-table" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-			Squadre
-			</a>
-			<div class="dropdown-menu" aria-labelledby="navbarDropdown">
-			<a href="./index.php?/Commenti" class="fa fa-table dropdown-item " aria-hidden="true" >&nbsp;Commenti</a>
-
-
-			<a href="./index.php?/Analisi" class="dropdown-item  fa fa-table " aria-hidden="true" >&nbsp;Analisi</a>
-			<div class="dropdown-divider"></div>
-			<a href="./index.php?/Squadre" class="dropdown-item fa fa-table" aria-hidden="true">&nbsp;Squadre  </a>
-
-			<a href="./index.php?/Risultati" class="dropdown-item fa fa-table" aria-hidden="true" >&nbsp;Risultati</a>
-
-			<a href="https://www.diretta.it/serie-b/risultati/" class="dropdown-item fa fa-table" aria-hidden="true" >&nbsp;Risultati Serie B</a>
-			<a href="https://www.diretta.it/serie-a/risultati/" class="dropdown-item fa fa-table" aria-hidden="true" >&nbsp;Risultati Serie A</a>
-
-			</div>
-			</li>
+          				<li><a href="./index.php?/Scommesse" class="fa fa-credit-card" aria-hidden="true" >&nbsp;Scommesse</a></li>
+          				<li><a href="./index.php?/welcome/formPdf" class="fa fa-table" aria-hidden="true">&nbsp;In.to Dati</a></li>
+          				<li><a class="fa fa-list" aria-hidden="true"  href="./index.php?/welcome/risInsert">&nbsp;In.to Risultati</a></li>
+          				<li><a class="fa fa-balance-scale" aria-hidden="true"  href="./index.php?/welcome/BilanciamentoRiscio">&nbsp; B.mento</a></li>
+          				<li><a class="fa fa-wrench" aria-hidden="true"  href="./index.php?/welcome/tools">&nbsp; Strumenti</a></li>
+      			</ul>
 
 
-
-				<li><a href="./index.php?/Scommesse" class="fa fa-credit-card" aria-hidden="true" >&nbsp;Scommesse</a></li>
-				<li><a href="./index.php?/welcome/formPdf" class="fa fa-table" aria-hidden="true">&nbsp;In.to Dati</a></li>
-				<li><a class="fa fa-list" aria-hidden="true"  href="./index.php?/welcome/risInsert">&nbsp;In.to Risultati</a></li>
-
-				<li><a class="fa fa-balance-scale" aria-hidden="true"  href="./index.php?/welcome/BilanciamentoRiscio">&nbsp; B.mento</a></li>
-
-				<li><a class="fa fa-wrench" aria-hidden="true"  href="./index.php?/welcome/tools">&nbsp; Strumenti</a></li>
-
-
-
-
-			</ul>
-
-
-			<form class="navbar-form navbar-left"  >
-			<div class="form-group">
-			<input type="text" class="form-control" id="SearchTeamDataSquadra"  placeholder="Search">
-			</div>
-			<button type="button" id="SearchTeamData" class="btn btn-default">Cerca</button>
-			</form>
-			</div>
-	
+  			<form class="navbar-form navbar-left"  >
+      			<div class="form-group">
+      			<input type="text" class="form-control" id="SearchTeamDataSquadra"  placeholder="Search">
+      			</div>
+      			<button type="button" id="SearchTeamData" class="btn btn-default">Cerca</button>
+  			</form>
+      </div>	
 	</nav>
 
 
@@ -86,22 +66,17 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 <ol class="breadcrumb">
   <li class="breadcrumb-item"><a href="./index.php?/Welcome">Home</a></li>
   <li class="breadcrumb-item active">Squadre- team</li>
-
-
 </ol>
 		
 <div id="body">
 	<h4>Squadre</h4>
-
 		<h6>
 		Questa tabella sono le squadre che in contesto internazionale hanno un nome diverso
 		Monaco citta di Monaco in Francia e non Bayer Monaco <br>
 
 		Questo tipo esempio ma c e ne sono altre in Italia  Chievo Verona e Hella Verona. <br>			
 		</h6>
-	<!--Calendario-->
-				
- 				
+	<!--Calendario-->		
 			
 
 
@@ -110,9 +85,12 @@ defined('BASEPATH') OR exit('No direct script access allowed');
   <ul>
     <li><a class="nav-item nav-link " href="#tabs-1">Squadre</a></li>
     <li><a class="nav-item nav-link " href="#tabs-2">Inserisci Squadra</a></li>  
+
     <li><a class="nav-item nav-link " href="#tabs-3">Sq SeriaA</a></li>
     <li><a class="nav-item nav-link " href="#tabs-4">Sq SerieB</a></li>
     <li><a class="nav-item nav-link " href="#tabs-5">Svezia</a></li>
+    <li><a class="nav-item nav-link " href="#tabs-6">Top Team</a></li>  
+
   </ul>
 
 
@@ -131,17 +109,9 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
   <div id="tabs-2">  <!-- primo tab dei tabs -->
       <div>   
-       
-
-
-
-
-
-
        <div class="container">
        	<!--  invio tutti i dati  -->
        	<form  method='POST' action='./index.php?/Squadre/insertSquadreDeboli/' > 
-
 
        		<div class="form-group row">
 
@@ -242,45 +212,40 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 
       </div>
-  </div>
-
-</div>
+  </div><!--Fine del  tab 2 -->
 
 
-
-
-
-
-
- 
-  <div id="tabs-3">
-      <div>   
-        
-          <!-- fine   invio tutti i dati  -->
-         <div >       Squadre gia inserite      <?php echo $numeroSquadreA; ?>
-        <?php echo $squadreA; ?></div>
-
-
-      </div>
-  </div>
 
 
 
   
-  <div id="tabs-4">
+  <div id="tabs-3">
       <div>   
         
           <!-- fine   invio tutti i dati  -->
-         <div >       Squadre gia inserite      <?php echo $numeroSquadreB; ?>
-        <?php echo $squadreB; ?></div>
+         <div >       Squadre gia inserite      <?php echo $numeroSquadreA; ?><br>
+        <?php echo $squadreA; ?>
+          
+        </div>
 
 
       </div>
   </div>
 
+  
+  <div id="tabs-4">
+      <div>           
+          <!-- fine   invio tutti i dati  -->
+         <div >       Squadre gia inserite      Serie B : <?php echo $numeroSquadreB; ?>       <br>
 
+                   <?php echo $squadreSerieB; ?>
+                     
+        </div>
 
+      </div>
+  </div>
 
+  
   
   <div id="tabs-5">
       <div>   
@@ -292,6 +257,36 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
       </div>
   </div>
+
+
+  <div id="tabs-6">
+      <div>   
+        Questa tabella creata con una 'Vista' -> View  del database,  delle squadre <b> Top Team</b>, viene generata tutte le volte dal comando di procedura database,START  quello che si trova in Tools
+        e viene cancellata e ricreata ogni volta.
+        <br>
+
+      <p>  La voce che sta sotto a Last5  indica i Punti che sono stati vinti nelle ultime 5 competizioni  se sono 5 vittorie di seguito
+          
+           abbiamo il massimo  5vitttore per 3 punti = 15 punti, quindi il Massimo per 10 competizioni 3 * 10 partite=30 punti.
+          <!-- fine   invio tutti i dati  -->       
+
+        </p> <div >       Squadre gia inserite      Top Team
+        <?php echo $TopTeam; ?></div>
+
+
+      </div>
+  </div>
+
+
+
+
+
+
+
+</div> <!-- fine della tab   per i  -->
+
+
+
 
 
 
