@@ -29,7 +29,6 @@ class Welcome extends CI_Controller {
 			'cell_alt_end'          => '</td>',
 			'table_close'           => '</table>'
 	);
-	
 
 
 	$template2 = array(
@@ -76,8 +75,7 @@ class Welcome extends CI_Controller {
 	);
 
 
-		$this->load->library('calendar');
-		
+		$this->load->library('calendar');		
 		$data['calendar']= $this->calendar->generate();
 
 		$this->load->library('table');
@@ -138,8 +136,6 @@ class Welcome extends CI_Controller {
 		left JOIN
 		schedine.Genius ON pronostici.note = Genius.evento
 		where (data >=  now() and  segno1 between 1.30 and 1.50 )or  (data >=  now() and segno2 between 1.30 and 1.50) order by data asc ");
-
-
 	
 	$this->table->set_template($template2);
 	$this->table->set_heading($c1 );
@@ -153,19 +149,11 @@ class Welcome extends CI_Controller {
 	/*
 	 where (data >=  now() and segno1 < '1.60' )or (data >= now() and segno2 < '1.60') order by data
 	 */
-	 $query = $this->db->query("select 
-	 	CONCAT('<span class=\'edit\'   mk=', pronostici.note,'></span> &nbsp;')               
-	 	data, 
-	 	pronostici.evento ,
-	 	concat('<evento mk=id=', idnew_table ,'&seg=1>',segno1,'</evento>' ) , 
-	 	concat('<evento mk=id=', idnew_table ,'&seg=x>',segnox,'</evento>' ) , 
-	 	concat('<evento mk=id=', idnew_table ,'&seg=2>',segno2,'</evento>' )  ,
-	 	sum(segno1 + segno2 +segnox )   as somma    ,
-	 	icon        	
-	 	from    
-	 	schedine.pronostici
-	 	left JOIN
-	 	schedine.Genius ON pronostici.note = Genius.evento            	 
+	 $query = $this->db->query("select 	CONCAT('<span class=\'edit\'   mk=', pronostici.note,'></span> &nbsp;')           
+	 	data, 	 	pronostici.evento ,	 	concat('<evento mk=id=', idnew_table ,'&seg=1>',segno1,'</evento>' ) , 
+	 	concat('<evento mk=id=', idnew_table ,'&seg=x>',segnox,'</evento>' ) , 	 	concat('<evento mk=id=', idnew_table ,'&seg=2>',segno2,'</evento>' )  ,
+	 	sum(segno1 + segno2 +segnox )   as somma    ,	 	icon   	 	from    	 	schedine.pronostici 	 	left JOIN
+	 	schedine.Genius ON pronostici.note = Genius.evento       	 
 	 	Group by evento,data , segno1  ,segno2 , pronostici.note,idnew_table, segnox , icon  having somma > 10 and data =now()  and data =now()+2   order by data asc   ; ");
 
 
@@ -196,9 +184,7 @@ class Welcome extends CI_Controller {
 	 /* Dal model ottento il prodotto  */
 	 $this->load->model('Genius_model','genius');
 	 $scr =	$this->genius->somma($filtraData);	
-	 /* Dal model ottento le scquadre scelte */
-
-	
+	 /* Dal model ottento le scquadre scelte */	
 
 
 
@@ -211,7 +197,6 @@ class Welcome extends CI_Controller {
 	 $data['SquadreScelte'] =  $this->table->generate($squadre_scelte);
 
  	$probaly = $this->changeMoney($scr[0]['totale']);
-
 	$VAlMonei = $this->changeMoney($scr[0]['totale']*3);
 	$VAlMonei2 = $this->changeMoney($scr[0]['totale']*5);
 
@@ -243,15 +228,22 @@ class Welcome extends CI_Controller {
 	// squadre forti
 	 $c4 =  array('note4', ' evento ',' Data evento ' ,'cod Stanley ',  '1','X','2' , 'GG','NoGol',  'Over25','Under25', 'DC1X','DC2X', 'DC12' , 'Scelta'	);
 	
-	 $StrongTeam =	$this->genius->StrongTeam();	
+	 $StrongTeam =	$this->genius->StrongTeam('TopTeam');	
 	 $this->table->set_heading($c4 );
 	 
 	 $data['SqudreForti'] =  $this->table->generate($StrongTeam[0]);	
 	 $data['SqudreFortiTesto']= "Sono le squadre piu forti, elementi trovati: ". $StrongTeam[1] ;
 
-
-
 	 
+
+
+	 $StrongTeam =	$this->genius->StrongTeam('TopOver25');	
+	 $this->table->set_heading($c4 );
+	 
+	 $data['SquadreOver25'] =  $this->table->generate($StrongTeam[0]);	
+	 $data['SquadreOver25Numero']= "num: ". $StrongTeam[1] ;
+
+	  
 
 
 	 $weakTeam =	$this->genius->WeakTeam();	
@@ -280,6 +272,9 @@ class Welcome extends CI_Controller {
 
 
 			$data['VinciteGG'] = $this->VinciteGG();
+
+
+
 			
 			
 			/***/
@@ -293,9 +288,6 @@ class Welcome extends CI_Controller {
 			$data['superVittoriaTesto'] = " numeri: "	;
 			
 			$data['totelementi'] =  $this->db->count_all('pronostici');
-
-
-
 			$data['Scommessetesto'] ="scommesse ..........modificate";
 		    $this->load->model('Config_model','cfg');
 			 $data['tot_futuri'] = $this->cfg->get_config_value('eventi_futuri');
@@ -452,137 +444,121 @@ echo     $this->table->generate($squadre_scelteB);
 
 
 public function ajax_squadra(){
-			/* Dal model ottento le scquadre scelte */
-			/* Dal model ottento il prodotto  */
-			$SquadreScelteTemplate = array(
-				'table_open'            => '<table id="squadreScelte" border="1" cellpadding="4" cellspacing="0" width="100%">',
-				'thead_open'            => '<thead class="red" align="center">',
-				'thead_close'           => '</thead>',
-				'heading_row_start'     => '<tr>',
-				'heading_row_end'       => '</tr>',
-				'heading_cell_start'    => '<th>',
-				'heading_cell_end'      => '</th>',
-				'tbody_open'            => '<tbody>',
-				'tbody_close'           => '</tbody>',
-				'row_start'             => '<tr class=lightgrey>',
-				'row_end'               => '</tr>',
-				'cell_start'            => '<td>',
-				'cell_end'              => '</td>',
-				'row_alt_start'         => '<tr class=white>',
-				'row_alt_end'           => '</tr>',
-				'cell_alt_start'        => '<td>',
-				'cell_alt_end'          => '</td>',
-				'table_close'           => '</table>'
-			);
-			$this->load->library('table');
-			$this->load->database();
-			$this->load->model('Genius_model','genius');
+	/* Dal model ottento le scquadre scelte */
+	/* Dal model ottento il prodotto  */
+	$SquadreScelteTemplate = array(
+		'table_open'            => '<table id="squadreScelte" border="1" cellpadding="4" cellspacing="0" width="100%">',
+		'thead_open'            => '<thead class="red" align="center">',
+		'thead_close'           => '</thead>',
+		'heading_row_start'     => '<tr>',
+		'heading_row_end'       => '</tr>',
+		'heading_cell_start'    => '<th>',
+		'heading_cell_end'      => '</th>',
+		'tbody_open'            => '<tbody>',
+		'tbody_close'           => '</tbody>',
+		'row_start'             => '<tr class=lightgrey>',
+		'row_end'               => '</tr>',
+		'cell_start'            => '<td>',
+		'cell_end'              => '</td>',
+		'row_alt_start'         => '<tr class=white>',
+		'row_alt_end'           => '</tr>',
+		'cell_alt_start'        => '<td>',
+		'cell_alt_end'          => '</td>',
+		'table_close'           => '</table>'
+	);
+	$this->load->library('table');
+	$this->load->database();
+	$this->load->model('Genius_model','genius');
 
-			$squadra =$_GET['squadra'];
-			$risultati =$_GET['risultati'];
-			
-			$scr =	$this->genius->ajax_squadra($squadra);	
-			
-			$stat_pareggiate = 0;
-			$stat_perse = 0 ;
-			$stat_vinte = 0 ;
+	$squadra =$_GET['squadra'];
+	$risultati =$_GET['risultati'];
 
-
-			$golFatti =0 ;
-			$golSubiti =0 ;
-
-			$mediaGol=0;
+	$scr =	$this->genius->ajax_squadra($squadra);	
+	$stat_pareggiate = 0;
+	$stat_perse = 0 ;
+	$stat_vinte = 0 ;
+	$golFatti =0 ;
+	$golSubiti =0 ;
+	$mediaGol=0;
 
 	foreach ($scr as  $key=> $value) {
-	
-	$pos = 0 ;
 
-	if  ( strcmp(trim($value['squadraA']) ,trim($squadra) ) ){
-					$pos =2 ;
+		$pos = 0 ;
 
-					$golFatti = $golFatti+ $value['risA'] ;
-					$golSubiti =$golSubiti +  $value['risB'];
+		if  ( strcmp(trim($value['squadraA']) ,trim($squadra) ) ){
+			$pos =2 ;
+			$golFatti = $golFatti+ $value['risA'] ;
+			$golSubiti =$golSubiti +  $value['risB'];
+		}
 
+		if  ( strcmp(trim($value['squadraB']) , trim($squadra) ) ){
+			$pos =1 ;
+			$golFatti =  $golFatti + $value['risB'] ;
+			$golSubiti = $golSubiti + $value['risA'];
+		} 
 
-				}
+		if ( $pos == 1 &&  $value['risA'] > $value['risB']    ){
 
-	if  ( strcmp(trim($value['squadraB']) , trim($squadra) ) ){
-					$pos =1 ;
-
-					$golFatti =  $golFatti + $value['risB'] ;
-					$golSubiti = $golSubiti + $value['risA'];
-
-				} 
-
+			$scr[$key]['vinto'] = "<span class='vittoria'>1 </span> ";
 
 
-				
-	if ( $pos == 1 &&  $value['risA'] > $value['risB']    ){
+			$stat_vinte++;
 
-					$scr[$key]['vinto'] = "<span class='vittoria'>1 </span> ";
+		} else  if ( $pos == 1 &&  $value['risA'] < $value['risB']    ){
+			$scr[$key]['vinto'] = "<span class='perdita'>1 </span> ";
+			$stat_perse++;
 
-
-					$stat_vinte++;
-
-				} else  if ( $pos == 1 &&  $value['risA'] < $value['risB']    ){
-
-					$scr[$key]['vinto'] = "<span class='perdita'>1 </span> ";
-
-					$stat_perse++;
-
-
-
-				} else 	if (  $pos == 2  & $value['risA'] < $value['risB'])
-				{
-					$scr[$key]['vinto'] = "<span class='vittoria'>2</span> ";
-					$stat_vinte++;
-
-				}
-				elseif ( $pos==2 &&  $value['risA'] > $value['risB']   )
-				{
-					$scr[$key]['vinto'] = "<span class='perdita'>2</span> ";
-					$stat_perse++;
-
-				} 	elseif ($value['risB']== $value['risA']){
-
-					$scr[$key]['vinto'] = "X";
-					$stat_pareggiate++;
-				} 
-			}
-
-
-			$value['squadraA']="";
-			$value['squadraB']="";
-
-								$mediaGol =  $golSubiti /$golFatti ;
-
-			
-			$c0 =  array('data', 'evento', 'Sq. A', 'Sq. B', 'Vinto','vittoria'	);
-			$this->table->set_heading($c0 );
-			$this->table->set_template($SquadreScelteTemplate);
-	 	 /*	 	 	
-	 	 	Roma 25 ottobre 2017
-			qui restiuisco tutto la tabella 
-			mentre in questo modo solo l array */			
-			$tot  = $stat_vinte + $stat_perse + $stat_pareggiate ;
-			if ( !is_null($risultati) ){
-
-			echo $this->get_tabellaGrafico( $squadra, $tot, $stat_vinte , $stat_perse ,$stat_pareggiate  , $golFatti , $golSubiti , $mediaGol   );
-	
-
-			} else {
-
-					echo     $this->genius->ajax_squadra_link($squadra);
-	                 echo $this->get_tabellaGrafico( $squadra, $tot, $stat_vinte , $stat_perse ,$stat_pareggiate  , $golFatti , $golSubiti , $mediaGol  );
-					echo     $this->table->generate($scr);
-	
-			}
-
-			
-			
+		} else 	if (  $pos == 2  & $value['risA'] < $value['risB'])
+		{
+			$scr[$key]['vinto'] = "<span class='vittoria'>2</span> ";
+			$stat_vinte++;
 
 		}
-		
+		elseif ( $pos==2 &&  $value['risA'] > $value['risB']   )
+		{
+			$scr[$key]['vinto'] = "<span class='perdita'>2</span> ";
+			$stat_perse++;
+
+		} 	elseif ($value['risB']== $value['risA']){
+
+			$scr[$key]['vinto'] = "X";
+			$stat_pareggiate++;
+		} 
+	}
+
+
+	$value['squadraA']="";
+	$value['squadraB']="";
+
+	$mediaGol =  $golSubiti /$golFatti ;
+
+
+	$c0 =  array('data', 'evento', 'Sq. A', 'Sq. B', 'Vinto','vittoria'	);
+	$this->table->set_heading($c0 );
+	$this->table->set_template($SquadreScelteTemplate);
+/*	 	 	
+Roma 25 ottobre 2017
+qui restiuisco tutto la tabella 
+mentre in questo modo solo l array */			
+$tot  = $stat_vinte + $stat_perse + $stat_pareggiate ;
+if ( !is_null($risultati) ){
+
+	echo $this->get_tabellaGrafico( $squadra, $tot, $stat_vinte , $stat_perse ,$stat_pareggiate  , $golFatti , $golSubiti , $mediaGol   );
+
+
+} else {
+
+	echo     $this->genius->ajax_squadra_link($squadra);
+	echo $this->get_tabellaGrafico( $squadra, $tot, $stat_vinte , $stat_perse ,$stat_pareggiate  , $golFatti , $golSubiti , $mediaGol  );
+	echo     $this->table->generate($scr);
+
+}
+
+
+
+
+}
+
 
 
 
@@ -724,43 +700,53 @@ public function filterGol(){
 		calcolo dei nogoa
 */
 public function filterNOGol(){
-			$template = array(
-				'table_open'            => '<table  id="tableNoGol" class="mk" border="1" cellpadding="4" cellspacing="0" width="100%" >',
-				'thead_open'            => '<thead>',
-				'thead_close'           => '</thead>',
-				'heading_row_start'     => '<tr>',
-				'heading_row_end'       => '</tr>',
-				'heading_cell_start'    => '<th>',
-				'heading_cell_end'      => '</th>',
-				'tbody_open'            => '<tbody>',
-				'tbody_close'           => '</tbody>',
-				'row_start'             => '<tr class=lightgrey>',
-				'row_end'               => '</tr>',
-				'cell_start'            => '<td>',
-				'cell_end'              => '</td>',
-				'row_alt_start'         => '<tr class=white>',
-				'row_alt_end'           => '</tr>',
-				'cell_alt_start'        => '<td>',
-				'cell_alt_end'          => '</td>',
-				'table_close'           => '</table>'
-			);
-			
-			$this->load->library('table');
-			$this->table->set_template($template);
-			
-			$c0 =  array(    'id',  'data', 'Evento', 'Ora', 'note',' 1 ', ' X ', '2',' GolG ',' NoGol',' OV25', 'UN25 ', '1X', '2X', '12');
-			$this->table->set_heading($c0 );
+		$template = array(
+			'table_open'            => '<table  id="tableNoGol" class="mk" border="1" cellpadding="4" cellspacing="0" width="100%" >',
+			'thead_open'            => '<thead>',
+			'thead_close'           => '</thead>',
+			'heading_row_start'     => '<tr>',
+			'heading_row_end'       => '</tr>',
+			'heading_cell_start'    => '<th>',
+			'heading_cell_end'      => '</th>',
+			'tbody_open'            => '<tbody>',
+			'tbody_close'           => '</tbody>',
+			'row_start'             => '<tr class=lightgrey>',
+			'row_end'               => '</tr>',
+			'cell_start'            => '<td>',
+			'cell_end'              => '</td>',
+			'row_alt_start'         => '<tr class=white>',
+			'row_alt_end'           => '</tr>',
+			'cell_alt_start'        => '<td>',
+			'cell_alt_end'          => '</td>',
+			'table_close'           => '</table>'
+		);
+		
+		$this->load->library('table');
+		$this->table->set_template($template);			
+		$c0 =  array(    'id',  'data', 'Evento', 'Ora', 'note',' 1 ', ' X ', '2',' GolG ',' NoGol',' OV25', 'UN25 ', '1X', '2X', '12');
+		$this->table->set_heading($c0 );
 
-			
-			$this->load->database();
-			$this->load->model('Genius_model','genius');
+		
+		$this->load->database();
+		$this->load->model('Genius_model','genius');
 
-			$weakTeam =$this->genius->bestSegno();	
-			
+		$weakTeam =$this->genius->bestSegno();	
+		
 		//$data['numero'] = ":  " . $weakTeam[1];
 		//$this->load->view( 'SquadreDeboliinsertForm', $data  );
 			return  $this->table->generate($weakTeam); 
 		}
+
+
+
+
+
+
+
+
+
+
+
 /*
 		calcolo dei nogoa
 */

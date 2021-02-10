@@ -1,3 +1,22 @@
+
+/*son gli eventi con l'indice piu alto */
+
+SELECT 
+    *   
+FROM
+    schedine.Genius
+        INNER JOIN
+    schedine.pronostici ON pronostici.idnew_table = Genius.id_pronostici
+    where pronostici.data => now()  order by Genius.add desc limit 6
+    
+
+
+
+
+
+
+
+
 /*
         squadre che sono ad 1.40 poco sicure e 1.70   stanno  nel campionato 
         italiano tutte al 1 e leggermente su X
@@ -112,7 +131,7 @@ WHERE
 
 ;
 
-/*Union devono essere uguali*/
+/*Union devono essere uguali i campi */
 
 
 

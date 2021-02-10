@@ -62,9 +62,6 @@ public function RenameSchedine(){
 
 */
 
-
-
-
 public function superVittoria ($paramMIn = 1.70 ){	
   
 
@@ -236,9 +233,6 @@ FROM
 WHERE
     squadraB = '{$squadraA}' AND data > '{$dalal}' order by data desc;";
 
-
-
-
 	$query = $this->db->query( $sql );
 	$res =  $query->result_array();
 
@@ -280,9 +274,6 @@ public function VinceiteGG ($value=1.6){
 	order by pronostici.data asc	;";
 
 	// ottengo il valore che cercavo 
-
-
-
 
 	$query = $this->db->query( $sql );
 	$res =  $query->result_array();
@@ -389,26 +380,42 @@ public function WeakTeam(){
 
 	ci sono altre squadre da cui scegliere le varie top class dei campionati    
 	*/
-	public function StrongTeam (){
+	public function StrongTeam ($tipologia ){
 	/*
 	nb miki  prodotto non somma
 	*/
-	$sql ="Select  squadra_nome from  schedine.squadre where TipologiaSquadra='vincente'  ; ";
-	// ottengo il valore che cercavo 
-	
 
+	switch ($tipologia) {
+
+	case 'TopTeam':
 	$sql ="SELECT Squadra as 'squadra_nome' FROM `schedine`.`TopTeam`  order by `TopTeam`.`Last5` desc limit 12";
 
+	# code...
+	break;
+	case 'Strong':
+	$sql ="Select  squadra_nome from  schedine.squadre where TipologiaSquadra='vincente'  ; ";
+
+	# code...
+	break;
+	case 'TopOver25':
+	$sql ="SELECT Squadra as 'squadra_nome' FROM `schedine`.`TopOver25`  order by `TopOver25`.`mediaGol` desc limit 12";
+
+	# code...
+	break;
+		
+		default:
+			# code...
+			break;
+	}
+
+	// ottengo il valore che cercavo 
 
 	$query = $this->db->query( $sql );
 	$res =  $query->result_array();
 
-
 	$squ = array();
-	$sql = "   Select idnew_table,
-	data, 
-	pronostici.evento,
-	CONCAT('<span class=\'edit\'   mk=',  note,'></span> &nbsp;')   ,            
+	$sql = "   Select idnew_table,	data, 	pronostici.evento,
+	concat('<span class=\'edit\'   mk=',  note,'></span> &nbsp;')   ,            
 	concat('<evento mk=id=', idnew_table ,'&seg=1>',segno1,'</evento>' ) , 
 	concat('<evento mk=id=', idnew_table ,'&seg=x>',segnox,'</evento>' ) , 
 	concat('<evento mk=id=', idnew_table ,'&seg=2>',segno2,'</evento>' ),
@@ -838,11 +845,7 @@ public function SquadreScelte( $filter = 'oggi'  ){
 		schedine.pronostici        
 		ON pronostici.note= Genius.evento 
 		where pronostici.data >= curdate()
-		order by schedine.pronostici.data asc ";
-
-		
-
-		
+		order by schedine.pronostici.data asc ";	
 		 
 
 		break;
@@ -1332,12 +1335,7 @@ public function SendToDb1( $sql ){
 		$ret  = NULL  ; 
 	// echo $sql ;
 
-	//        $this->db->insert('pronostici', $sql);
-
-
-
-
-			
+	//        $this->db->insert('pronostici', $sql);			
  $this->db->query( $sql );
 		
 	 	

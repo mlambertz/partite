@@ -237,7 +237,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
       <li><a href="#tabs-1">Punti per 5 </a></li>
       <li><a href="#tabs-2"><i class="fa fa-heart " aria-hidden="true"></i> &nbsp;SuperVittoria</a></li>
       <li><a href="#tabs-3">Quote175</a></li>
-      <li><a href="#tabs-5">Prossimi venturi over 10</a></li>
+      <li><a href="#tabs-5">Squadre Top Over 2.5</a></li>
       <li><a href="#tabs-6">Squadre Forti</a></li>
       <li><a href="#tabs-7">Squadre Deboli </a></li>
       <li><a href="#tabs-8">Squadre Gol</a></li>
@@ -266,11 +266,11 @@ defined('BASEPATH') OR exit('No direct script access allowed');
   </div>
   <div id="tabs-5">
     <div>
-      <h4>Eventi prossimi venturi</h4>
-      <h4> <?php echo $a_testo; ?> </h4>
-      <?php echo $a; ?>
+      <h4>Eventi prossimi venturi con squadre aventi  media gol over 1.85 a partia cioè over25 sono <?php echo $SquadreOver25Numero; ?></h4>
+   <?php echo $SquadreOver25; ?> 
     </div>
   </div>
+
   <div id="tabs-6">
     <div>
       <h3>Squadre Forti </h3>
