@@ -1,8 +1,6 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 class Analisi extends CI_Controller {
-
-
 public function index()
 {
 
@@ -47,8 +45,6 @@ public function index()
 		}
 		
 		var_dump( $l)  ;
-
-
 		switch ($l) {
 			case 'assenti':
 			$t = "Risultati delle partite (ancora) mancanti" ;
@@ -89,8 +85,6 @@ public function index()
 			
 		}
 
-
-
 		$this->load->model('squadre_model','squadre');	
 
 		$query = $this->analisi->get_last_ten_entries($l);	
@@ -105,8 +99,6 @@ public function index()
 		$data['Commentitesto'] =   $t   ;
 		$this->load->view('analisiView' ,  $data  );
 	}
-
-
 
 	
 	public function insert_risultati(){
@@ -144,8 +136,6 @@ public function index()
 		   
 		    if ($v){
 			$return =  "SuccessDelete". $ret ;
-
-
 		    }
 		    	echo $return ;
 
@@ -174,8 +164,6 @@ public function index()
 		}
 
 
-
-
 public function GraficaMatch($squadra1 , $squadra2 ){		
 
 	$this->load->model('analisi_model','analisi');
@@ -195,8 +183,6 @@ public function GraficaMatch($squadra1 , $squadra2 ){
 							$arrSq1[$nome]['vittoria']="<span class='yellow'> X </span>";
 				}				
 		}
-
-
 
 		foreach( $arrSq2 as $nome => $value){
 

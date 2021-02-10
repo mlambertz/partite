@@ -3,12 +3,8 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 class Squadre extends CI_Controller {
 
-
-
 	public function index()
 	{
-
-
 
 		$template = array(
 			'table_open'            => '<table border="1" id="tableSquadre" cellpadding="4" cellspacing="0">',
@@ -40,25 +36,15 @@ class Squadre extends CI_Controller {
 		$this->load->library('table');
 		$this->table->set_template($template);
 
-
-
 		$this->load->library('calendar');
 
 		$data['calendar']= $this->calendar->generate();
 		$data['sqlresult']= "";
-
-
 	//   $this->table->set_heading($c4 );
-
-
 		$c100 =  array('Canc'	, 'Edita',' nome ' , 'campionat0' , 'logo','commento','squadra', 'Val Num','Cod Diretta', 'num' , 'tipologia'		);
 
 		$top =  array('Squadra'	, 'Campionato',' Giocate ' , '- Last5 / max(15) - ' , '- Last10 / max(30)-'		);
-
-
 		$this->table->set_heading($c100 );
-
-
 		$this->load->database();
 		$this->load->model('Squadre_model','squadre');		
 		$weakTeam =$this->squadre->ViewSquadre();	
@@ -71,21 +57,15 @@ class Squadre extends CI_Controller {
 		$weakTeam =$this->squadre->ViewOtherTeam('Serie A');	
 		$data['squadreA'] =   $this->table->generate($weakTeam[0]);
 		$data['numeroSquadreA'] = ":  " . $weakTeam[1];
-
-
 		$this->table->set_heading($c100 );
 		$weakTeam =$this->squadre->ViewOtherTeam('[Svezia / AllSveskan]');	
 		$data['squadreSvezia'] =   $this->table->generate($weakTeam[0]);
 		$data['numeroSvezia'] = ":  " . $weakTeam[1];
 
-
-
 		$this->table->set_heading($c100 );
 		$weakTeam =$this->squadre->ViewOtherTeam('Serie B');	
 		$data['squadreSerieB'] =   $this->table->generate($weakTeam[0]);
 		$data['numeroSquadreB'] = ":  " . $weakTeam[1];
-
-
 
 		$this->table->set_heading($top);
 		$tb = 	$this->squadre->ViewTopTeam();
@@ -93,13 +73,7 @@ class Squadre extends CI_Controller {
 		
 
 		$this->load->view( 'SquadreView', $data  );
-
-
 	}
-
-
-
-
 
 
 	public function delete(){
@@ -113,8 +87,6 @@ class Squadre extends CI_Controller {
 
 	}
 
-
-
 	public function new() {
 
 	/*
@@ -122,26 +94,16 @@ class Squadre extends CI_Controller {
 	*/
 
 		$this->load->view('commentiEdit');
-
-
 	}
 
 
-
-
 	public function edit (){
-
-
 		$this->load->helper(array('form', 'url'));
 		$this->load->library('form_validation');
 
 		$id  = $_GET['id'];
-
-
 		$this->load->database();
 		$this->load->model('squadre_model','squadre');
-
-
 		$res = $this->squadre->edit($id);
 
 	//$data = $res[0];
@@ -160,16 +122,10 @@ class Squadre extends CI_Controller {
 		$data['squadra_note']= $res[0][0]['squadra_note'];
 		$data['SquadraImmagine']=$res[0][0]['squadraImmagine'];
 
-
-
 		$data['squadra_modulo']=$res[0][0]['squadra_modulo'];
 
 		$this->load->view('SquadreEditView' , $data );
-
-
           //$this->index();
-
-
 	}
 
 	public function insertSquadreDeboli(){
@@ -185,8 +141,6 @@ class Squadre extends CI_Controller {
 		$this->index();
 
 	}
-
-
 
 
 	public function save_update ()   {
@@ -209,11 +163,7 @@ class Squadre extends CI_Controller {
 			//$this->load->view('formsuccess');
 
 			$this->index();
-
-
 		}
 	}
-
-
 
 }

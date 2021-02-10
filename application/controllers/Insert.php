@@ -26,8 +26,6 @@ class Insert extends CI_Controller {
 		$this->load->database();
 
 		$query = $this->db->query("SELECT * FROM pronostici where data >=  now() and segno1 < '1.25' or   segno2 < '1.25'");
-
-
 		$this->load->view('insertView'   );
 	}
 }

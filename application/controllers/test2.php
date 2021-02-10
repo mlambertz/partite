@@ -1,8 +1,6 @@
 <?php
 # Hiroshima - Yokohama FC  G:21/V:9/Sc:9 - G:24/V:7/Sc:16
 # barcellona  G:19/V:11/Sc:4
-
-
 #betis  20/V:8/Sc:9
 
 $aNome="Barcellona";
@@ -15,8 +13,6 @@ $aLastTen =23;		// 23 su 30
 $aPareggi = $aGiocate -$avittorie -$aSconfitte ;
 
 
-
-
 $bNome ="Betis";
 
 $bGiocate 	= 20;
@@ -27,15 +23,11 @@ $bpotenza 	= 1 ;
 $bLastFive 	= 8 ; // 1 vittoria 2 pareggi 8/15 max
 $bLastTen = 15 ;  // 15 su 30 la meta
 $bPareggi = $bGiocate -$bvittorie -$bSconfitte ;
-
-
 echo "\n". $aNome ;
 
 echo  round($aSconfitte / $aGiocate,2 )   ."\t \tA perdite";
 echo "\n";
 echo round($avittorie / $aGiocate ,2) . "\t A vincite " ;
-
-
 echo "\n*******************************************"; 
 echo "\n";
 
@@ -56,8 +48,6 @@ $thissegno1 	=0;    //$this->segno1;
 $thissegno2 	=0;		//$this->segno2
 $thissegnoX2 	=0;	   //$this->segnoX2;
 $thissegnoX 	=0;		//$this->segnoX; 
-
-
 // ci mettiamo anche il random
  $rda  = rand(1,3); 			
 
@@ -65,8 +55,6 @@ echo  $rda;
 
 $aNome="Barcellona";
 $bNome ="Betis";
-
-
 $indexWinTeamA =null;
 $indexWinTeamB =null;
 
@@ -77,8 +65,6 @@ $indexLostteamB =round( $bSconfitte / $bGiocate ,2 );
 
 $indexWinTeamA 	=round( $avittorie  / $aGiocate ,3 );
 $indexWinTeamB 	=round( $bvittorie  / $bGiocate ,3 );
-
-
 echo "*********************************";
 
 echo "\n" ;
@@ -101,27 +87,17 @@ if (  ($indexWinTeamA > $indexWinTeamB)  && ($indexLostteamA < $indexLostteamB )
 	if ($aLastFive > 9 ) {
 		$ret = "Eccezionale  A 3V1X ". $aNome ;
 		$thissegno = "111";
-
-
 	} else if ($aLastFive > 7 ){
 		$ret = "Ottima A". $aNome;
 		$thissegno = "11";
-
-
 	} else 	if ($aLastFive > 4 ){
 
 		$ret = "Benino1v2pareggi ". $aNome;
 		$thissegno = "1";
-
-
 	} else {
 		$ret ="schifezza A ". $aNome;
 		$thissegno = "ZeroA" ;
-
-
 	}
-
-
 
 } else 
 {
@@ -132,35 +108,21 @@ if (  ($indexWinTeamA > $indexWinTeamB)  && ($indexLostteamA < $indexLostteamB )
 		$thissegno = "222";
 
 	}else if ($bLastFive > 7 ){
-
-
 		$ret = "Ottima B  ". $bNome ;
 		$thissegno = "22";
-
-
 
 	} else 	if ($bLastFive > 4 ){
 
 		$ret = "Buona  B". $bNome ;
 		$thissegno = "2";
-
-
 	}else {
 		$ret ="schifezza B". $bNome ;
 		$thissegno = "zeroB";
-
-
 	}
 
-
-
 }
-
-
 return 	 array(  "segno"=>$thissegno, "scelta" => $ret  );	
 
 return $ret ;
 
 }
-
-

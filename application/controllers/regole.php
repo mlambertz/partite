@@ -1,13 +1,9 @@
 <?php
 
 
-
-
 $segx=0;
 $seg2=2.1;
 $seg1=2.1;
-
-
 $squadraAValo ="squadra V p E";
 $squadraBValo = "suqdra VP E";
 
@@ -15,8 +11,6 @@ if( $segx>0 and $segx<3){
 	#regola 0 DEVI CAMBIARE IL CSS DEVE ESSERE ROSSO
 	$StrValore  = "<span  class='evi7'>Segna X fisso !/ Sempre pareggio/REG0 </span>";
 	$StrValoreDati  = "<span class=''> " .  $squadraAValo  ." - ".   $squadraBValo  ."</span>";
-
-
 
 } elseif ( ($seg1>2.54 and $seg1<2.62) and ($segx>2.90 and $segx< 3.4) and ( $seg2>	2.8 and $seg2<3.1)){
 	//regola1
@@ -45,15 +39,11 @@ if( $segx>0 and $segx<3){
 	$StrValore  = "<span class='evi1'>Regno del GOL GOL / REG 6 </span>";
 	$StrValoreDati  = "<span class=''> " .  $squadraAValo  ." - ".   $squadraBValo  ."</span>";
 }
-
-
 elseif ( ($seg1>2.55 and $seg1<2.63) and ($segx>2.90 and $segx< 3.4) and ( $seg2>	2.60 and $seg2<3))
 {	#regola7
 
 	$StrValore  = "<span class='evi1'>Segna Over2.5 / Segna  Goal /REG7 </span>";
 	$StrValoreDati  = "<span class=''> " .  $squadraAValo  ." - ".   $squadraBValo  ."</span>";
-
-
 }
  
  elseif ( $seg2 >=2.6 and $seg2 <= 3.8  and $seg1 >= 2.3  and $seg1 < 2.55 and $segx >2.00 )
@@ -76,7 +66,5 @@ elseif ( ($seg1>2.55 and $seg1<2.63) and ($segx>2.90 and $segx< 3.4) and ( $seg2
 	$StrValore = "<span class='evi2'> Segno GG < 1.63 /REG11 </span>";
 
 } 
-
-
 echo $StrValore;
 

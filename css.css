@@ -1,3 +1,9 @@
+@font-face { font-family: Alef ; src: url('./fonts/Alef-Regular.ttf'); } 
+
+@font-face { font-family: Alef Bold ; src: url('./fonts/Alef-Bold.ttf'); } 
+
+
+
 p.footer {
 text-align: right;
 font-size: 11px;
@@ -44,7 +50,7 @@ color: white;
 
 .evidenzia {
 background: #e9e9e9;
-/* font-family: comic; */
+ font-family: Alef; 
 color: black;
 width: auto;
 border: red;
@@ -378,7 +384,7 @@ span.yellow {
   background: linear-gradient(70deg, #0227921a 0%, #afe2ed 100%);
   right: 10px;
   z-index: 30;
-  top: 600px;
+  top: 80%;
 }
 
 .TotaleVincita {
@@ -425,7 +431,7 @@ width: 200px;
 
 
 .lightgrey {
-  font-family: 'Alef', sans-serif;
+  font-family: Alef , sans-serif;
   background-color: lightgray;
   font-size: 14px;
   /* padding: 26px; */
@@ -434,23 +440,13 @@ width: 200px;
 
 
 .white {
-  font-family: 'Alef', sans-serif;
+  font-family: Alef , sans-serif;
   font-size: 14px;
     height: 29px;
 
 }
 
-.evidenzia {
-  background: #e9e9e9;
-  /* font-family: comic; */
-  color: black;
-  width: auto;
-  border: red;
-  border: ;
-  padding: 14px;
-  /* margin-left: 10px; */
-  font-size: 15px;
-}
+
 
 
 .red {

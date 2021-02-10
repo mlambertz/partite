@@ -5,8 +5,6 @@ class Commenti extends CI_Controller {
 
 	
 public function index()	{
-
-
 	$template = array(
 			'table_open'            => '<table id="tablecommenti" border="0" cellpadding="4" cellspacing="0">',
 
@@ -34,8 +32,6 @@ public function index()	{
 			'table_close'           => '</table>'
 	);
 
-
-
 	$this->load->library('calendar');		
 	$data['calendar']= $this->calendar->generate();
 	$this->load->library('table');
@@ -57,12 +53,8 @@ public function index()	{
 		
 		$data['Commentitesto'] =  "Commenti, domande argomenti, clicca per filtrare  "  ;
 
-
-
 		$this->load->view('commentiView' ,  $data  );
 	}
-
-
 
 
 	public function insert(){
@@ -79,10 +71,6 @@ public function index()	{
 
 	}
 
-
-
-
-
 	public function delete(){
 
 		$this->load->database();
@@ -98,8 +86,6 @@ public function index()	{
 	}
 
 
-
-
  public function update(){
 
 	$commenti =  new stdClass;	  
@@ -110,21 +96,13 @@ public function index()	{
 	$commenti->data =	$_POST['data'];
 	$commenti->advise=	$_POST['advise'];
 	$commenti->squadra =	$_POST['squadra'];
-
-
 	$this->db->where('idcommenti', $_POST['idcommenti']);
 	$this->db->update('commenti', $commenti);
-
-
 
 		$this->index();
 		
 
-
-
 	}
-
-
 public function edit_one_commenti($id){
 
 		$this->load->database();
@@ -145,13 +123,9 @@ public function edit_one_commenti($id){
 		$this->load->view('commentiEdit' ,  $data  );
 
 	}
-
-
 	
 
 public function filtra(){
-
-
 
 		$template = array(
 			'table_open'            => '<table id="tablecommenti"  border="0" cellpadding="4" cellspacing="0">',
@@ -194,8 +168,6 @@ public function filtra(){
 		$this->load->view('commentiView' ,  $data  );
 
 	}
-
-
 	public function new() {
 
 		/*
@@ -215,9 +187,5 @@ public function filtra(){
 			$data['Commentitesto'] =  "Miei commenti "  ;
 
 
-
-
 		}
-
-
 	}

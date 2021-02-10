@@ -816,6 +816,18 @@ $( "#ModalWindow2" ).on( "click", function() {
 
 
 
+   	function getBrowserName() {
+   	  var browserNames = ["Chrome", "Firefox", "MSIE", "Opera", "Safari"];
+   	  for(var i in browserNames) {
+   	  if (window.navigator.userAgent.indexOf(browserNames[i]) > -1) break
+   	  }
+   	  return browserNames[i];
+   	}
+
+var x = getBrowserName();
+
+console.info(x );
+
    	var numero = 0;
    	var content = "";
    	var va=0;

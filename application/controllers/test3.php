@@ -6,18 +6,6 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
 	$evento= "[Italia / Serie A] Atalanta - Torino"; 
 
 	$evento = "[Italia / Serie A] Sassuolo - Spezia";
@@ -31,14 +19,10 @@
 	$ShortEvento = str_replace("[Svezia / Svezia I Div]", "[  AllSveskan ]", $ShortEvento);
 	$ShortEvento = str_replace("[Italia / Serie A]", "[SA] ", $ShortEvento);
 	$ShortEvento = str_replace("[Italia / Serie B]", "[SB] ", $ShortEvento);
-
-
 	$ShortEvento = str_replace("[Spagna / Liga]", "[Liga]", $ShortEvento);
 
 	$ShortEvento = str_replace("[Inghilterra / Premier League]", "[PL] ", $ShortEvento);
 		$ShortEvento = str_replace("[Francia / Ligue 1]", "[ L1]", $ShortEvento);
-
-
 
 	$value['evento']=$ShortEvento;
 
@@ -54,14 +38,10 @@
 
    //echo $ShortEvento;
 
-
-
    
 
    	if ( .4 < .6 ){
 
    		echo "true ";
    	} else 
-
-
    

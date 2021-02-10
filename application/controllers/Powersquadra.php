@@ -17,18 +17,12 @@ class Powersquadra extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 
-
-
 public function index($squadra){
 
 echo  $squadra  . "xxxxx";
 
 }
-
-
 public function getAjaxPower($squadra = null ){
-
-
 	if ( is_null($squadra) ) {
 
 		return  NULL ;
@@ -38,17 +32,11 @@ public function getAjaxPower($squadra = null ){
 			$squadra  =		$_POST['NomeSquadra'];
 
 			$query = $this->db->query(" SELECT *   FROM `schedine`.`PowerSquadra` where squadra ='".$squadra. "';"); 
-
-
 			$row = $query->row();
 
 		$ret = 	 $row->Vinte.",". $row->Perse .",". $row->Pareggiate .",". $row->GolFatti .",". $row->GolSubiti .",". $row->mediaGol ;	
 				echo    $ret ;
-
-
 		}
-
-
 
 
 	}

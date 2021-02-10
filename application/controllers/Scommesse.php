@@ -1,18 +1,10 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
-
-
 class Scommesse extends CI_Controller {
-
-
-
-
 public  $all ;
 
 public function index()	{	
-
-
 	$template = array(
 		'table_open'            => '<table  id=tableScommesse width=100% border=1 >',
 		'thead_open'            => '<thead>',
@@ -40,8 +32,6 @@ $this->load->library('table');
 $this->load->database();
 $this->load->model('scommesse_model','scommesse');
 $this->load->model('config_model', 'scrivi');//
-
-
 $seg1 =0;
 $seg2 =0;
 $segx =0;
@@ -67,8 +57,6 @@ $squadraAValo="mk";
 $squadraBValo="mk";
 
 $all = null ;
-
-
 
 foreach ($query as  $value) {
 	$StrValore ="-"; 
@@ -103,13 +91,9 @@ foreach ($query as  $value) {
 	$ShortEvento = str_replace("[Spagna / Liga]", "[Liga]", $ShortEvento);
 	$ShortEvento = str_replace("[Svezia / Svezia I Div]", "[  AllSveskan ]", $ShortEvento);
 	$ShortEvento = str_replace("[Germania / Bundesliga]", "[Bunden] ", $ShortEvento);
-
-
 	$value['evento']=$ShortEvento;
 
-	$squadre = explode("-", $evento );	
-
-	
+	$squadre = explode("-", $evento );		
 
 	$string =$squadre[0];
 	$pattern = '/\[(\w*) \/ (\w*|\w*\s\w*|\w*\s\w*\s\w+)\] (\w*|\w*\s\w*)/i';
@@ -125,27 +109,17 @@ foreach ($query as  $value) {
 			echo $squadraA ."<br>";
 			die("caratteri spuri nel database");
 		}
-
-
 		$squadraB = trim($squadre[1]);
-
-
 		$AValobj =  	$this->AggiornaSquadra($squadraA);	
 		$BValobj =		$this->AggiornaSquadra($squadraB);		
 
 		$id  = $value['note'];				
-
-
 		if ( $test ){
 
 			// var_export($AValobj);
 		}
 
-	
-
-
-
-		$StrValore=null;
+			$StrValore=null;
 		$StrValoreDati= null;
 			$squadraAValo = "G:". $AValobj->Giocate. "/V:". $AValobj->Vittorie ."/Sc:" .$AValobj->Perse."" ;
 			$squadraBValo = "G:". $BValobj->Giocate . "/V:". $BValobj->Vittorie."/Sc:" .$BValobj->Perse."" ;
@@ -155,8 +129,6 @@ foreach ($query as  $value) {
 			if(  $nome->sq_nome=== trim($squadraA)) {
 				$squadraAValo = "<b>".$squadraAValo."</b> <img width=30 height=30 src='".$nome->pic. "'></img>";
 				$AValobj->Potenza = $nome->sq_forza;
-
-
 			} 
 			if(  $nome->sq_nome=== trim($squadraB)) {
 				$squadraBValo = "<b>".$squadraBValo."</b><img width=30 height=30 src='".$nome->pic. "'></img>";
@@ -220,11 +192,7 @@ public function html_save_scommesse(){
 	$this->load->database();
 	$this->load->model('genius_model','genius');	
 	$this->genius->RenameSchedine();
-}
-
-
-
-	/*
+}	/*
 
 		 Questa funzione aggiorna i dati della squara in modo di avere 
 		 dei dati sempre precisi
@@ -233,12 +201,8 @@ public function html_save_scommesse(){
 		 Array ( [0] => Array ( [Squadra] => Manchester United [giocate] => 0 [VittorieCasa] => 0 [vittorieFuori] => 0 [vittorieTotali] => 0 [PerseIncasa] => 0 [PerseFuoriCasa] => 0 [perse] => 0 [pareggiate] => 0 [Gol_Fatti] => [GolSubiti] => ) ) 
 
 	*/
-
-
 private function AggiornaSquadra($squadra)
 {
-
-
 	if (!strcasecmp($squadra,"Paris Saint" >= 0 )){
 		$squadra ="Paris SG";
 	}
@@ -254,8 +218,6 @@ private function AggiornaSquadra($squadra)
 	if (!strcasecmp($squadra,"Oita Trinita")){
 		$squadra ="Oita";
 	}
-
-
 	if (!strcasecmp($squadra,"Shonan Bellmare ")){
 		$squadra ="Oita";
 	}
@@ -316,10 +278,6 @@ return $dati;
 
 }
 
-
-
-
-
 public function registra_scommesse($scommesseValore,$id,$sqH ,$sqOut,$dt, $squatot,$seg1,$segx,$segn2,$segg=100,$seng=100){
 
 	
@@ -341,10 +299,6 @@ public function registra_scommesse($scommesseValore,$id,$sqH ,$sqOut,$dt, $squat
 	return null ;
 
 }
-
-
-
-
 private	 function history()
 		 {
 		 	
@@ -387,15 +341,9 @@ private	 function history()
 		 	$data['Scommessetesto'] =  " Analisi Automatica Dati  AAD"  ;
 		 	$this->load->view('scommesseView' ,  $data  );
 		 }
-
-
 		}
 
-
-
 class ArtificialIntelligence  {
-
-
 	/*
 
 	I gotta stay high all the time
@@ -430,50 +378,45 @@ class ArtificialIntelligence  {
 	I gotta stay
 	*/
 
-	public  $data 			='20180427' ;
-	public  $dc12 			=0;
-	public  $dc1x  			=0 ;
-	public  $dc2x 			=0;
-	public  $evento 		=  'test SPAGNA 0 I DIVISIONE 0 Levante 0 Siviglia ' ;
-	public  $note 			='998' ;
-	public  $segno1 		=0; 
-	public  $segno2 		=0 ;
-	public  $segnoGG 		=0;
-	public  $segnoNoGol 	=0 ;
-	public  $segnoUnder25  	=0 ;
-	public  $segnoUO2 		=0 ;
-	public  $segnox 		=0 ;
-	public  $squadraA 		="";
-	public 	$sqA_arr 		=NULL ;
-	public  $squadraB 		=NULL;
-	public  $squadra 		='test';
+public  $data 			='20180427' ;
+public  $dc12 			=0;
+public  $dc1x  			=0 ;
+public  $dc2x 			=0;
+public  $evento 		=  'test SPAGNA 0 I DIVISIONE 0 Levante 0 Siviglia ' ;
+public  $note 			='998' ;
+public  $segno1 		=0; 
+public  $segno2 		=0 ;
+public  $segnoGG 		=0;
+public  $segnoNoGol 	=0 ;
+public  $segnoUnder25  	=0 ;
+public  $segnoUO2 		=0 ;
+public  $segnox 		=0 ;
+public  $squadraA 		="";
+public 	$sqA_arr 		=NULL ;
+public  $squadraB 		=NULL;
+public  $squadra 		='test';
 
-	const LEVEL_INFO = 1;
-	   const LEVEL_WARNING = 2;
-	   const LEVEL_ERROR = 3;
+const LEVEL_INFO = 1;
+const LEVEL_WARNING = 2;
+const LEVEL_ERROR = 3;
 
+public function Sq ($squadraAValo,$squadraBValo){
 
+		$this->sqA_arr = 	explode("/",$squadraAValo );		
+		$this->sqB_arr =	explode("/",$squadraBValo);
+		var_export($this->sqB_arr);
+		$this->analisi();
+	}
+/*
 
-	public function Sq ($squadraAValo,$squadraBValo){
+	Roma     08 October 2020 (Thursday)
+	TODO:		vengono fatte delle valutazioni e seescono piu
+		di una vengono pesate in base al loro valore
 
-				$this->sqA_arr = 	explode("/",$squadraAValo );		
-				$this->sqB_arr =	explode("/",$squadraBValo);
-				var_export($this->sqB_arr);
-				$this->analisi();
-			}
+	Commento 
 
+*/
 
-
-			/*
-			
-				Roma     08 October 2020 (Thursday)
-				TODO:		vengono fatte delle valutazioni e seescono piu
-					di una vengono pesate in base al loro valore
-			
-				Commento 
-			
-			*/
-			
 			
 
 	public  function logica(){
@@ -529,8 +472,6 @@ class ArtificialIntelligence  {
 	  			 #regola14
 			$ret[]= array(  "segno"=>$this->segno2, "scelta" => "reg14"  );		
 				} 
-
-
 		 if (   ( $this->segnox >3.05 && $this->segnox<3.3) && ($this->segno2>2.50 &&  $this->segno2<3.0  )  )
 		{#regola16
 			#$ret[]= array(  "segno"=>$this->segnoGG, "scelta" => "reg15"  );		
@@ -538,8 +479,6 @@ class ArtificialIntelligence  {
 
 		if (  !($this->segno1 <= $this->segno2)  and (round( ($this->segno1 - $this->segno2 ) ,2) <= 0.6)  ) {
 				$ret[]= array(  "segno"=>$this->dc12, "scelta" => "DC12"  );	
-
-
 			} 
 
 			
@@ -561,8 +500,6 @@ class ArtificialIntelligence  {
 							       $this->sqA_Punti5 ,$this->sqB_Punti5
 							   	);		
 
-
-
 		//	var_export($ret); 19:1707 February 2021 (Sunday)
 
 			 
@@ -574,11 +511,7 @@ class ArtificialIntelligence  {
 
 					 }
 					 
-
-
 				$x =  count($ret)-1;
-
-
 				if  ( $x>=0 ) { 
 
 						sort($ret); // lascia la doppia sort 
@@ -597,8 +530,6 @@ class ArtificialIntelligence  {
 
 				 
 			}
-
-
 	public  function Set_Analisi_A($sqa) {
 
 				$this->sqA_Giocate =  	$sqa->Giocate;
@@ -614,8 +545,6 @@ class ArtificialIntelligence  {
 				$this->sqA_Punti5 =$sqa->Last5 ;
 				$this->sqA_Punti10= $sqa->Last10 ;
 
-
-
 			}
 
 	public  function Set_Analisi_B($sqb) {
@@ -626,18 +555,12 @@ class ArtificialIntelligence  {
 			$this->sqB_StatMediaGol = $sqb->StatMediaGol;
 			$this->sqB_PuntiTotali=	$sqb->PuntiTotali;
 			$this->sqB_Potenza = $sqb->Potenza ;
-
-
 			$this->sqB_pareggi=$sqb->Giocate -( $sqb->Vittorie + $sqb->Perse);
 
 			$this->sqB_Punti5 =$sqb->Last5 ;
 			$this->sqB_Punti10= $sqb->Last10 ;
 
-
-
 		}
-
-
 		public function Set_quote($quote) {
 
 			$this->segno1 = $quote->segno1;	
@@ -653,8 +576,6 @@ class ArtificialIntelligence  {
 
 		}
 
-
-
 public function AiSommaGol(){
 
 	$ret  = null ;
@@ -662,23 +583,15 @@ public function AiSommaGol(){
 	$ret  = ( $this->sqA_StatMediaGol  > 1.4 )? "MediaGolAltaA":"no media";
 
 	$ret  = ($this->sqB_StatMediaGol > 1.4)? "MediaGolAltaB":"no media ";
-
-
 return $ret ;
 
 }
-
-
-
-
 public function AiPesi ($avittorie,$bvittorie,$apotenza,$bpotenza ,$aGiocate, $bGiocate,$aSconfitte,$bSconfitte,$aLastFive,$bLastFive){
 
 $thissegno1 	=0;    //$this->segno1;
 $thissegno2 	=0;		//$this->segno2
 $thissegnoX2 	=0;	   //$this->segnoX2;
 $thissegnoX 	=0;		//$this->segnoX; 
-
-
 // ci mettiamo anche il random
  $rda  = rand(1,3); 			
 
@@ -686,8 +599,6 @@ $thissegnoX 	=0;		//$this->segnoX;
 
 $aNome=$this->sqA_nomeSquadra;
 $bNome =$this->sqB_nomeSquadra;
-
-
 $indexWinTeamA =null;
 $indexWinTeamB =null;
 
@@ -725,26 +636,18 @@ if (  ($indexWinTeamA > $indexWinTeamB)  && ($indexLostteamA < $indexLostteamB )
 		$ret = "Eccezionale  A 3V1X ". $aNome ;
 		$thissegno = "111";
 
-
 	} else if ($aLastFive > 7 ){
 		$ret = "Ottima A". $aNome;
 		$thissegno = "11";
 
-
 	} else 	if ($aLastFive > 4 ){
-
 		$ret = "Benino1v2pareggi ". $aNome;
 		$thissegno = "1";
-
 
 	} else {
 		$ret ="schifezza A ". $aNome;
 		$thissegno = "ZeroA" ;
-
-
 	}
-
-
 
 } else 
 {
@@ -755,24 +658,16 @@ if (  ($indexWinTeamA > $indexWinTeamB)  && ($indexLostteamA < $indexLostteamB )
 		$thissegno = "222";
 
 	}else if ($bLastFive > 7 ){
-
-
 		$ret = "Ottima B ". $bNome ;
 		$thissegno = "22";
-
-
 
 	} else 	if ($bLastFive > 4 ){
 
 		$ret = "Buona  B ". $bNome ;
 		$thissegno = "2";
-
-
 	}else {
 		$ret ="schifezza B". $bNome ;
 		$thissegno = "zeroB";
-
-
 	}
 
 }
@@ -781,122 +676,110 @@ return 	 array(  "segno"=>$ret, "scelta" => $thissegno  );
 //return $ret ;
 
 }
-
-
-
-
 private function converti($st){
+switch ($st) {
+	
+	case "MediaGolAltaA":
+	$StrValore = "<span class='evi6'>AI:Sq A> 1.5</span>";
+	break;
 
+	case "MediaGolAltaB":
+	$StrValore = "<span class='evi6'>AI:SqB >1.5 </span>";
+	break;
 
-			switch ($st) {
+	case "pariforze":
+	$StrValore = "<span class='evi6'>AI: powerA</span>";
+	break;	
+	case "potenzaA+forte":
+	$StrValore = "<span class='eviAi'>AI: powerA</span>";
+	break;	
+	case "potenzaB+forte":
+	$StrValore = "<span class='evi2'>AI: powerB</span>";
+	break;	
+	case "xfactor":
+	$StrValore = "<span class='evi6'>X Factor</span>";
+	break;	
 
+	case "222":
+	$StrValore = "<span class='evi2'>Power Win BBB</span>";
+	break;	
+	
+			
+	case "22":
+	case "squadraB2":
+	$StrValore = "<span class='eviAi'>Power Win B</span>";
+	break;				
+			
+	case "squadraB1":
+	$StrValore = "<span class='eviAi'>Power Win B2</span>";
+	break;	
+	case "111":
+	$StrValore = "<span class='evi2'>Power Win AAA</span>";
+	break;	
+	
+	case "11":
+	case "squadraA2":
+	$StrValore = "<span class='eviAi'>Power Win A</span>";
+	break;	
+	case "squadraA1":
+	$StrValore = "<span class='evi2'>Power Win A1</span>";
+	break;	
 
-				
-				case "MediaGolAltaA":
-				$StrValore = "<span class='evi6'>AI:Sq A> 1.5</span>";
-				break;
+	case "WinA":
+	$StrValore = "<span class='eviAi'>Vittoria sq.A </span>";
+	break ;
+	
+	case "WinB":
+	$StrValore = "<span class='evi2'>Vittoria sq.B </span>";
+	break ;
 
-				case "MediaGolAltaB":
-				$StrValore = "<span class='evi6'>AI:SqB >1.5 </span>";
-				break;
+	case "WinAA":
+	$StrValore = "<span class='eviAi'>Vittoria sq.A++ </span>";
+	break ;
+	
+	case "WinBB":
+	$StrValore = "<span class='evi2'>Vittoria sq.B++ </span>";
+	break ;
+	case "regGolGol":
+	$StrValore = "<span class='eviAi'>AI: GG *>1 </span>";
+	break ;
+	case "reg11":
+	$StrValore  = "<span  class='evi1'>Segna X fisso !/ Sempre pareggio/REG11 </span>";
+	break ;
+	case "reg12":
+	$StrValore  = "<span class='eviAi'>Segna 2 /REG2 </span>";
+	break ;
 
-				case "pariforze":
-				$StrValore = "<span class='evi6'>AI: powerA</span>";
-				break;	
-				case "potenzaA+forte":
-				$StrValore = "<span class='eviAi'>AI: powerA</span>";
-				break;	
-				case "potenzaB+forte":
-				$StrValore = "<span class='evi2'>AI: powerB</span>";
-				break;	
-				case "xfactor":
-				$StrValore = "<span class='evi6'>X Factor</span>";
-				break;	
+	case "SegnoNG":
+	$StrValore  = "<span class='evi2'>Segna 1 + No Goal AI </span>";
+	break ;
+	case "reg14":
+	$StrValore  = "<span class='eviAi'>Segna 2 Vincente +   No Goal /REG 4</span>";
+	break ;
+	case "reg15":
+	$StrValore  = "<span class='eviAi'>Regno del GOL GOL / REG 6 </span>";
+	break ;
+	case "DC12":
+	$StrValore  = "<span class='evi2'>AI:DC1/2  </span>";
+	break ;
+	case "WinPochiGol":
+	$StrValore  = "<span class='evi1'>Segno AI: 1 testato </span>";
+	break ;
 
-				case "222":
-				$StrValore = "<span class='evi2'>Power Win BBB</span>";
-				break;	
-				
-						
-				case "22":
-				case "squadraB2":
-				$StrValore = "<span class='eviAi'>Power Win B</span>";
-				break;				
-						
-
-
-				case "squadraB1":
-				$StrValore = "<span class='eviAi'>Power Win B2</span>";
-				break;	
-				case "111":
-				$StrValore = "<span class='evi2'>Power Win AAA</span>";
-				break;	
-				
-				case "11":
-				case "squadraA2":
-				$StrValore = "<span class='eviAi'>Power Win A</span>";
-				break;	
-				case "squadraA1":
-				$StrValore = "<span class='evi2'>Power Win A1</span>";
-				break;	
-
-				case "WinA":
-				$StrValore = "<span class='eviAi'>Vittoria sq.A </span>";
-				break ;
-				
-				case "WinB":
-				$StrValore = "<span class='evi2'>Vittoria sq.B </span>";
-				break ;
-
-				case "WinAA":
-				$StrValore = "<span class='eviAi'>Vittoria sq.A++ </span>";
-				break ;
-				
-				case "WinBB":
-				$StrValore = "<span class='evi2'>Vittoria sq.B++ </span>";
-				break ;
-				case "regGolGol":
-				$StrValore = "<span class='eviAi'>AI: GG *>1 </span>";
-				break ;
-				case "reg11":
-				$StrValore  = "<span  class='evi1'>Segna X fisso !/ Sempre pareggio/REG11 </span>";
-				break ;
-				case "reg12":
-				$StrValore  = "<span class='eviAi'>Segna 2 /REG2 </span>";
-				break ;
-
-				case "SegnoNG":
-				$StrValore  = "<span class='evi2'>Segna 1 + No Goal AI </span>";
-				break ;
-				case "reg14":
-				$StrValore  = "<span class='eviAi'>Segna 2 Vincente +   No Goal /REG 4</span>";
-				break ;
-				case "reg15":
-				$StrValore  = "<span class='eviAi'>Regno del GOL GOL / REG 6 </span>";
-				break ;
-				case "DC12":
-				$StrValore  = "<span class='evi2'>AI:DC1/2  </span>";
-				break ;
-
-
-				case "WinPochiGol":
-				$StrValore  = "<span class='evi1'>Segno AI: 1 testato </span>";
-				break ;
-
-				case "reg18":
-				$StrValore  = "<span class='eviAi'>Pareggi in storia </span>";
-				break ;
-				case "***":
-				$StrValore = "<span class='eviAi'> AI nulla </span>";
-				break ;
-				default:
-				$StrValore = " non trovato" . $st ;
-				break;
-				
-			} 
+	case "reg18":
+	$StrValore  = "<span class='eviAi'>Pareggi in storia </span>";
+	break ;
+	case "***":
+	$StrValore = "<span class='eviAi'> AI nulla </span>";
+	break ;
+	default:
+	$StrValore = " non trovato" . $st ;
+	break;
+	
+} 
 
 		return $StrValore;
 
 		}
 
-		}
+}

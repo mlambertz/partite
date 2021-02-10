@@ -98,8 +98,6 @@ class Risultati extends CI_Controller {
 			
 		}
 
-
-
 		
 
 		$query = $this->analisi->risultatiRegistrati($l);	
@@ -112,6 +110,4 @@ class Risultati extends CI_Controller {
 		$data['Commentitesto'] =   "Divisione:  " . $l   ;
 		$this->load->view('risultatiView' ,  $data  );
 	}
-
-
 }

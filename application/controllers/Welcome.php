@@ -3,8 +3,6 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 error_reporting(E_ERROR | E_WARNING );
 
 class Welcome extends CI_Controller {
-
-
 	public $squadre ;
 	
 	public function index()
@@ -29,8 +27,6 @@ class Welcome extends CI_Controller {
 			'cell_alt_end'          => '</td>',
 			'table_close'           => '</table>'
 	);
-
-
 	$template2 = array(
 			'table_open'            => '<table id="mk" border="1" cellpadding="4" cellspacing="0"  width="100%"> ',
 			'thead_open'            => '<thead>',
@@ -51,8 +47,6 @@ class Welcome extends CI_Controller {
 			'cell_alt_end'          => '</td>',
 			'table_close'           => '</table>'
 	);
-
-
 	$SquadreScelteTemplate = array(
 			'table_open'            => '<table id="squadreScelte" border="1"  class="compact hover"  width="100%">',
 			'thead_open'            => '<thead class="red" align="center">',
@@ -73,8 +67,6 @@ class Welcome extends CI_Controller {
 			'cell_alt_end'          => '</td>',
 			'table_close'           => '</table>'
 	);
-
-
 		$this->load->library('calendar');		
 		$data['calendar']= $this->calendar->generate();
 
@@ -155,14 +147,13 @@ class Welcome extends CI_Controller {
 	 	sum(segno1 + segno2 +segnox )   as somma    ,	 	icon   	 	from    	 	schedine.pronostici 	 	left JOIN
 	 	schedine.Genius ON pronostici.note = Genius.evento       	 
 	 	Group by evento,data , segno1  ,segno2 , pronostici.note,idnew_table, segnox , icon  having somma > 10 and data =now()  and data =now()+2   order by data asc   ; ");
-
-
+	
 	 $this->table->set_template($template2);
 	 $c =  array('note', '<i class="fa fa-calendar" aria-hidden="true"></i> ',' evento' ,'segno1','segnox','segno2' , 'sommatoria' , 'segno'	);
 	 $this->table->set_heading($c );
-
-
 	 $a=  $this->table->generate($query);
+
+
 	 $data['totale2'] = 'Total Results: ' . $query->num_rows();
 	 $data['a'] = $a  ;
 	 $data['a_testo'] = "Quote tra  la cui somma di segno1 e x e 2 e maggiore di 10 ordinati per data  futura "  ;
@@ -174,33 +165,23 @@ class Welcome extends CI_Controller {
 	 $data['doppioni'] = $doppioni  ;
 	 $data['totale'] = 'Total Results: ' . $query->num_rows();
 
-
-
 	 $filtraData	= (isset($_GET['filtraData']))	? $_GET['filtraData']	: 'oggi';
 
 	  $data['VistaNome']  =  " " . $filtraData;
-
-
 	 /* Dal model ottento il prodotto  */
 	 $this->load->model('Genius_model','genius');
 	 $scr =	$this->genius->somma($filtraData);	
 	 /* Dal model ottento le scquadre scelte */	
 
-
-
 	 $squadre_scelte = $this->genius->SquadreScelte($filtraData);
 	 $c0 =  array('','', 'Evento','Data','Ora','id' ,'codSt',  '1','X','2' , 'Goal','NoGoal', 'Under25', 'Over25', '1x','2x', '12' , 'Scelta'	);
 	 $this->table->set_heading($c0 );
 	 $this->table->set_template($SquadreScelteTemplate);
-
-
 	 $data['SquadreScelte'] =  $this->table->generate($squadre_scelte);
 
  	$probaly = $this->changeMoney($scr[0]['totale']);
 	$VAlMonei = $this->changeMoney($scr[0]['totale']*3);
 	$VAlMonei2 = $this->changeMoney($scr[0]['totale']*5);
-
-
 	 $data['TotaleVincita'] = " probabilita: <span class='evidenziaV'>".  $probaly . "</span> -<span class='5euro'> con   3€ </span><span class='evidenziaVincita' >" . $VAlMonei . "</span> / <span class='5euro'> 5 € </span> <span class='evidenziaVincita' >" .$VAlMonei2 ."</span>";
 	 			// resetto 
 	 $this->table->set_template($template2);
@@ -216,12 +197,8 @@ class Welcome extends CI_Controller {
 	 $data['eventiOggi'] =  $this->table->generate($Eventi[0]);
 	 $data['eventiNumero'] = " - " . $Eventi[1]	;
 	 $data['eventiGiorni'] = " - " . $Eventi[2]	;
-
-
 	 $c3 =     array('note3', ' evento ',' Data evento ' ,'cod Stanley ',  'segno1','segnox','segno2' , 'segnoGG','NoGol', 'Under25', 'Over25', '1x','2x', '12' , 'Scelta'	);
 	 $MaxAdvange =	$this->genius->max_advantage();	
-
-
 	 $this->table->set_heading($c3 );
 	 $data['MassiMoVantaggio'] =  $this->table->generate($MaxAdvange[0]);	
 	 $data['MassiMoVantaggioTesto']= "Sono le migliori 4 piu alte top (4) giocate della giornata: ". $MaxAdvange[1] ;
@@ -235,8 +212,6 @@ class Welcome extends CI_Controller {
 	 $data['SqudreFortiTesto']= "Sono le squadre piu forti, elementi trovati: ". $StrongTeam[1] ;
 
 	 
-
-
 	 $StrongTeam =	$this->genius->StrongTeam('TopOver25');	
 	 $this->table->set_heading($c4 );
 	 
@@ -244,8 +219,6 @@ class Welcome extends CI_Controller {
 	 $data['SquadreOver25Numero']= "num: ". $StrongTeam[1] ;
 
 	  
-
-
 	 $weakTeam =	$this->genius->WeakTeam();	
 	 $this->table->set_heading($c4);
 	 $data['SquadreDeboli'] =  $this->table->generate($weakTeam);	
@@ -269,11 +242,7 @@ class Welcome extends CI_Controller {
 			$data['squadreForti'] =  $this->DialogSquadreDeboli();
 			$data['squadregol'] = 	$this->filterGol();
 			$data['squadreNogol'] = $this->filterNOGol();
-
-
 			$data['VinciteGG'] = $this->VinciteGG();
-
-
 
 			
 			
@@ -294,8 +263,6 @@ class Welcome extends CI_Controller {
 
 			//$this->load->view('welcome_message' ,  $data  );
 			$this->load->view('/boot4/welcomeView' ,  $data  );
-
-
 
 		}
 
@@ -329,29 +296,27 @@ class Welcome extends CI_Controller {
 
 public function ajax_matchTeam5(){
 
-		$SquadreScelteTemplate = array(
-				'table_open'            => '<table id="squadreScelte" border="1" cellpadding="4" cellspacing="0" width="100%">',
-				'thead_open'            => '<thead class="red" align="center">',
-				'thead_close'           => '</thead>',
-				'heading_row_start'     => '<tr>',
-				'heading_row_end'       => '</tr>',
-				'heading_cell_start'    => '<th>',
-				'heading_cell_end'      => '</th>',
-				'tbody_open'            => '<tbody>',
-				'tbody_close'           => '</tbody>',
-				'row_start'             => '<tr class=lightgrey>',
-				'row_end'               => '</tr>',
-				'cell_start'            => '<td>',
-				'cell_end'              => '</td>',
-				'row_alt_start'         => '<tr class=white>',
-				'row_alt_end'           => '</tr>',
-				'cell_alt_start'        => '<td>',
-				'cell_alt_end'          => '</td>',
-				'table_close'           => '</table>'
-			);
+	$SquadreScelteTemplate = array(
+		'table_open'            => '<table id="squadreScelte" border="1" cellpadding="4" cellspacing="0" width="100%">',
+		'thead_open'            => '<thead class="red" align="center">',
+		'thead_close'           => '</thead>',
+		'heading_row_start'     => '<tr>',
+		'heading_row_end'       => '</tr>',
+		'heading_cell_start'    => '<th>',
+		'heading_cell_end'      => '</th>',
+		'tbody_open'            => '<tbody>',
+		'tbody_close'           => '</tbody>',
+		'row_start'             => '<tr class=lightgrey>',
+		'row_end'               => '</tr>',
+		'cell_start'            => '<td>',
+		'cell_end'              => '</td>',
+		'row_alt_start'         => '<tr class=white>',
+		'row_alt_end'           => '</tr>',
+		'cell_alt_start'        => '<td>',
+		'cell_alt_end'          => '</td>',
+		'table_close'           => '</table>'
+	);
 		
-
-
 	$squadraA =$_POST['squadraA'];
 	$squadraB =$_POST['squadraB'];
 
@@ -362,8 +327,6 @@ public function ajax_matchTeam5(){
 	$squadre_scelteA =	$this->genius->matchlast5($squadraA);	
 	$squadre_scelteB =	$this->genius->matchlast5($squadraB);	
 
-
-
 foreach( $squadre_scelteA as $nome => $value){
 
 		if (  $value['vittoria']===$squadraA      && $squadre_scelteA[$nome]['squadraA'] === $squadraA) {
@@ -373,8 +336,6 @@ foreach( $squadre_scelteA as $nome => $value){
 		if (  $value['vittoria']===$squadraA      && $squadre_scelteA[$nome]['squadraB'] === $squadraA) {
 					$squadre_scelteA[$nome]['vittoria']="<span class='green'>".$squadre_scelteA[$nome]['squadraA']."</span>";
 		} 
-
-
 
 		if ($squadre_scelteA[$nome]['squadraA'] === $squadraA && $squadre_scelteA[$nome]['squadraB']===$squadraB){ 
 
@@ -401,8 +362,6 @@ foreach( $squadre_scelteA as $nome => $value){
 		
 }
 
-
-
 foreach( $squadre_scelteB as $nome => $value){
 
 		if ( $value['vittoria']===$squadraB  && $squadre_scelteB[$nome]['squadraB']==$squadraB ) {
@@ -426,6 +385,7 @@ foreach( $squadre_scelteB as $nome => $value){
 		
 }
 	$c0 =  array('Data', 'Squadra ', 'Squadra', '-','-' ,'Vinto'	);
+
 	$this->table->set_heading($c0 );
 	$this->table->set_template($SquadreScelteTemplate);
 	echo "<b>".$squadraA."</b>";
@@ -436,10 +396,6 @@ foreach( $squadre_scelteB as $nome => $value){
 	$this->table->set_template($SquadreScelteTemplate);
 echo     $this->table->generate($squadre_scelteB);
 	
-
-
-
-
 }
 
 
@@ -500,8 +456,6 @@ public function ajax_squadra(){
 		if ( $pos == 1 &&  $value['risA'] > $value['risB']    ){
 
 			$scr[$key]['vinto'] = "<span class='vittoria'>1 </span> ";
-
-
 			$stat_vinte++;
 
 		} else  if ( $pos == 1 &&  $value['risA'] < $value['risB']    ){
@@ -525,14 +479,10 @@ public function ajax_squadra(){
 			$stat_pareggiate++;
 		} 
 	}
-
-
 	$value['squadraA']="";
 	$value['squadraB']="";
 
 	$mediaGol =  $golSubiti /$golFatti ;
-
-
 	$c0 =  array('data', 'evento', 'Sq. A', 'Sq. B', 'Vinto','vittoria'	);
 	$this->table->set_heading($c0 );
 	$this->table->set_template($SquadreScelteTemplate);
@@ -544,8 +494,6 @@ $tot  = $stat_vinte + $stat_perse + $stat_pareggiate ;
 if ( !is_null($risultati) ){
 
 	echo $this->get_tabellaGrafico( $squadra, $tot, $stat_vinte , $stat_perse ,$stat_pareggiate  , $golFatti , $golSubiti , $mediaGol   );
-
-
 } else {
 
 	echo     $this->genius->ajax_squadra_link($squadra);
@@ -553,19 +501,9 @@ if ( !is_null($risultati) ){
 	echo     $this->table->generate($scr);
 
 }
-
-
-
-
 }
 
-
-
-
-
 public function get_tabellaGrafico(  $squadra , $partite, $vittorie,$perse,$pareggio, $golSubiti  ,$golFatti , $mediaGol){
-
-
   $table= " <table> <thead><tr><th><th><th>{$squadra}</th></tr></thead>
         <tbody>
             <tr>
@@ -584,8 +522,6 @@ public function get_tabellaGrafico(  $squadra , $partite, $vittorie,$perse,$pare
                 <th>Pareggie</th>
                 <td>{$pareggio}</td>                
             </tr>           
-
-
             <tr>
                 <th>Gol Fatti</th>
                 <td>{$golFatti}</td>                
@@ -602,17 +538,9 @@ public function get_tabellaGrafico(  $squadra , $partite, $vittorie,$perse,$pare
             </tr>  
         </tbody> </table>";
 
-
-
 		return  $table  ;
 
-
-
 }
-
-
-
-
 public function ajax_squadrescelte(){
 			/* Dal model ottento le scquadre scelte */
 			/* Dal model ottento il prodotto  */
@@ -649,6 +577,7 @@ public function ajax_squadrescelte(){
 			$c0 =  array('action','note', ' evento ','Descrizione',' Data ' ,'Stanley ',  ' 1 ',' X ' ,' 2 ' , ' GG ',' NG ', 'UN25', 'OV25', '1x','2x', '12' , 'Scelta'	);
 			$this->table->set_heading($c0 );
 			$this->table->set_template($SquadreScelteTemplate);
+
 	 	 /*
 	 	 	
 	 	 	Roma 12 ottobre 2017
@@ -737,54 +666,44 @@ public function filterNOGol(){
 			return  $this->table->generate($weakTeam); 
 		}
 
-
-
-
-
-
-
-
-
-
-
 /*
 		calcolo dei nogoa
 */
-		public function VinciteGG( ){
-			$template = array(
-				'table_open'            => '<table border="1" cellpadding="4" cellspacing="0" width="100%" >',
-				'thead_open'            => '<thead>',
-				'thead_close'           => '</thead>',
-				'heading_row_start'     => '<tr>',
-				'heading_row_end'       => '</tr>',
-				'heading_cell_start'    => '<th>',
-				'heading_cell_end'      => '</th>',
-				'tbody_open'            => '<tbody>',
-				'tbody_close'           => '</tbody>',
-				'row_start'             => '<tr class=lightgrey>',
-				'row_end'               => '</tr>',
-				'cell_start'            => '<td>',
-				'cell_end'              => '</td>',
-				'row_alt_start'         => '<tr class=white>',
-				'row_alt_end'           => '</tr>',
-				'cell_alt_start'        => '<td>',
-				'cell_alt_end'          => '</td>',
-				'table_close'           => '</table>'
-			);
-			$this->load->library('table');
-			$this->table->set_template($template);
-			
-			$c0 =  array('idnew_table', 'evento', 'data', 'note', 'segno1', 'segnox', 'segno2', 'segnoGG', 'segnoNoGol','icon');
-			$this->table->set_heading($c0 );	
-			$this->load->database();
-			$this->load->model('Genius_model','genius');	
+public function VinciteGG( ){
+	$template = array(
+		'table_open'            => '<table border="1" cellpadding="4" cellspacing="0" width="100%" >',
+		'thead_open'            => '<thead>',
+		'thead_close'           => '</thead>',
+		'heading_row_start'     => '<tr>',
+		'heading_row_end'       => '</tr>',
+		'heading_cell_start'    => '<th>',
+		'heading_cell_end'      => '</th>',
+		'tbody_open'            => '<tbody>',
+		'tbody_close'           => '</tbody>',
+		'row_start'             => '<tr class=lightgrey>',
+		'row_end'               => '</tr>',
+		'cell_start'            => '<td>',
+		'cell_end'              => '</td>',
+		'row_alt_start'         => '<tr class=white>',
+		'row_alt_end'           => '</tr>',
+		'cell_alt_start'        => '<td>',
+		'cell_alt_end'          => '</td>',
+		'table_close'           => '</table>'
+	);
+	$this->load->library('table');
+	$this->table->set_template($template);
 
-			$weakTeam =$this->genius->VinceiteGG();	
-			
-		//$data['numero'] = ":  " . $weakTeam[1];
-		//$this->load->view( 'SquadreDeboliinsertForm', $data  );
-			return  $this->table->generate($weakTeam); 
-		}
+	$c0 =  array('idnew_table', 'evento', 'data', 'note', 'segno1', 'segnox', 'segno2', 'segnoGG', 'segnoNoGol','icon');
+	$this->table->set_heading($c0 );	
+	$this->load->database();
+	$this->load->model('Genius_model','genius');	
+
+	$weakTeam =$this->genius->VinceiteGG();	
+
+//$data['numero'] = ":  " . $weakTeam[1];
+//$this->load->view( 'SquadreDeboliinsertForm', $data  );
+	return  $this->table->generate($weakTeam); 
+}
 
 public function DialogSquadreDeboli(){
 	$template = array(
@@ -826,21 +745,13 @@ public function formPdf  (){
 	
 	$data['calendar']= $this->calendar->generate();
 	$data['sqlresult']=(isset($_GET['filtraData']))	? $_GET['pdfTableprima']	: 'dddd';
-
-
-
-
 		//	$this->load->view( 'PdfinsertForm', $data  );
 
 		$this->load->view( '/boot4/InserimentoPronosticiView', $data  );
 
 }
 
-
-
 public function tools  (){
-
-
 	 $this->load->model('Config_model','cfg');			
 
 	$this->load->library('calendar');		
@@ -849,14 +760,8 @@ public function tools  (){
 	$data['sqlresult']= "sql ";
 	$data['valueMax']=$this->cfg->get_config_value('valoreMax');
 	$data['valuemin']=$this->cfg->get_config_value('valoreMin');
-
-
 	$this->load->view( '/boot4/viewTools', $data  );
 }
-
-
-
-
 /*
 
 	Roma      19 June 2020 (Friday)0
@@ -877,14 +782,8 @@ public function tools  (){
 		faceva casino  aggiustavi una parte e spaccavi dall altra
 
 */
-
-
 public function risInsert ( $val =null  ){
-
-
 echo $val;
-
-
 	$this->load->library('calendar');
 
 	$template = array(
@@ -916,45 +815,28 @@ echo $val;
 	
 	$this->load->database();
 	$this->load->model('Risultati_model','risultati');
-
-
 /*Visualizza gli ultimi inserimetni  */
 	$campionato = $_POST['campionato'];
 	$ultimiRisultati =$this->risultati->risultatiRegistrati($campionato);
 	
 	$data['calendar']= $this->calendar->generate();
 	$data['sqlresult']= "Risultati Partite: 20 ultimi risultati ".$campionato;
-
-
 	$web =	$this->table->generate($ultimiRisultati);						
 
 	$data['ultimiElementiINseriti']=$web;			
 
 	$this->load->model('Squadre_model','squadre');		
 	$data['tipologia_squadre']	= $this->squadre->select_drop_menu_squadre();
-
-	/*
 	
-		Roma      07 August 2020 (Friday)
-		TODO:		this
-	
-		Commento php
-	
-	*/
-	
-	
-
-//	$this->load->view( 'RisinsertForm', $data  );
-
+		//	$this->load->view( 'RisinsertForm', $data  );
 	$this->load->view( '/boot4/InserimentoRisultatiView', $data  );
+
+	
+	
 
 
 }
-
-
 	
-
-
 	/*
 	una volta che i datison stati ad occhio verificati
 	li invio al database per l'insermento 
@@ -988,15 +870,9 @@ echo $val;
 		
 		$_POST['sql_paramPDF'] = NULL ;
 		$data['sql_paramPDF']=NULL;
-
-
 		$this->risInsert();  // richiamo la mia pagina d i inserimento 
 
 	}
-
-
-
-
 /*
 	una volta che i datison stati ad occhio verificati
 	li invio al database per l'insermento 
@@ -1009,8 +885,6 @@ echo $val;
 		$desc 		= NULL ;
 		$sql  		= $_POST['sql_paramPDF'];	
 		$arr = explode("xxx", $sql );
-
-
 		$this->load->database();
 		$this->load->model('Genius_model','genius');		
 		$count =0 ;
@@ -1028,8 +902,6 @@ echo $val;
 
 	}
 	
-
-
 
 	public function add(){
 		/*carico il database e inserisco i valori che vogli
@@ -1133,8 +1005,6 @@ public function BilanciamentoRiscio($parameter=0){
  				
  				foreach ($newArraySh as  $key=>$value) {
  				# code...
-
-
  					if ($conta >14){
 
  						break ;
@@ -1177,8 +1047,6 @@ public function BilanciamentoRiscio($parameter=0){
  						$dispari[] = $value; 
  					}
  				}
-
-
  				$a =	$this->createTabella($pari);
 
  				$aValue = 
@@ -1209,13 +1077,7 @@ public function BilanciamentoRiscio($parameter=0){
 		echo $ret;
 
 	}
-
-
-
-
 public function ajax_lista_storica(){
-
-
 $SquadreScelteTemplate = array(
 			'table_open'            => '<table id="squadreScelte" border="1"  class="compact hover"  width="100%">',
 			'thead_open'            => '<thead class="red" align="center">',
@@ -1278,16 +1140,12 @@ private function createTabella( $arr )
 		return  $table  ;
 	}
 
-
-
 	/*
 
 		Risultati from diretta.it 
 		prima di inviarli al database
 
 		ripulisce i campi e corregge i testi
-
-
 
 	*/
 
@@ -1300,16 +1158,12 @@ public function GetFromDirettaForm(){
 	$this->load->database();
 
 	$data['calendar']= $this->calendar->generate();		
-
-
 	$desc 		= NULL  ;
 	$eventoRud1 = NULL ;
 	$eventoRud2 = NULL ;
 	$eventoRud3 = NULL ;
 	$sql_2form 	= NULL  ;
 	$sqli 		= NULL  ;
-
-
 
 	$campionato 	= $_POST['campionato'];
 	$dataEvento 	= $_POST['EventoDataAnno'];
@@ -1327,8 +1181,6 @@ if ( ! is_NULL($desc)   )	{
 		$eventoRud1= str_replace(".","." , $eventoRud0);
 		$eventoRud2= str_replace(")",") /n" , $eventoRud1);
 		$eventoRud3= str_replace("(","///(" , $eventoRud2);
-
-
 		$strlinea   = explode("/n" , $eventoRud3);	
 				// values cioe la seconda riga (da non riportare) nel ciclo 						
 
@@ -1358,20 +1210,12 @@ if ( ! is_NULL($desc)   )	{
 			$dataE =  preg_replace($pattern, $replacement, $InsData);
 
 			$db_sql = str_replace("2020", $dataEvento , $dataE ); //per default 2020 quest ano
-
-
 			$db_sql 	=  "'". trim($db_sql)."'";
 			$db_sql 	.= ",'".trim($strvalues[1])."'";
 			$db_sql 	.= ",'".trim($strvalues[2])."'";
 
-
-
 			$risultatoFinale = explode('-',$strvalues[3]); 			
-
-
 			$db_sql .= ",'".trim($risultatoFinale[0] ) ."','".trim($risultatoFinale[1])."'";
-
-
 			//$string ="Real Madrid 1 -";
 			$pattern = '/(\d+) - (\d+)/i';
 			$replacement = ', \'$1\', \'$2\' ';
@@ -1389,12 +1233,8 @@ if ( ! is_NULL($desc)   )	{
 	$x++;
 					
 				}
-
-
 			$data['pdfTableprima'] = $dataPrecedente .$sq ;  // serve per memorizzare ulterirei  squadre in gionri diversi
 			$data['sqlresult'] =   $dataPrecedente.$sq ;
-
-
 			$this->load->model('Squadre_model','squadre');		
 			$data['tipologia_squadre']	= $this->squadre->select_drop_menu_squadre();
 
@@ -1404,10 +1244,6 @@ if ( ! is_NULL($desc)   )	{
 	}
 
 }
-
-
-
-
 
 public function AggiungiDataOraAuto ($string ){
 
@@ -1421,21 +1257,13 @@ $AnnoGiorno = preg_replace($pattern, $replacement, $string);
 
 $replacement1 = '${3}';
 $MeseLungo = preg_replace($pattern, $replacement1, $string);
-
-
 $m = $mese[trim($MeseLungo)];
-
-
 $ret = str_replace("xx", $m ,$AnnoGiorno);
 
 //echo $ret ;
 
 return $ret ;
-
-
 }
-
-
 /*
 
 	Roma      20:39/06/2020
@@ -1450,24 +1278,12 @@ return $ret ;
 	è un campo di sepazazione non puo essere camibaot
 	
 
-
-
 	Commento php
-
-
 		quando tagli gli elementi con lo 0  esite una o piu squadre 
 		come lo Schale04  quindi la striga viene sbagliata
 */
-
-
-
-
 public   function SquadraNome($sqa)
 				{
-
-
-
-
 
 					$chech[]= ['squadra'=>'Tottenham Hotspur Fc'	,	'nome'=> 'Tottenham']; 
 					$check[] = ['squadra'=>'Ascoli Calcio 1898 Fc'	,	'nome'=>  'Ascoli'];    
@@ -1560,13 +1376,9 @@ public   function SquadraNome($sqa)
 					$check[]= ['squadra'=>'Shimizu S/pulse','nome'=>'Shimizu'];
 
 					$check[]= ['squadra'=>'Sanfrecce Hiroshima','nome'=>'Hiroshima'];						
-
-
 					$check[]= ['squadra'=>'Shonan Bellmare','nome'=>'Shonan'];			
 
 					$check[]= ['squadra'=>'Oita Trinita','nome'=>'Oita'];			
-
-
 					$check[]= ['squadra'=>'Gamba Osaka','nome'=>'G/Osaka']; // occhio al trattino è separatore
 					$check[]= ['squadra'=>'Cerezo Osaka','nome'=>'C/Osaka']; // occhio al trattino C-Osaka in chek
 
@@ -1574,11 +1386,7 @@ public   function SquadraNome($sqa)
 
 					$check[]= ['squadra'=>'Lille','nome'=>'Lilla'];					
 					$check[]= ['squadra'=>'Aik','nome'=>'AIK Stockholm'];			
-
-
 					$check[]= ['squadra'=>'Eintracht Francoforte','nome'=>'Francoforte'];
-
-
 					$check[]= ['squadra'=>'Vicenza','nome'=>'L.R. Vicenza'];
 
 					
@@ -1588,8 +1396,6 @@ public   function SquadraNome($sqa)
 					foreach($check as $team ){
 
 					//echo $sqa  ;
-
-
 						if( strcmp( $team['squadra']  ,  $sqa )== 0)  {			
 								$squad =  $team['nome'];					
 						
@@ -1601,17 +1407,9 @@ public   function SquadraNome($sqa)
 
 					}
 						
-
-
 					return $squad  ;
 
 		}
-
-
-
-
-
-
 
 public function GetFromPdfForm(){	
 
@@ -1630,15 +1428,11 @@ public function GetFromPdfForm(){
 	$dataPrecedente 	= $_POST['pdfTableprima'];
 	$desc 				= $_POST['pdftable'];
 	$DataAutomatica 	= null ;
-
-
 	if ( ! is_NULL($desc)   );
 	{
 			//	echo $desc  ;
 		// totale delle linee 
 		$strlinea   = explode("\n" , $desc);
-
-
 //echo (ENVIRONMENT === 'development')? 	print_r($strlinea):'';	
 
 		// values cioe la seconda riga (da non riportare) nel ciclo 
@@ -1686,8 +1480,6 @@ public function GetFromPdfForm(){
 
 //	echo "A " .  $squadraA;
 //echo "B". $squadraB;
-
-
 		$AVaString =  	$this->SquadraNome(trim($squadraA));	// vengono appicciati
 		$BVaString =	$this->SquadraNome(trim($squadraB));
 
@@ -1722,8 +1514,6 @@ public function GetFromPdfForm(){
 	
 
 			$x++;
-
-
 				
 		}
 	$data['pdfTableprima'] = $sq.$dataPrecedente  ;  // serve per memorizzare ulterirei  squadre in gionri diversi
@@ -1742,8 +1532,6 @@ public function ajax_add(){
 	$this->load->database();
 	$this->load->model('analisi_model','analisi');
 	$id = $_POST['idanalisi'];
-
-
 	if ( $id > 0 ){
 	// update
 	$this->analisi->update_analisi_ajax($id);
@@ -1760,13 +1548,7 @@ public function ajax_add(){
 
 	}
 
-
-
-
-
 public function ajax_nomesquadra(){
-
-
 	$sq1 = $_GET["sq1"];
 	$sq2 = $_GET["sq2"];
 	 $this->load->model('Config_model','cfg');	
@@ -1774,17 +1556,9 @@ public function ajax_nomesquadra(){
 	 $this->cfg->set_config_squadre("sq".$x , $sq1,$sq2 );
 
 	 $x++;
-
-
 	 $this->cfg->set_config_value("squadraMax",$x,"numero incrementale squadra");	
 
-
-
 }
-
-
-
-
 
 public function changeMoney(  $number ){ 
 
@@ -1794,13 +1568,7 @@ public function changeMoney(  $number ){
 
 return  $fmt->formatCurrency($number, "EUR")."\n";
 
-
-
 }
-
-
-
-
 /*
 
 	Roma  09/06/20
@@ -1812,8 +1580,6 @@ return  $fmt->formatCurrency($number, "EUR")."\n";
 	Commento php
 
 */
-
-
 public	function saveDatabase()
 			{
 
@@ -1842,6 +1608,4 @@ public	function saveDatabase()
 				$value = trim($value); 
 			}
 		}
-
-
 		

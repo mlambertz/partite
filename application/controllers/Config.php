@@ -19,14 +19,10 @@ class Config extends CI_Controller {
 	 * @see https://codeigniter.com/user_guide/general/urls.html
 	 */
 	
-
-
 	/*
 
 	Roma    17 June 2020 (Wednesday)14:55
 	TODO:		Questa funzione  ti permette di cambiare correttamente i soldi in euro
-
-
 	Commento php
 
 */
@@ -41,8 +37,6 @@ public function minmax(){
 	$this->load->model('Config_model','ttk');
 	$this->ttk->set_config_value('valoremax', $sql2,'ol');	
 	$this->ttk->set_config_value('valoreMin', $sql1 , 'ok');
-
-
 	echo "<a href='http://localhost/scommesse/index.php?/Welcome'>Ritorna</a>";
 
 }
@@ -60,11 +54,7 @@ public function minmax(){
 	Commento php
 
 */
-
-
 public function AggiornaEventi(){
-
-
 	$this->load->database();
 	$this->load->model('Config_model','ttk');
 	$query  = $this->ttk->set_aggiornaNomiEventi();
@@ -72,11 +62,7 @@ public function AggiornaEventi(){
 	$num =    $query->num_rows(); // numero di eventi
 	echo  json_encode($val );
 	return 100;
-
-
 	}
-
-
 
 
 	/*

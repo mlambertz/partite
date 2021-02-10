@@ -1,7 +1,5 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
-
-
 class Neurone extends CI_Controller {
 	
 	public function index()
@@ -154,8 +152,6 @@ class Neurone extends CI_Controller {
 			$this->load->model('neurone_model','analisi');
 			$this->analisi->get_ajax_segni();
 		}
-
-
 		public function Neurologic(){
 
 			$a = new Neurone();
@@ -180,15 +176,11 @@ class Neurone extends CI_Controller {
 			$b->set_golsubiti(15 ) ; 
 			$b->set_partiteVinte(4);
 			echo $b->getCalcolo()  ;
-
-
 		}
 		
 		# code...
 		
 	}
-
-
 	class Squadra 
 	{
 		
@@ -257,8 +249,6 @@ class Neurone extends CI_Controller {
 }
 
 
-
-
 class NeuroneLogica extends Squadra
 {
 	
@@ -273,8 +263,6 @@ class NeuroneLogica extends Squadra
 		
 		
 	}
-
-
 	public function SquadraA($nome ) {
 		$a = new Squadra($nome );
 		echo ">" . $a->nomeSquadra ; 
@@ -286,8 +274,6 @@ class NeuroneLogica extends Squadra
 	function NeuroneBias(){
 	}
 }
-
-
 
 
 ?>
