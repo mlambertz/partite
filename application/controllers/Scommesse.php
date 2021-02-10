@@ -508,7 +508,6 @@ public function Sq ($squadraAValo,$squadraBValo){
 			if ( $this->segnox < 3 ) {
 					 	$ret[]= array(  "segno"=>$this->segnox,
 					 	 "scelta" => "xfactor"  );	
-
 					 }
 					 
 				$x =  count($ret)-1;
@@ -519,7 +518,7 @@ public function Sq ($squadraAValo,$squadraBValo){
 					//	echo"<br>";
 					//    echo $this->sqA_nomeSquadra;
 					//	var_export($ret);
-					//	echo   $ret[$x]['scelta'] ." " . $ret[$x]['segno'];
+						echo   $ret[$x]['scelta'] ." " . $ret[$x]['segno']."</br>";
 						return $this->converti($ret[$x]['scelta']);
 
 				} else {

@@ -5,7 +5,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 <!doctype html>
 <html lang="en">
   <head>
-  <title>xxxSGS - Inserimento Risultati Diretta </title>
+  <title>Risultati SGS  </title>
 
     <!-- Required meta tags -->
     <meta charset="utf-8">
