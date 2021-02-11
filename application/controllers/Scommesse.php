@@ -108,21 +108,22 @@ foreach ($query as  $value) {
 	$squadraA = preg_replace($pattern, $replacement, $string);
 			 
 
-		if ( strlen($squadraA)>25  ) {
+	if ( strlen($squadraA)>25  ) {
 
 			echo "preg match da rifare attivazione nel caso ci siano dei return nel database (caratteri errati nel database)";
 
 			echo $squadraA ."<br>";
 			die("caratteri spuri nel database");
 		}
-		$squadraB = trim($squadre[1]);
-		$AValobj =  	$this->AggiornaSquadra($squadraA);	
-		$BValobj =		$this->AggiornaSquadra($squadraB);		
+	$squadraB = trim($squadre[1]);
 
-		$id  = $value['note'];				
-		if ( $test ){
+	$AValobj =  	$this->AggiornaSquadra($squadraA);	
+	$BValobj =		$this->AggiornaSquadra($squadraB);		
 
-			// var_export($AValobj);
+	$id  = $value['note'];				
+	if ( $test ){
+
+			 var_export($AValobj);
 		}
 
 			$StrValore=null;
@@ -308,49 +309,48 @@ public function registra_scommesse($scommesseValore,$id,$sqH ,$sqOut,$dt, $squat
 	return null ;
 
 }
-private	 function history()
-		 {
+private	 function history()	 {
 		 	
-		 	$template = array(
-		 		'table_open'            => '<table border="0" width="80%" id="tableScommesse" class="compact hover" >',
-		 		'thead_open'            => '<thead>',
-		 		'thead_close'           => '</thead>',
-		 		'heading_row_start'     => '<tr>',
-		 		'heading_row_end'       => '</tr>',
-		 		'heading_cell_start'    => '<th>',
-		 		'heading_cell_end'      => '</th>',
-		 		'tbody_open'            => '<tbody>',
-		 		'tbody_close'           => '</tbody>',
-		 		'row_start'             => '<tr class=lightgrey>',
-		 		'row_end'               => '</tr>',
-		 		'cell_start'            => '<td>',
-		 		'cell_end'              => '</td>',
-		 		'row_alt_start'         => '<tr class=white>',
-		 		'row_alt_end'           => '</tr>',
-		 		'cell_alt_start'        => '<td>',
-		 		'cell_alt_end'          => '</td>',
-		 		'table_close'           => '</table>'
-		 	);
-		 	$this->load->library('calendar');
+	$template = array(
+	'table_open'            => '<table border="0" width="80%" id="tableScommesse" class="compact hover" >',
+	'thead_open'            => '<thead>',
+	'thead_close'           => '</thead>',
+	'heading_row_start'     => '<tr>',
+	'heading_row_end'       => '</tr>',
+	'heading_cell_start'    => '<th>',
+	'heading_cell_end'      => '</th>',
+	'tbody_open'            => '<tbody>',
+	'tbody_close'           => '</tbody>',
+	'row_start'             => '<tr class=lightgrey>',
+	'row_end'               => '</tr>',
+	'cell_start'            => '<td>',
+	'cell_end'              => '</td>',
+	'row_alt_start'         => '<tr class=white>',
+	'row_alt_end'           => '</tr>',
+	'cell_alt_start'        => '<td>',
+	'cell_alt_end'          => '</td>',
+	'table_close'           => '</table>'
+	);
+	$this->load->library('calendar');
 
-		 	$data['calendar']= $this->calendar->generate();
-		 	$this->load->library('table');
+	$data['calendar']= $this->calendar->generate();
+	$this->load->library('table');
 
-		 	$this->load->database();
-		 	$this->load->model('scommesse_model','scommesse');
-		 	$query = $this->scommesse->history();	
+	$this->load->database();
+	$this->load->model('scommesse_model','scommesse');
+	$query = $this->scommesse->history();	
 
-		 	$c100 =  array('Evento',' data'	,' - '	,' 1 '	,' x '	,' 2 ',' GG ',' NG ',' OV25 ',' UN25 ',' 1x '
-		 		,' 2x ',' 12 ',' valore ',' icon '	);
+	$c100 =  array('Evento',' data'	,' - '	,' 1 '	,' x '	,' 2 ',' GG ',' NG ',' OV25 ',' UN25 ',' 1x '
+	,' 2x ',' 12 ',' valore ',' icon '	);
 	//	$this->table->set_heading($c100 );
-		 	$this->table->set_template($template);
-		 	$Scommesse=	$this->table->generate($query);
-		 	$data['Scommesse'] = $Scommesse  ;
+	$this->table->set_template($template);
+	$Scommesse=	$this->table->generate($query);
+	$data['Scommesse'] = $Scommesse  ;
 
-		 	$data['Scommessetesto'] =  " Analisi Automatica Dati  AAD"  ;
-		 	$this->load->view('scommesseView' ,  $data  );
-		 }
-		}
+	$data['Scommessetesto'] =  " Analisi Automatica Dati  AAD"  ;
+	$this->load->view('scommesseView' ,  $data  );
+	}
+	}
 
 class ArtificialIntelligence  {
 	/*
@@ -733,12 +733,14 @@ switch ($st) {
 	$StrValore = "<span class='evi2'>Power Win A1</span>";
 	break;	
 
+	case "1":
 	case "WinA":
-	$StrValore = "<span class='eviAi'>Vittoria sq.A </span>";
+	$StrValore = "<span class='eviAi'>Win sq.A </span>";
 	break ;
-	
+
+	case "2":
 	case "WinB":
-	$StrValore = "<span class='evi2'>Vittoria sq.B </span>";
+	$StrValore = "<span class='eviAi'>Win sq.B </span>";
 	break ;
 
 	case "WinAA":
