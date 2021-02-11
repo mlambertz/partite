@@ -4,6 +4,10 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 class Scommesse extends CI_Controller {
 public  $all ;
 
+
+
+
+
 public function index()	{	
 	$template = array(
 		'table_open'            => '<table  id=tableScommesse width=100% border=1 >',
@@ -38,6 +42,8 @@ $segx =0;
 $evento =0;
 $segNG =0;
 $segGG =0;
+
+$AllInfortmation=0;
 
 $AValobj = new stdClass;	  
 $BValobj =	new stdClass;	  
@@ -147,6 +153,8 @@ foreach ($query as  $value) {
 
 						  $retAIanalisi= $Ai->logica();
 
+						  $AllInfortmation .= $retAIanalisi;
+
 			}
 
 		$StrValore = " " . $retAIanalisi ." ";
@@ -181,6 +189,7 @@ foreach ($query as  $value) {
 	$this->table->set_template($template);
 	$Scommesse=	$this->table->generate($new);
 	$data['Scommesse'] = $Scommesse  ;
+	$data['AllInfortmation'] = $AllInfortmation;
 
 	$data['Scommessetesto'] =  " Analisi Automatica Dati AAD  "  ;
 	//$this->load->view('scommesseView' ,  $data  );
@@ -518,7 +527,7 @@ public function Sq ($squadraAValo,$squadraBValo){
 					//	echo"<br>";
 					//    echo $this->sqA_nomeSquadra;
 					//	var_export($ret);
-						echo   $ret[$x]['scelta'] ." " . $ret[$x]['segno']."</br>";
+				//=   $ret[$x]['scelta'] ." " . $ret[$x]['segno']."</br>";
 						return $this->converti($ret[$x]['scelta']);
 
 				} else {

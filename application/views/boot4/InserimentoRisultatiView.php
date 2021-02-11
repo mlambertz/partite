@@ -5,7 +5,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 <!doctype html>
 <html lang="en">
   <head>
-  <title>Risultati SGS  </title>
+  <title>Risultati SGS boot4 </title>
 
     <!-- Required meta tags -->
     <meta charset="utf-8">
@@ -318,7 +318,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
                 <option value="2022" >2022</option>
               </select>
 
-              Giornata:<input type="number" min=1 max =50 name="Giornata" class="Giornata" size=3>
+              Giornata:<input type="number" id="Giornata"  min=1 max =50 name="Giornata" class="Giornata" size=3>
                   
               <table>
                 <thead>  
@@ -385,25 +385,52 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
         $(".Giornata").on( "click", function(e) {
           var  va= null ;
+        
 
           va = $(this).val();
 
+
             localStorage.setItem("Giornata",va );
-
-
-
-      var CampionatoOdiero  =       $("#campionato").val();
-      var Anno = $("#EventoDataAnno").val();
+          var CampionatoOdiero  =       $("#campionato").val();
+            var Anno = $("#EventoDataAnno").val();
          
 
-      localStorage.setItem("CampionatoOdiero",CampionatoOdiero );
-      localStorage.setItem("Anno",Anno );
+           localStorage.setItem("CampionatoOdiero",CampionatoOdiero );
+            localStorage.setItem("Anno",Anno );
 
 
             console.info(va);
 
           });
 
+
+
+      function aggiornaDati() {
+
+          var campinato =  localStorage.getItem("CampionatoOdiero");
+          var anno =            localStorage.getItem("Anno" );
+          var Giornata  =            localStorage.getItem("Giornata" );
+
+
+          $("#campionato").val(campinato );
+
+          document.getElementById('campionato').value = campinato;
+
+          document.getElementById('EventoDataAnno').value = anno;
+
+          document.getElementById('Giornata').value = Giornata;
+
+
+          console.info(campinato);
+          console.info(anno);
+
+          console.info(Giornata);
+
+
+      }
+
+
+      aggiornaDati();
 
 
     $( "#datepicker" ).datepicker( $.datepicker.regional[ "it" ] );

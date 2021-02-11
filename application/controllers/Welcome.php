@@ -809,8 +809,7 @@ echo $val;
 			
 	$this->load->library('table');
 	$this->table->set_template($template);
-	
-	$c0 =  array('evento',  'SquadraA', 'SquadraB', 'ris1', 'ris2', 'campionato', 'data');
+	$c0 =  array('evento',  'SquadraA', 'SquadraB', 'ris1', 'ris2',  '', 'data','ris1t','champ','sx','gi');
 	$this->table->set_heading($c0 );
 	
 	$this->load->database();

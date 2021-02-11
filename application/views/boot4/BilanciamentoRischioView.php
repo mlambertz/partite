@@ -24,6 +24,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
     <link rel="apple-touch-icon" href="./assets/img/favicons/apple-touch-icon.png" sizes="180x180">
     <link rel="icon" href="./assets/img/favicons/favicon-32x32.png" sizes="32x32" type="image/png">
     <link rel="icon" href="./assets/img/favicons/favicon-16x16.png" sizes="16x16" type="image/png">
+
     <link rel="manifest" href="./assets/img/favicons/manifest.json">
     <link rel="mask-icon" href="./assets/img/favicons/safari-pinned-tab.svg" color="#563d7c">
     <link rel="icon" href="./assets/img/favicons/favicon.ico">
@@ -101,7 +102,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
             <a class="nav-link" href="./index.php?/welcome/formPdf" >In.to Dati</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="./index.php?/welcome/risInsert">&nbsp;In.to Risultati</a>
+            <a class="nav-link" href="./index.php?/welcome/risInsert" > <span class="fa fa-bars"></span> In.to Risultati</a>
           </li>
 
 

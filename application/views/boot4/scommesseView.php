@@ -358,19 +358,26 @@ Data <input  type=text  name="dataEvento" value="2020-10-14">
         </div>
 
 
-
        </div>
 
-
-       <button> <GraficButton>Grafico</GraficButton>  </button><input type="text"  id="UltimiScontri"></input>
-       <input type="button" value="pulisci" id="pulisciUltimiScontri">
+       <p>doppio click per lo storico  delle partite </p>
+     <button class="btn btn-primary fa fa-eraser"  value="pulisci" id="pulisciUltimiScontri">Pulisci</button>
+  <button class="btn btn-primary  fa fa-area-chart" > <GraficButton>Grafico</GraficButton>  </button> 
+     <input type="text"   id="UltimiScontri"></input><button id="UtimiScontri" class="btn btn-primary fa fa-bars">Storico</button>
       </div>
     </div>
+
+
+
+    <div align="right">
+
+      <textarea name="" rows="5" cols="70" wrap="ON"> <?php echo $AllInfortmation; ?></textarea>
+    </div>
+
 
     <hr>
 
   </div> <!-- /container -->
-
 
 
  <div class="container">
