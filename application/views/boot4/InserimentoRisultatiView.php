@@ -261,7 +261,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
               <TEXTAREA id="pdftable"  NAME='pdftable' ROWS='10' COLS='70' WRAP='OFF'></TEXTAREA><br>             
               <TEXTAREA hidden=true NAME='pdfTableprima' ROWS='20' COLS='70' WRAP='OFF'><?php echo $pdfTableprima; ?></TEXTAREA>
               
-              <input type='submit' value="Prepara" class="btn btn-primary">
+              <input type='submit' value="Prepara" class="btn btn-primary" disabled="false">
                   
           </form>
       </div>
@@ -367,7 +367,7 @@ $(".edit").html("<i class='fa fa-pencil-square-o' aria-hidden='true'></i>");
 
   se  è chrome non si possono inserire i dati
   troppi elementi \n  
-
+12 February 2021 (Friday)
 */
 function getBrowserName() {
         var browserNames = ["Chrome", "Firefox", "MSIE", "Opera", "Safari"];
@@ -379,9 +379,16 @@ function getBrowserName() {
   var ret =   getBrowserName();
   if (ret =="Chrome"){
 
-    $("#pdftable").html("ATTENZIONE \n********************* \n Questo Browser non puo essere utilizzato per inserire i risultati vengono caricati molti spazi bianchi \n ************************* \n ATTENZIONE");
+    $("#pdftable").html("ATTENZIONE \n********************* \n Questo Browser non puo essere utilizzato per inserire i risultati vengono caricati molti spazi bianchi \n ************************* \n ATTENZIONE"); 
+
+    $("#pdftable").attr("disabled",true );
+  
   }
- console.info(x );
+
+
+
+
+
 $("#SearchTeamDataSquadra" ).bind("paste", function(e){
     // access the clipboard using the api
     var pastedData = e.originalEvent.clipboardData.getData('text');  
