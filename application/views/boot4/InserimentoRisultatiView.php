@@ -261,7 +261,8 @@ defined('BASEPATH') OR exit('No direct script access allowed');
               <TEXTAREA id="pdftable"  NAME='pdftable' ROWS='10' COLS='70' WRAP='OFF'></TEXTAREA><br>             
               <TEXTAREA hidden=true NAME='pdfTableprima' ROWS='20' COLS='70' WRAP='OFF'><?php echo $pdfTableprima; ?></TEXTAREA>
               
-              <input type='submit' value="Prepara" class="btn btn-primary" disabled="false">
+              <input id="Prepara" type='submit' value="Prepara" class="btn btn-primary"   >
+
                   
           </form>
       </div>
@@ -381,10 +382,11 @@ function getBrowserName() {
 
     $("#pdftable").html("ATTENZIONE \n********************* \n Questo Browser non puo essere utilizzato per inserire i risultati vengono caricati molti spazi bianchi \n ************************* \n ATTENZIONE"); 
 
-    $("#pdftable").attr("disabled",true );
+    $("#Prepara").attr("disabled",true   );
+
+  
   
   }
-
 
 
 

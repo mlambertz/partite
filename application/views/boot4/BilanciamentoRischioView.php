@@ -140,19 +140,20 @@ defined('BASEPATH') OR exit('No direct script access allowed');
       <!-- Main jumbotron for a primary marketing message or call to action -->
       <div class="jumbotron">
         
-        <button class="btn btn-primary" type="button" data-toggle="collapse" data-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
-        Leggi di più >>
-        </button>
-        <div class="collapse"  id="collapseExample">
-          <br>
-          <h2>Bilanciamento Partite:</h2>
-          <p>
-            Con una piccolo rischio  spesa  grandi entrate      suddivisione del rischio max 5 squadre     Se va in crisi per un risultato  NON tutti gli altri vengono danneggiati
-            <br>Bisogna valutare di non mettere tutti i match buoni in un punto solo. E non tutti il risultato, se dividi per 3 e una va in errore cmq ti rimane il 66% della scommessa e non zero.
-            Per 8 squadre vengono divisi in due gruppi, per 15 squadre  sono 3 gruppi da 5 fino ad un max di 18 eventi. Di solito sono 7 o 8.
-          </p>
-          <p><a href="./index.php?/welcome/BilanciamentoRiscio/10">Analisi in base</a> Sono solo e soltanto le squadre che hai dato nelle voce commento un voto da 0 a 100 , il codice 10 significa che prende in considerazione quelle <b>al di sopra del valore 10 </b> ed esclude quelle al di sotto che ritiene poco probabili.       </p>
-        </div>
+            <button class="btn btn-primary" type="button" data-toggle="collapse" data-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
+            Regole d'inspirazione >>
+            </button>
+            <br>
+            <div class="collapse"  id="collapseExample">
+              <br>
+              <h2>Bilanciamento Partite:</h2>
+              <p>
+                Con una piccolo rischio  spesa  grandi entrate      suddivisione del rischio max 5 squadre     Se va in crisi per un risultato  NON tutti gli altri vengono danneggiati
+                <br>Bisogna valutare di non mettere tutti i match buoni in un punto solo. E non tutti il risultato, se dividi per 3 e una va in errore cmq ti rimane il 66% della scommessa e non zero.
+                Per 8 squadre vengono divisi in due gruppi, per 15 squadre  sono 3 gruppi da 5 fino ad un max di 18 eventi. Di solito sono 7 o 8.
+              </p>
+              <p><a href="./index.php?/welcome/BilanciamentoRiscio/10">Analisi in base</a> Sono solo e soltanto le squadre che hai dato nelle voce commento un voto da 0 a 100 , il codice 10 significa che prende in considerazione quelle <b>al di sopra del valore 10 </b> ed esclude quelle al di sotto che ritiene poco probabili.       </p>
+            </div>
       </div>
       <div class="container">       <p><a href="./index.php?/welcome/BilanciamentoRiscio/10">Analisi in base 100 </a> <a href="./index.php?/welcome/BilanciamentoRiscio/1000">Analisi in base 1000 </a>Sono solo e soltanto le squadre che hai dato nelle voce commento un voto da 0 a 100 , il codice 10 significa che prende in considerazione quelle <b>al di sopra del valore 10 </b> ed esclude quelle al di sotto che ritiene poco probabili.       </p>
       <br>

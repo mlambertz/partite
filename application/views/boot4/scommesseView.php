@@ -19,7 +19,6 @@ defined('BASEPATH') OR exit('No direct script access allowed');
   <link rel="stylesheet" href="./libs/jquery-ui/jquery-ui.css">
   <script src="./libs/jquery-ui/jquery-ui.js"></script>
   <script src="./libs/datatable/jquery.dataTables.min.js"></script>
-
   <script src="./application/javascript/mio.js"></script>
 
 
@@ -254,7 +253,13 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
         
         <br>
-<br>
+        <br>
+
+        <button class="btn btn-primary" type="button" data-toggle="collapse" data-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
+        Spiegazione delle regole >>
+        </button>
+        <div class="collapse"  id="collapseExample">
+          <miki>
 
 
               Sono eventi passati e analizzati in automatico dal programma con una data dall' inizio del campionato, circa Settembre ad un giorno prima
@@ -317,12 +322,13 @@ defined('BASEPATH') OR exit('No direct script access allowed');
                 REGOLA 5<br>
                 Molte squadre inglese non accettano la sconfitta, ci sono molti dc/12 e pochi pareggi spesso sono squadre con formazioni molto offensive dove alla fine il pareggio non acontenta nessuno.
               </p>
-
+        </miki>
+            </div><!--finde div collapse-->
       </div>
     </div>
 
    
-
+<br>
 Data <input  type=text  name="dataEvento" value="2020-10-14">
 
 
