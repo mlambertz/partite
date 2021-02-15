@@ -1280,9 +1280,17 @@ return $ret ;
 	Commento php
 		quando tagli gli elementi con lo 0  esite una o piu squadre 
 		come lo Schale04  quindi la striga viene sbagliata
+
+
+		15:04  15 February 2021 (Monday)
+
+		FC POrto non lo trovi percheè campionato Portoghese che non segui !!!!
 */
 public   function SquadraNome($sqa)
 				{
+
+
+
 
 					$chech[]= ['squadra'=>'Tottenham Hotspur Fc'	,	'nome'=> 'Tottenham']; 
 					$check[] = ['squadra'=>'Ascoli Calcio 1898 Fc'	,	'nome'=>  'Ascoli'];    
@@ -1387,6 +1395,12 @@ public   function SquadraNome($sqa)
 					$check[]= ['squadra'=>'Aik','nome'=>'AIK Stockholm'];			
 					$check[]= ['squadra'=>'Eintracht Francoforte','nome'=>'Francoforte'];
 					$check[]= ['squadra'=>'Vicenza','nome'=>'L.R. Vicenza'];
+					$check[]= ['squadra'=>'West Ham United Fc','nome'=>'West Ham'];
+					$check[]= ['squadra'=>'Porto','nome'=>'FC Porto Portogallo'];
+
+
+
+
 
 					
 					  
@@ -1435,17 +1449,17 @@ public function GetFromPdfForm(){
 //echo (ENVIRONMENT === 'development')? 	print_r($strlinea):'';	
 
 		// values cioe la seconda riga (da non riportare) nel ciclo 
-		$sqli = " INSERT INTO `schedine`.`pronostici` (`note`,`time`,`evento`,`segno1`,`segnox`,`segno2`,`dc1x`,`dc2x`,`dc12`,`segnoUO2`,`segnoUnder25`,`segnoGG`,`segnoNoGol`,`data`) " ;
+	$sqli = " INSERT INTO `schedine`.`pronostici` (`note`,`time`,`evento`,`segno1`,`segnox`,`segno2`,`dc1x`,`dc2x`,`dc12`,`segnoUO2`,`segnoUnder25`,`segnoGG`,`segnoNoGol`,`data`) " ;
 			//	$strvalues  = explode("\t", $strlinea[1]);
 		//	echo  $colfield . "<br>";
-		while (  $x < count ( $strlinea)  -1 ) {
+	while (  $x < count ( $strlinea)  -1 ) 
+	{
 
-				if (strlen($strlinea[$x]) < 40){
+		if (strlen($strlinea[$x]) < 40){
 
-					$DataAutomatica=  $this->AggiungiDataOraAuto($strlinea[$x]);
-					
-					$x++;
-						}
+			$DataAutomatica=  $this->AggiungiDataOraAuto($strlinea[$x]);					
+			$x++;
+		}
 		
 
 		#12862 	15:30 	[Germania / Bundesliga] Augsburg - Lipsia 	6,75	5,00	1,40	2,87	1,16	1,09	2,80	1,38	1,57	2,25
@@ -1461,8 +1475,8 @@ public function GetFromPdfForm(){
 			/* Cancello gli elementi prima  di inserirlli */
 
 		$evento = $col1[2];
-	$evento = str_replace("[Europa League / Europa League ]", "[EuropaLeague / EuropaLeague ] ", $evento);
-	$evento = str_replace("[Champions League / Champions League]", "[ChampionsLeague / Champ ]", $evento);
+	$evento = str_replace("[Europa League / Europa League ]", "[EuropaLeague / EuropaLeague] ", $evento);
+	$evento = str_replace("[Champions League / Champions League]", "[Champion / Champ]", $evento);
 	$evento = str_replace("[Svezia / Svezia I Div]", "[Svezia / AllSveskan ]", $evento);
 	$evento = str_replace("[Giappone / Giappone I Div]", "[Japan / J1]", $evento);
 
@@ -1477,8 +1491,8 @@ public function GetFromPdfForm(){
 	$AVaString=NULL;
 	$BVaString=NULL;
 
-//	echo "A " .  $squadraA;
-//echo "B". $squadraB;
+echo "A " .  $squadraA . "-	" . "B". $squadraB;
+
 		$AVaString =  	$this->SquadraNome(trim($squadraA));	// vengono appicciati
 		$BVaString =	$this->SquadraNome(trim($squadraB));
 
@@ -1488,31 +1502,31 @@ public function GetFromPdfForm(){
 
 		$str = $evento;
 		$str=substr($str,0, strpos($str, "]")+1);
-		 $eventoLong = $str ." ". $AVaString ." - " . "" .$BVaString ." ";
-// echo $eventoLong ."</br>";
+		$eventoLong = $str ." ". $AVaString ." - " . "" .$BVaString ." ";
+		// echo $eventoLong ."</br>";
 
-		 $col1[2]= $eventoLong; 
+		$col1[2]= $eventoLong; 
 
-			$this->genius->DeleteInsert( $col1[0]);	
+		$this->genius->DeleteInsert( $col1[0]);	
 
-			array_push($col1, $DataAutomatica); // aggiungo la data alla fine
-			$str1 = implode("'*'", $col1);
-			// converto i decimali Us in italiani
+		array_push($col1, $DataAutomatica); // aggiungo la data alla fine
+		$str1 = implode("'*'", $col1);
+		// converto i decimali Us in italiani
 
-			$str1 =  str_replace(",", ".", $str1);
+		$str1 =  str_replace(",", ".", $str1);
 
-//111echo $str1;
-			// converto i campi fake con lo stelletta con la virgola 
-			$str1 =  str_replace("*", ",", $str1);
+		//111echo $str1;
+		// converto i campi fake con lo stelletta con la virgola 
+		$str1 =  str_replace("*", ",", $str1);
 
-	//		$str1 =  str_replace("-", "0", $str1);
-	//	    $str1 =  str_replace(" ", "", $str1);
-				$str1 = trim($str1);  
-			$sq .=  $sqli   . " VALUES ('" . $str1 ."'); xxx \n"; 			
-			
-	
+		//		$str1 =  str_replace("-", "0", $str1);
+		//	    $str1 =  str_replace(" ", "", $str1);
+		$str1 = trim($str1);  
+		$sq .=  $sqli   . " VALUES ('" . $str1 ."'); xxx \n"; 			
 
-			$x++;
+
+
+		$x++;
 				
 		}
 	$data['pdfTableprima'] = $sq.$dataPrecedente  ;  // serve per memorizzare ulterirei  squadre in gionri diversi

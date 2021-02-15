@@ -225,12 +225,8 @@ private function AggiornaSquadra($squadra)
 		$squadra ="C-Osaka";
 	}
 
-	if (!strcasecmp($squadra,"Oita Trinita")){
-		$squadra ="Oita";
-	}
-	if (!strcasecmp($squadra,"Shonan Bellmare ")){
-		$squadra ="Oita";
-	}
+
+
 	if (!strcasecmp($squadra,"Yokohama")){
 		$squadra ="Yokohama FC";
 	}
@@ -238,17 +234,12 @@ private function AggiornaSquadra($squadra)
 	if (!strcasecmp($squadra,"Lille")){
 		$squadra ="Lilla";
 	}
-	if (!strcasecmp($squadra,"Bayern Monaco")){
-		$squadra ="Bayern";
-	}
+
 	if (!strcasecmp($squadra,"Manchester United Fc")){
 		$squadra ="Manchester Utd";
 	}
 
-	if (!strcasecmp($squadra,"West Ham United Fc")){
-		$squadra ="West Ham";
-	} 
-
+	
 	if (!strcasecmp($squadra,"Real Betis")){
 		$squadra ="Betis";
 	} 
