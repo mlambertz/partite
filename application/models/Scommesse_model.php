@@ -210,14 +210,14 @@ if ($like =="scommesse20"){
 
 $sql ="select distinct pronostici.note,
  pronostici.evento as evento  ,
- pronostici.data ,
+  concat('<b>',pronostici.data  ,'</b>' ) as data  ,
 
  CONCAT('<span class=\'edit\'   mk=',  pronostici.note,'></span> &nbsp;') as edit   
  , segno1 , segno2, segnox  ,pronostici.note , segnoGG as segnoG , segnoNoGol as segnoN ,
  concat('<evento mk=\'id=',idnew_table ,'&seg=1\'>',segno1,'</evento>' ) as segno11 , 
  concat('<evento mk=\'id=', idnew_table ,'&seg=x\'>',segnox,'</evento>' ) as segnoxx , 
  concat('<evento mk=\'id=', idnew_table ,'&seg=2\'>',segno2,'</evento>' ) as segno22 ,
- concat('<evento mk=\'id=',idnew_table ,'&seg=segnoGG\'>',segnoGG,'</evento>' ) as segnoGG , 
+ concat('<b><evento mk=\'id=',idnew_table ,'&seg=segnoGG\'>',segnoGG,'</evento>   </b>  ' ) as segnoGG , 
  concat('<evento mk=\'id=',idnew_table ,'&seg=segnoNoGol\'>',segnoNoGol,'</evento>' )  as segnoNoGol, 
  concat('<evento mk=\'id=',idnew_table ,'&seg=over25\'>',segnoUO2,'</evento>' ) as segnoOv25, 
  concat('<evento mk=\'id=',idnew_table ,'&seg=under25\'>',segnoUnder25,'</evento>') segnoUN25 , 

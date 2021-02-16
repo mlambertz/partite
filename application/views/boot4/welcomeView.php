@@ -276,14 +276,11 @@ defined('BASEPATH') OR exit('No direct script access allowed');
       <h3>Squadre Forti </h3>
       <div class="evidenzia">Strong team una selezioni di squadre che per me sono forti <br>
         <ul>
-          <li>Graz</li>
+          <li>Lille</li>
           <li>Barcellona </li>
           <li>Real Madrid</li>
         </ul>
-        <p>Ogni tanto dovresti andare a ricontrollore la situazione se ci sono stati capolgimenti di situazione, ovviamente
-          puoi verificare lo stato con le finestre di dialogo che riportano alla squadra e alla sua situazione
-          che quindi hanno facilita di vincita  sono il top a volte le
-        quote sono basse, ma andare sul sicuro !! </p>
+        <miki>Queste squadre forti provengono, da un filtro che ordina le migliori squadre che hanno gli ultimi last5 e last10 partite più alte. Questo è fatto in automatico , ogni volta che vai sulla procedura Start() in pannello di controllo, la lista infatti parte con il Barcello che ha 12 punti su 15, con questo sistema non devi aggiornare le partite (potenza ) per modificare i dati . </miki>
       </div>
       <div id="ModalWindow1" >Lista Squadre forti</div>
       <h4> <?php echo $SqudreFortiTesto; ?> </h4>

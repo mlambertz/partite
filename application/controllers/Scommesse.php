@@ -88,8 +88,11 @@ foreach ($query as  $value) {
 
 	$dt =$value['data'];
 
-	$ShortEvento = str_replace("[Europa League / Europa League ]", "[EuropaLeague / EuropaLeague ] ", $evento);
-	$ShortEvento = str_replace("[Champions League / Champions League]", "[ChampionsLeague / Champ ]", $ShortEvento);
+	$ShortEvento = str_replace("[EuropaLeague / EuropaLeague]", "[Uefa] ", $evento);
+	$ShortEvento = str_replace("[Champions League / Champions League]", "[Champ] ", $ShortEvento);
+	$ShortEvento = str_replace("[Champion / Champ]", "[Champ] ", $ShortEvento);
+
+
 	$ShortEvento = str_replace("[Francia / Ligue 1]", "[L1] ", $ShortEvento);
 	$ShortEvento = str_replace("[Inghilterra / Premier League]", "[PL] ", $ShortEvento);
 	$ShortEvento = str_replace("[Italia / Serie A]", "[SA] ", $ShortEvento);
