@@ -6,6 +6,23 @@ class Config_model  extends CI_Model {
 
 
 
+  /*
+
+   
+    */
+
+  public function HighChart( ){
+    $this->load->database();
+
+    $query = $this->db->query(" select mk5.data,  mk5.Roma, Atalanta from  mk5  inner join mk6  on  mk5.giornata = mk6.giornata" );
+    $temparr =  $query->result_array();
+
+  
+    return $temparr ;
+
+    }
+
+
 
 
 
