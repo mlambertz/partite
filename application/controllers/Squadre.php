@@ -67,9 +67,21 @@ class Squadre extends CI_Controller {
 		$data['squadreSerieB'] =   $this->table->generate($weakTeam[0]);
 		$data['numeroSquadreB'] = ":  " . $weakTeam[1];
 
+
+
+
 		$this->table->set_heading($top);
 		$tb = 	$this->squadre->ViewTopTeam();
-		$data['TopTeam']=  $this->table->generate($tb );		
+		$data['TopTeam']=  $this->table->generate($tb );	
+
+		$top =  array('Squadra'	, 'Campionato',' partite  ' , '-Media Gol  - ' 	);
+
+
+			$this->table->set_heading($top);
+			$tb = 	$this->squadre->ViewOver25();
+			$data['TopOver25']=  $this->table->generate($tb );	
+
+				
 		
 
 		$this->load->view( 'SquadreView', $data  );

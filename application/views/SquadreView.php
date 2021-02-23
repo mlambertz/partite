@@ -90,6 +90,8 @@ defined('BASEPATH') OR exit('No direct script access allowed');
     <li><a class="nav-item nav-link " href="#tabs-4">Sq SerieB</a></li>
     <li><a class="nav-item nav-link " href="#tabs-5">Svezia</a></li>
     <li><a class="nav-item nav-link " href="#tabs-6">Top Team</a></li>  
+    <li><a class="nav-item nav-link " href="#tabs-7">Top over 25 </a></li>  
+
 
   </ul>
 
@@ -272,6 +274,26 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
         </p> <div >       Squadre gia inserite      Top Team
         <?php echo $TopTeam; ?></div>
+
+
+      </div>
+  </div>
+
+
+
+  <div id="tabs-7">
+      <div>   
+        Questa tabella creata con una 'Vista' -> View  del database,  delle squadre <b> Top over25 </b>, viene generata tutte le volte dal comando di procedura database,START  quello che si trova in Tools
+        e viene cancellata e ricreata ogni volta.
+        <br>
+
+      <p>  La voce che sta sotto a Last5  indica i Punti che sono stati vinti nelle ultime 5 competizioni  se sono 5 vittorie di seguito
+          
+           abbiamo il massimo  5vitttore per 3 punti = 15 punti, quindi il Massimo per 10 competizioni 3 * 10 partite=30 punti.
+          <!-- fine   invio tutti i dati  -->       
+
+        </p> <div >       Squadre gia inserite      Top Team
+        <?php echo $TopOver25; ?></div>
 
 
       </div>

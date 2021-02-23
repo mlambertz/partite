@@ -35,8 +35,7 @@ public function select_grafico_squadre( ){
 
 
 
- 	for ($i=0; $i < count($Squadre); $i++) {  		# code...
-
+ 	for ($i=0; $i < count($Squadre); $i++) {  		
 
  		$sq  = $Squadre[$i]['squadre'];		
    
@@ -55,12 +54,14 @@ $tbla ="";
 $tbl =""; 
 
 
-   $tbl = "<table id='datatable' hidden=true > <thead><td>Eventi</td><td>" .$temparr[0][0]['squadre']."</td> <td>" .$temparr[1][0]['squadre']."</td> <td>" .$temparr[2][0]['squadre']."</td>          </thead>    ";
+   $tbl = "<table id='datatable' hidden=true > <thead><td>Eventi</td><td>" .$temparr[0][0]['squadre']."</td> <td>" .$temparr[1][0]['squadre']."</td> <td>" .$temparr[2][0]['squadre']."</td>  <td>" .$temparr[3][0]['squadre']."</td><td>" .$temparr[4][0]['squadre']."</td>       </thead>    ";
+
+
 
 
    for ($s=0; $s < count($temparr[0])   ; $s++){
 
-    $tbla .= "<tr> <td>".$temparr[0][$s]['data']. "</td><td>" .$temparr[0][$s]['punti']."</td> <td>" .$temparr[1][$s]['punti']."</td> <td>" .$temparr[2][$s]['punti']."</td> </tr>";
+    $tbla .= "<tr> <td>".$temparr[0][$s]['data']. "</td><td>" .$temparr[0][$s]['punti']."</td> <td>" .$temparr[1][$s]['punti']."</td> <td>" .$temparr[2][$s]['punti']."</td> <td>" .$temparr[3][$s]['punti']."</td><td>" .$temparr[4][$s]['punti']."</td></tr>";
 
 
 

@@ -1,8 +1,26 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
+error_reporting(E_ERROR | E_WARNING | E_PARSE );
+
+
 
 class Grafico extends CI_Controller {
+
+
+/*
+
+	Roma      22 February 2021 (Monday)/06/2020
+	TODO:		this
+
+	questo  è un esempio di highchart con un file 
+	in formvato csv  virgolamobile  e i dati possono essere scritti
+	sul file e poiproposti ad highchrat
+
+*/
+
+
+
 
 public function index10()
 {
@@ -16,8 +34,63 @@ $this->load->view('/boot4/GraficoView'  , $data );
 
 
 
-public function index(){
 
+
+public function truncate(){
+
+
+	$this->load->database();
+
+	$ret = NULL  ;          
+
+	    $param=  ltrim ( $squadra )  ; 
+	    $param = rtrim($param );
+
+	    $sql = "truncate schedine.mk5";
+	   $this->db->query($sql); // $data included 3 param and binding & query to db
+
+	
+}
+
+
+
+
+public function add($squadra){
+
+
+	$this->load->database();
+
+	$ret = NULL  ;          
+
+	    $param=  ltrim ( $squadra )  ; 
+	    $param = rtrim($param );
+
+	    $sql = "CALL schedine.AggiungiSquadraM5('{$param}')";
+	   $this->db->query($sql); // $data included 3 param and binding & query to db
+
+}
+
+
+
+
+
+/*
+
+	Roma      22 February 2021 (Monday) 
+	TODO:		this
+
+	Dati raccolti dal database con 4 select al vole e messe in grafico
+	se non vengono messe 
+
+*/
+
+
+
+
+public function index( ){
+
+
+echo $squadra;
 		/*
 		
 			Roma      this/06/2020

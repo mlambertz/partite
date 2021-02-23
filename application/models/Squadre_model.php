@@ -108,6 +108,20 @@ return $res;
 
 }
 
+public function ViewOver25(){
+
+
+  $sql  = "SELECT * FROM schedine.TopOver25 order by `TopOver25`.`mediaGol` desc ";
+
+  $query = $this->db->query($sql);
+  $res =  $query->result_array();// ARRAY RESTITUITO
+
+  //var_export($res);
+
+return $res;
+
+}
+
 
 public function ViewOtherTeam($campionato ='Serie A'){
 

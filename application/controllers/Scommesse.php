@@ -136,11 +136,11 @@ foreach ($query as  $value) {
 
 		foreach ( $SquadraPower as $nome){	
 
-			if(  $nome->sq_nome=== trim($squadraA)) {
-				$squadraAValo = "<b>".$squadraAValo."</b> <img width=30 height=30 src='".$nome->pic. "'></img>";
+			if(  trim($nome->sq_nome) === trim($squadraA)) {
+				$squadraAValo = "<img width=30 height=30 src='".$nome->pic. "'></img><b>".$squadraAValo."</b> ";
 				$AValobj->Potenza = $nome->sq_forza;
 			} 
-			if(  $nome->sq_nome=== trim($squadraB)) {
+			if(  trim($nome->sq_nome)=== trim($squadraB) ) {
 				$squadraBValo = "<b>".$squadraBValo."</b><img width=30 height=30 src='".$nome->pic. "'></img>";
 				$BValobj->Potenza = $nome->sq_forza ;
 				}
