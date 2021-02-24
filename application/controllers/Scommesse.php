@@ -57,6 +57,9 @@ $this->scommesse->delete_table();
 $query = $this->scommesse->default($l,$limit);	
 $SquadraPower = $this->scommesse->obj_squadreForti();
 
+
+
+
 $new =[]; 
 $StrValore ="-"; 
 $squadraAValo="mk";
@@ -196,6 +199,9 @@ foreach ($query as  $value) {
 	$data['AllInfortmation'] = $AllInfortmation;
 
 	$data['Scommessetesto'] =  " Analisi Automatica Dati AAD  "  ;
+
+	$data['bredcrump']=   " ".   $limit  ."-". $l  . '';     
+
 	//$this->load->view('scommesseView' ,  $data  );
 	$this->load->view('/boot4/scommesseView' ,  $data  );
 

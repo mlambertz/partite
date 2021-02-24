@@ -99,6 +99,10 @@ defined('BASEPATH') OR exit('No direct script access allowed');
             <a class="dropdown-item" href="./index.php?/Squadre" >Squadre</a>
             <a class="dropdown-item" href="./index.php?/Risultati" aria-hidden="true" > <span class="fa fa-table"></span> Risultati</a>
 
+
+            <a class="dropdown-item" href="https://www.sofascore.com/it/" aria-hidden="true" target="_blank" > <span class="fa fa-table"></span> Ris. Sofascore.</a>
+
+
             <a target="_blank" href=" https://www.diretta.it/calcio/inghilterra/premier-league/"  class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span> Risultati Premier League</a> 
 
             <a target="_blank" href="https://www.diretta.it/calcio/germania/bundesliga/"  class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span> Risultati BudenLiga</a> 
@@ -157,6 +161,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
     </div>
   </nav>
 
+
   <ol class="breadcrumb">
     <li class="breadcrumb-item active">Home</li>
   </ol>
@@ -195,13 +200,15 @@ defined('BASEPATH') OR exit('No direct script access allowed');
       </label>
     </div>
     <span>
-      <p>Ogni giorno vengono giocate decine e centinaia di partite, concentrati sull'oggi, ma domani ce ne sono anche di  pi&uacuto  , non giocare dopo che sei stanco perchè non riesci a valutare corretamente le partite
-      , questo mitico sofwre ti da una mano in questo senso</p>
-      <p>Il sistema è contro di te rubagli vincendo 2 euro (rosica rosica) che una mega vincita. 20 euro tutti i giorni dono 30 x 20 600 euro al mese .</p>
-      <p>Il software è creato anzi di da indicazioni senza sbagliare   sulle partite, più indicate togliendo di mezzo quello che non lo sono e indicando anche delle mix per poter vincere. Ricorda che un 1.90   è troppo rischioso .
-      </p>
+      <miki>Ogni giorno vengono giocate decine e centinaia di partite, concentrati sull'oggi, ma domani ce ne sono anche di  pi&uacuto  , non giocare dopo che sei stanco perchè non riesci a valutare corretamente le partite
+      , questo mitico sofwre ti da una mano in questo senso       Il sistema è contro di te rubagli vincendo 2 euro (rosica rosica) che una mega vincita. 20 euro tutti i giorni dono 30 x 20 600 euro al mese .
+      Il software è creato anzi di da indicazioni senza sbagliare   sulle partite, più indicate togliendo di mezzo quello che non lo sono e indicando anche delle mix per poter vincere. Ricorda che un 1.90   è troppo rischioso .
+      </miki>
     </span>
-    Squadre che hai scelto :<?php echo $SquadreScelte; ?>
+    <br>
+   <h6  > <font color="red">Squadre che hai scelto :</font> <button class="btn btn-info" id="abilitaBottone">abilita</button> </h6>
+   <?php echo $SquadreScelte; ?>
+
   </div>
 </div>
 <main role="main">
@@ -210,27 +217,38 @@ defined('BASEPATH') OR exit('No direct script access allowed');
     <!-- Example row of columns -->
     <div >
       <div class="col-md-12">
-        <h4><?php echo $quote125testo; ?></h4>
+        <h5><?php echo $quote125testo; ?></h5>
         <p> Sono delle squadre che hanno  buona possibilita di vittoria. Di solito hanno tendenza  alla vittoria. </p>
         <?php echo $quote125; ?>
       </div>
     </div>
     <hr>
+    <br>
+
+
     </div> <!-- /container -->
     <div class="">
       <!-- Example row of columns -->
       <div >
         <div class="col-md-12">
-          <h3>Scegli tra i seguenti gol gol</h3>
+          <h5>Scegli tra i seguenti gol gol</h5>
           <p> Gol gol vincite  , attenzione 1 2 x sono disabilitati solo gol e non goal  </p>
           <?php echo $VinciteGG; ?>
         </div>
       </div>
     </div>
+    <hr>
+    <br>
+
     <div>
-      <h3><?php echo $MassiMoVantaggioTesto; ?></h3>  Massimo vantaggio
+      <div class="col-md-12">
+
+      <h5><?php echo $MassiMoVantaggioTesto; ?></h5>  Massimo vantaggio
       <?php echo $MassiMoVantaggio; ?>
     </div>
+  </div>
+
+
   </main>
   <br>
   <br>
@@ -238,44 +256,48 @@ defined('BASEPATH') OR exit('No direct script access allowed');
     <ul>
       <li><a href="#tabs-1">Punti per 5 </a></li>
       <li><a href="#tabs-2"><i class="fa fa-heart " aria-hidden="true"></i> &nbsp;SuperVittoria</a></li>
-      <li><a href="#tabs-3">Quote175</a></li>
+      <li><a href="#tabs-3">Quote 1.75</a></li>
       <li><a href="#tabs-5">Squadre Top Over 2.5</a></li>
       <li><a href="#tabs-6">Squadre Forti</a></li>
       <li><a href="#tabs-7">Squadre Deboli </a></li>
       <li><a href="#tabs-8">Squadre Gol</a></li>
       <li><a href="#tabs-9">Squadre Minority</a></li>
     </ul>
+    
+
+    <div id="tabs-1">
+      <div>
+        <h4>Migliore scommessa per 5 punti </h4>
+        <h6>Sono una serie di elementi che danno 5 punti. Calcolando la probabilita bassa</h6>
+        <?php echo $BestSegno1; ?>
+      </div>
+    </div>
     <div id="tabs-2">
       <div>
-        <h3>SuperVittoria</h3>
-        <h4>Sono le squadre che hanno il valore di inferiore a 1.7: <br>
-        <?php echo $superVittoriaTesto; ?></h4>
+        <h4>SuperVittoria</h4>
+        <h6>Sono le squadre che hanno il segno1 , segnox , segno2 tra  1.65 e max 1.75:         <?php echo $superVittoriaTesto; ?> </h6>
+        
         <?php echo $superVittoria; ?>
       </div>
     </div>
     <div id="tabs-3">  <!-- primo tab dei tabs -->
     <div>
-      <h4><?php echo $quote175testo; ?></h4>
+
+      <h6><?php echo $quote175testo; ?></h6>
       <?php echo $quote175; ?>
     </div>
   </div>
-  <div id="tabs-1">
-    <div>
-      <h4>Migliore scommessa per 5 punti </h4>
-      <h4>Sono una serie di elementi che danno 5 punti. Calcolando la probabilita bassa</h4>
-      <?php echo $BestSegno1; ?>
-    </div>
-  </div>
+  
   <div id="tabs-5">
     <div>
-      <h4>Eventi prossimi venturi con squadre aventi  media gol over 1.85 a partia cioè over25 sono <?php echo $SquadreOver25Numero; ?></h4>
+      <h6>Eventi prossimi venturi con squadre aventi  media gol over 1.85 a partia cioè over25 sono <?php echo $SquadreOver25Numero; ?></h6>
    <?php echo $SquadreOver25; ?> 
     </div>
   </div>
 
   <div id="tabs-6">
     <div>
-      <h3>Squadre Forti </h3>
+      <h4>Squadre Forti </h4>
       <div class="evidenzia">Strong team una selezioni di squadre che per me sono forti <br>
         <ul>
           <li>Lille</li>
@@ -409,6 +431,20 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 <script>
 $( function() {
 $( "#tabs" ).tabs();
+
+
+  $('#abilitaBottone').on( "click", function(event)  {
+
+  var table = $('#squadreScelte').DataTable({
+    "scrollCollapse": false,
+    "paging": true,
+    "pageLength": 10
+  });
+
+});
+
+
+
 $( "#dialog-confirm" ).dialog({
 resizable: false,
 autoOpen: false,

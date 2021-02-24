@@ -64,7 +64,6 @@ public function default ($like = "scommesse" , $limit =15)
 {
 
 
-    echo  (ENVIRONMENT === 'development')?  $limit  ."-". $like  : '';     
 
 //   $query = $this->db->get('commenti',100 );
 

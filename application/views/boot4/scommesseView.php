@@ -114,42 +114,41 @@ defined('BASEPATH') OR exit('No direct script access allowed');
     </li>
 
 
-    <li class="nav-item dropdown">
-        <a class="nav-link dropdown-toggle" href="#" id="dropdown02" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Squadre</a>
-        <div class="dropdown-menu" aria-labelledby="dropdown02">
-          <a class="dropdown-item" href="./index.php?/Commenti">Commenti</a>
-          <a class="dropdown-item" href="./index.php?/Analisi" >Analisi</a>
-          <a class="dropdown-item" href="./index.php?/Squadre" >Squadre</a>
+  <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="#" id="dropdown02" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Squadre</a>
+    <div class="dropdown-menu" aria-labelledby="dropdown02">
 
-        <a  class="dropdown-item" href="./index.php?/Risultati" aria-hidden="true" > <span class="fa fa-table"></span> Risultati</a>
-
-    <a target="_blank" href="https://www.diretta.it/calcio/germania/bundesliga/"  class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span> Risultati BudenLiga</a> 
-        <a target="_blank" href="https://www.diretta.it/calcio/spagna/laliga/risultati/"  class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span> Risultati Liga Spagnola</a>   
-        <a target="svenska" href="https://www.diretta.it/calcio/svezia/allsvenskan/risultati/"  class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span> Risultati Svezia</a>   
-        <a target="_blank"  href="https://www.diretta.it/calcio/austria/tipico-bundesliga/classifiche/?t=foCMES4l&ts=OCEZ9kid" class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span>Austria Bundensliga</a>           
-  
-
-        <a  class="dropdown-item " href="https://www.diretta.it/serie-b/risultati/" aria-hidden="true" ><span class="fa fa-table"></span> Risultati Serie B</a>
+      <a class="dropdown-item" href="https://www.asianodds.com/en">Analis Extra</a>
 
 
-            <a  class="dropdown-item " href="https://www.diretta.it/squadra/crotone/d8H0SxkJ/classifiche/" aria-hidden="true" ><span class="fa fa-table"></span> Risultati Serie B 19/20</a>
+      <a class="dropdown-item" href="./index.php?/Commenti">Commenti</a>
+      <a class="dropdown-item" href="./index.php?/Analisi" >Analisi</a>
+      <a class="dropdown-item" href="./index.php?/Squadre" >Squadre</a>
+      <a class="dropdown-item" href="./index.php?/Risultati" aria-hidden="true" > <span class="fa fa-table"></span> Risultati</a>
 
 
-        
-        <a  target="seriaa" class="dropdown-item" href="https://www.diretta.it/serie-a/risultati/" aria-hidden="true" ><span class="fa fa-table"></span> Risultati Serie A</a>   
-        <a target="germania" class="dropdown-item " href="https://www.diretta.it/calcio/germania/bundesliga/"  aria-hidden="true" > <span class="fa fa-table"></span> Risultati BudenLiga</a>   
-        <a target="francia" class="dropdown-item " href="https://www.diretta.it/calcio/francia/ligue-1/"  aria-hidden="true" > <span class="fa fa-table"></span> Risultati Franica Liga1</a>   
-
-        <a target="premierLeag" class="dropdown-item " href="https://www.diretta.it/calcio/inghilterra/premier-league/"  aria-hidden="true" > <span class="fa fa-table"></span> Risultati Inghilterra Premier League</a>   
+      <a class="dropdown-item" href="https://www.sofascore.com/it/" aria-hidden="true" target="_blank" > <span class="fa fa-table"></span> Ris. Sofascore.</a>
 
 
-        <a target="premierLeag1" class="dropdown-item " href="https://www.sofascore.com/it/torneo/calcio/sweden/allsvenskan/40
-"  aria-hidden="true" > <span class="fa fa-table"></span> Risultati Svezia Sofa Score</a>  
+      <a target="_blank" href=" https://www.diretta.it/calcio/inghilterra/premier-league/"  class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span> Risultati Premier League</a> 
+
+      <a target="_blank" href="https://www.diretta.it/calcio/germania/bundesliga/"  class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span> Risultati BudenLiga</a> 
+      <a target="_blank" href="https://www.diretta.it/calcio/spagna/laliga/risultati/"  class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span> Risultati Liga Spagnola</a>   
+      <a target="svenska" href="https://www.diretta.it/calcio/svezia/allsvenskan/risultati/"  class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span> Risultati Svezia</a>   
+      <a target="_blank"  href="https://www.diretta.it/calcio/austria/tipico-bundesliga/classifiche/?t=foCMES4l&ts=OCEZ9kid" class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span>Austria Bundensliga</a>           
+
+
+      <a target="_blank"  href="https://www.diretta.it/calcio/francia/ligue-1/" class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span>Risultati Francia liga1 </a>           
+
+      <a  class="dropdown-item " href="https://www.diretta.it/serie-b/risultati/" aria-hidden="true" ><span class="fa fa-table"></span> Risultati Serie B</a>
+      <a  class="dropdown-item " href="https://www.diretta.it/squadra/crotone/d8H0SxkJ/classifiche/" aria-hidden="true" ><span class="fa fa-table"></span> Risultati Serie B 19/20</a>
 
 
 
-        </div>
-      </li>
+      <a  target="seriaa" class="dropdown-item" href="https://www.diretta.it/serie-a/risultati/" aria-hidden="true" ><span class="fa fa-table"></span> Risultati Serie A</a>   
+      <a target="germania" class="dropdown-item " href="https://www.diretta.it/calcio/germania/bundesliga/"  aria-hidden="true" > <span class="fa fa-table"></span> Risultati BudenLiga</a>   
+    </div>
+  </li>
 
       <li class="nav-item  ">  </li>
 
@@ -201,7 +200,9 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 <ol class="breadcrumb">
   <li class="breadcrumb-item"><a href="#">Home</a></li>
   <li class="breadcrumb-item ">Analisi</li>
-  <li class="breadcrumb-item active">Analisi Scommesse</li>
+  <li class="breadcrumb-item ">Analisi Scommesse</li>
+  <li class="breadcrumb-item active"><?php  echo $bredcrump; ?> </li>
+
 </ol>
 
 

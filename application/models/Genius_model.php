@@ -77,11 +77,17 @@ public function superVittoria ($paramMIn = 1.70 ){
 	left JOIN
 	schedine.Genius ON pronostici.note = Genius.evento
 	where  
-	pronostici.segno1 between 1 and    ".$paramMIn ." or
-	pronostici.segno2 between 1 and  " .$paramMIn."
-	having pronostici.data >= now()
-	order by data asc;
-	";
+	pronostici.segno1 between 1.60 and    ".$paramMIn ." or
+	pronostici.segno2 between 1.60 and  " .$paramMIn." or 
+	pronostici.segnoGG between 1.60 and  " .$paramMIn." or 
+	pronostici.segnoNoGol between 1.60 and  " .$paramMIn." or 
+	pronostici.segnoUO2 between 1.60 and  " .$paramMIn." or 
+
+	pronostici.dc1x between 1.60 and  " .$paramMIn." or 
+	pronostici.dc2x between 1.60 and  " .$paramMIn." or 
+	pronostici.dc12 between 1.60 and  " .$paramMIn." 
+
+	having pronostici.data >= now() ";
 // ottengo il valore che cercavo 
 	$query = $this->db->query( $sql );
 	$res =  $query->result_array();

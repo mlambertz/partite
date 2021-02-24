@@ -251,10 +251,10 @@ class Welcome extends CI_Controller {
 			$c11 =  array('Descrizione', ' evento ',' Data evento ' ,'cod Stanley ',  'segno1','segnox','segno2' , 'segnoGG','NoGol', 'Under25', 'Over25', '1x','2x', '12' , 'Scelta'	);
 			$this->load->model('Genius_model','genius');	
 			
-			$Eventi =	$this->genius->superVittoria('1.66');	
+			$Eventi =	$this->genius->superVittoria(1.75);	
 			$this->table->set_heading($c11 );
 			$data['superVittoria'] =  $this->table->generate($Eventi);
-			$data['superVittoriaTesto'] = " numeri: "	;
+			$data['superVittoriaTesto'] = " numeri: " . count($Eventi)	;
 			
 			$data['totelementi'] =  $this->db->count_all('pronostici');
 			$data['Scommessetesto'] ="scommesse ..........modificate";
