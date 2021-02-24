@@ -1,6 +1,7 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
-?><!DOCTYPE html>
+?>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 	<meta charset="utf-8">
@@ -14,9 +15,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 <link rel="stylesheet" href="./awesome/css/font-awesome.min.css"> 
 <link href="https://fonts.googleapis.com/css?family=Alef" rel="stylesheet"> 
 
-<link rel="stylesheet" type="text/css" href="css.css">
-
-     
+<link rel="stylesheet" type="text/css" href="css.css">     
 
 <style type="text/css">
 

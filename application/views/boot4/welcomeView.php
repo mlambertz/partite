@@ -78,7 +78,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
       <ul class="navbar-nav mr-auto">
 
         <li class="nav-item dropdown active">
-          <a class="nav-link dropdown-toggle active" href="#" id="dropdown01" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Eventi</a>
+          <a class="nav-link dropdown-toggle active" href="#" id="dropdown01" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="fa fa-home"></span> Eventi</a>
           <div class="dropdown-menu" aria-labelledby="dropdown01">
             <a class="dropdown-item" href="./index.php?/welcome/?filtraData=oggi">Oggi</a>
             <a class="dropdown-item" href="./index.php?/welcome/?filtraData=domani" >Domani</a>
@@ -275,7 +275,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
     <div id="tabs-2">
       <div>
         <h4>SuperVittoria</h4>
-        <h6>Sono le squadre che hanno il segno1 , segnox , segno2 tra  1.65 e max 1.75:         <?php echo $superVittoriaTesto; ?> </h6>
+        <h6>Sono le squadre che hanno il segno1 , segnox , segno2 tra  <font color="red">1.65</font> e max <font color="red" >1.75</font>:         <?php echo $superVittoriaTesto; ?> </h6>
         
         <?php echo $superVittoria; ?>
       </div>
