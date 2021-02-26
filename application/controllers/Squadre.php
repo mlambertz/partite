@@ -57,6 +57,7 @@ class Squadre extends CI_Controller {
 		$weakTeam =$this->squadre->ViewOtherTeam('Serie A');	
 		$data['squadreA'] =   $this->table->generate($weakTeam[0]);
 		$data['numeroSquadreA'] = ":  " . $weakTeam[1];
+
 		$this->table->set_heading($c100 );
 		$weakTeam =$this->squadre->ViewOtherTeam('[Svezia / AllSveskan]');	
 		$data['squadreSvezia'] =   $this->table->generate($weakTeam[0]);
@@ -67,6 +68,11 @@ class Squadre extends CI_Controller {
 		$data['squadreSerieB'] =   $this->table->generate($weakTeam[0]);
 		$data['numeroSquadreB'] = ":  " . $weakTeam[1];
 
+
+		$this->table->set_heading($c100 );
+		$weakTeam =$this->squadre->ViewOtherTeam('[Japan / J1]');	
+		$data['squadreSerieJ1'] =   $this->table->generate($weakTeam[0]);
+		$data['numeroSquadreJ1'] = ":  " . $weakTeam[1];
 
 
 
