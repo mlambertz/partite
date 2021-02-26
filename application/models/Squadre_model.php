@@ -144,7 +144,7 @@ public function ViewOtherTeam($campionato ='Serie A'){
  squadraScommessa,
  TipologiaSquadra
 
- FROM squadre   where squadra_campionato like '%".$campionato."%' order by TipologiaSquadra ");
+ FROM squadre   where squadra_campionato like '%".$campionato."%' order by squadra_nome asc  ");
 
 
             //console.log(a ); 

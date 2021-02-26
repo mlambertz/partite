@@ -12,7 +12,7 @@ public function main  ($like = null ) {
 public function risultatiRegistrati  ($Campionato = "[Italy / Serie A]" )
 {
 	
-	$sql ="SELECT * FROM schedine.RisDiretta where Campionato = '{$Campionato}' order by idRisDiretta desc limit 25 ; " ;
+	$sql ="SELECT * FROM schedine.RisDiretta where Campionato = '{$Campionato}' order by giornata  desc limit 200 ; " ;
 
 	$query = $this->db->query($sql ) ;
 		$res =  $query->result_array();

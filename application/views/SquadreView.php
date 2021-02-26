@@ -89,6 +89,9 @@ defined('BASEPATH') OR exit('No direct script access allowed');
     <li><a class="nav-item nav-link " href="#tabs-3">Sq SeriaA</a></li>
     <li><a class="nav-item nav-link " href="#tabs-4">Sq SerieB</a></li>
     <li><a class="nav-item nav-link " href="#tabs-5">Svezia</a></li>
+    <li><a class="nav-item nav-link " href="#tabs-8">Japan1</a></li>
+
+
     <li><a class="nav-item nav-link " href="#tabs-6">Top Team</a></li>  
     <li><a class="nav-item nav-link " href="#tabs-7">Top over 25 </a></li>  
 
@@ -300,7 +303,17 @@ defined('BASEPATH') OR exit('No direct script access allowed');
   </div>
 
 
+  
+  <div id="tabs-8">
+      <div>   
+        
+          <!-- fine   invio tutti i dati  -->
+         <div >       Squadre gia inserite      <?php echo $squadreSerieJ1; ?>
+        <?php echo $numeroSquadreJ1; ?></div>
 
+
+      </div>
+  </div>
 
 
 
