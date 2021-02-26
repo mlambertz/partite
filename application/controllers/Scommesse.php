@@ -103,6 +103,11 @@ foreach ($query as  $value) {
 	$ShortEvento = str_replace("[Spagna / Liga]", "[Liga]", $ShortEvento);
 	$ShortEvento = str_replace("[Svezia / Svezia I Div]", "[  AllSveskan ]", $ShortEvento);
 	$ShortEvento = str_replace("[Germania / Bundesliga]", "[Bunden] ", $ShortEvento);
+	$ShortEvento = str_replace("[Giappone / Giappone 1]", "[J1] ", $ShortEvento);
+
+
+
+
 	$value['evento']=$ShortEvento;
 
 	$squadre = explode("-", $evento );		
