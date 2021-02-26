@@ -143,7 +143,7 @@ public function bestSegno (){
 	schedine.pronostici
 	left JOIN
 	schedine.Genius ON pronostici.note = Genius.evento
-	WHERE data >= curdate() and data < curdate()+3 order by pronostici.evento ,  data asc  ;
+	WHERE data >= now() and data < curdate()+3 order by pronostici.evento ,  data asc  ;
 	";
 
 //  echo $sql ;
@@ -652,7 +652,7 @@ switch ($filter) {
 	schedine.Genius  
 	inner join
 	schedine.pronostici        
-	ON pronostici.note= Genius.evento where pronostici.data >= curdate()
+	ON pronostici.note= Genius.evento where pronostici.data >= now()
 	order by schedine.pronostici.data asc";
 	break;
 
@@ -729,7 +729,7 @@ switch ($filter) {
 	inner join
 	schedine.pronostici        
 	ON pronostici.note= Genius.evento 
-	where pronostici.data >= curdate()
+	where pronostici.data >= now()
 	order by schedine.pronostici.data asc ";	
 	break;
 

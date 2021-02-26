@@ -207,7 +207,7 @@ if ($like =="scommesse20"){
 
 
 
-$sql ="select distinct pronostici.note,
+$sql ="select  pronostici.note,
  pronostici.evento as evento  ,
   concat('<b>',pronostici.data  ,'</b>' ) as data  ,
 
@@ -226,10 +226,10 @@ $sql ="select distinct pronostici.note,
 
  from 
  schedine.pronostici 
- left JOIN
+ left  JOIN
   schedine.analisi ON pronostici.note = analisi.note
   where   
-  (pronostici.data > curdate()   and  analisi.calcolo is null) or ( pronostici.data > curdate() and analisi.calcolo >0) limit {$limit} ;  ";
+  pronostici.data >= curdate() and analisi.calcolo >0  order by pronostici.data  asc limit {$limit}  ;  ";
 
 
 
