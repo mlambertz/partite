@@ -46,7 +46,7 @@ public function truncate(){
 	    $param=  ltrim ( $squadra )  ; 
 	    $param = rtrim($param );
 
-	    $sql = "truncate schedine.mk5";
+	    $sql = "truncate schedine.Grafico";
 	   $this->db->query($sql); // $data included 3 param and binding & query to db
 
 	

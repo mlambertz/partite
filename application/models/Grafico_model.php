@@ -13,7 +13,7 @@ public function select_grafico_squadre( ){
 
 	$this->load->database();
 
-	$sql ="select distinct  squadre from schedine.mk5";
+	$sql ="select distinct  squadre from schedine.Grafico";
   $query = $this->db->query($sql);
 
   $temparr =  $query->result_array();
@@ -39,7 +39,7 @@ public function select_grafico_squadre( ){
 
  		$sq  = $Squadre[$i]['squadre'];		
    
-   $query = $this->db->query("select `mk5`.`squadre`,`mk5`.`data`,`mk5`.`giornata`,`mk5`.`punti` from schedine.mk5 where `mk5`.`squadre`='{$sq}' " );
+   $query = $this->db->query("select `Grafico`.`squadre`,`Grafico`.`data`,`Grafico`.`giornata`,`Grafico`.`punti` from schedine.Grafico where `Grafico`.`squadre`='{$sq}' " );
 
    $temparr[$i] =  $query->result_array();
 
@@ -72,13 +72,6 @@ $tbl ="";
 
    return $table   ;
   }
-
-
-
-
-
-
-
 
 
 
