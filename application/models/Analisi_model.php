@@ -1,4 +1,5 @@
 <?php
+defined('BASEPATH') OR exit('No direct script access allowed');
 
 class Analisi_model  extends CI_Model {
 
@@ -114,14 +115,20 @@ $this->data = $_POST[''];
 
 public function insert_analisi_ajax( ) {
 
+	$id  = $_POST['id'];
+
+	$query = $this->db->query("select `pronostici`.`SquadraHome`  ,  `pronostici`.`SquadraFuori`  from pronostici where note = {$id}" );	
+	$val =    $query->result_array();
+
+	
 
 	$this->calcolo  		= $_POST['valore'];
 	$this->commento  		= $_POST['commento'];
 	$this->direttaMatch  	= $_POST['CmtDirettaLnk'];
 	$this->note  			= $_POST['id'];
 	$this->segno  			= $_POST['segno'];
-	$this->squadra1  		= $_POST['squadra1'];
-	$this->squadra2  		= $_POST['squadra2'];
+	$this->squadra1  		= $val[0]['SquadraHome'];	
+	$this->squadra2  		= $val[0]['SquadraFuori'];
   	$this->data     		= date('Y-m-d H:i:s') ; // ."".date('H:i:s');	
 
   	$this->delete_ajax($this->note); // prima di inserire controllare che non ci sia
@@ -163,6 +170,14 @@ public function insert_Risutalti_ajax( $sq1 ,$sq2 , $id ) {
 
 
 public function update_analisi_ajax( $id ) {
+
+
+	$id  = $_POST['id'];
+
+	$query = $this->db->query("select `pronostici`.`SquadraHome`  ,  `pronostici`.`SquadraFuori`  from pronostici where note = {$id}" );	
+	$val =    $query->result_array();
+
+
 //   $this->idanalisi,  = $_POST[''];
 	$this->calcolo  	= $_POST['valore'];
 	$this->commento  	= $_POST['commento'];
@@ -170,10 +185,12 @@ public function update_analisi_ajax( $id ) {
 	$this->direttaMatch = $_POST['CmtDirettaLnk'];
 	$this->note  		= $_POST['id'];
 	$this->segno  		= $_POST['segno'];
-	$this->squadra1  	= $_POST['squadra1'];
-	$this->squadra2  	= $_POST['squadra2'];
+	$this->squadra1  	= $val[0]['SquadraHome'];
+	$this->squadra2  	= $val[0]['SquadraFuori'];
 
 	$this->db->update('analisi', $this, array('idanalisi' => $id));
+
+
 }
 
 public function update_entry( $index)
