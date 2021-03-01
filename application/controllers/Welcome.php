@@ -462,7 +462,7 @@ public function ajax_squadra(){
 			$scr[$key]['vinto'] = "<span class='perdita'>1 </span> ";
 			$stat_perse++;
 
-		} else 	if (  $pos == 2  & $value['risA'] < $value['risB'])
+		} else 	if (  $pos == 2  && $value['risA'] < $value['risB'])
 		{
 			$scr[$key]['vinto'] = "<span class='vittoria'>2</span> ";
 			$stat_vinte++;
@@ -478,12 +478,16 @@ public function ajax_squadra(){
 			$scr[$key]['vinto'] = "X";
 			$stat_pareggiate++;
 		} 
+
+		unset($scr[$key]['squadraA']) ;
+		unset($scr[$key]['squadraB'])  ;	
+
 	}
-	$value['squadraA']="";
-	$value['squadraB']="";
+	$value['squadraA']=null ;
+	$value['squadraB']=null ;
 
 	$mediaGol =  $golSubiti /$golFatti ;
-	$c0 =  array('data', 'evento', 'Sq. A', 'Sq. B', 'Vinto','vittoria'	);
+	$c0 =  array('data', 'evento', 'Sq. A', 'Sq. B', 'vittoria','giornata','col'	);
 	$this->table->set_heading($c0 );
 	$this->table->set_template($SquadreScelteTemplate);
 /*	 	 	
@@ -504,7 +508,7 @@ if ( !is_null($risultati) ){
 }
 
 public function get_tabellaGrafico(  $squadra , $partite, $vittorie,$perse,$pareggio, $golSubiti  ,$golFatti , $mediaGol){
-  $table= " <table> <thead><tr><th><th><th>{$squadra}</th></tr></thead>
+  $table= " <table> <thead>{$squadra}</thead>
         <tbody>
             <tr>
                 <th>Partite</th>

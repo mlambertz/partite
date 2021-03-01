@@ -432,7 +432,7 @@ width: 200px;
 
 
 ::selection {
-  background-color: #FDCA02;
+  background-color: #FD0202F0;
   color: #090909;
 }
 
@@ -450,7 +450,7 @@ width: 200px;
 
 .lightgrey {
   font-family: Alef , sans-serif;
-  background-color: lightgray;
+  background-color: #a0ff866e;
   font-size: 14px;
   /* padding: 26px; */
   height: 29px;

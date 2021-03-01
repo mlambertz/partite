@@ -810,7 +810,7 @@ if (isset($SquadraDiretta ) ){
 /*
 $sql ="Select pronostici.data, pronostici.evento, SquadraA, SquadraB  from pronostici inner join  Risutalti  on pronostici.idnew_table = Risutalti.idnew_table where pronostici.evento like '%".$sq. "%' order by pronostici.data desc "  ;
 */
-$sql = " SELECT   RisDiretta.data, concat(  RisDiretta.Campionato , ' ',  RisDiretta.squadraA , ' - ' ,   RisDiretta.squadraB) as evento ,  risA , risB , squadraA, squadraB ,vittoria
+$sql = " SELECT   RisDiretta.data, concat(  RisDiretta.Campionato , ' ',  RisDiretta.squadraA , ' - ' ,   RisDiretta.squadraB) as evento ,  risA , risB , squadraA, squadraB ,vittoria , Giornata
 FROM schedine.RisDiretta 
 where  RisDiretta.squadraB like '".$sq."%'   
 or 
