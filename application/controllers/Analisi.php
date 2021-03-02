@@ -94,6 +94,21 @@ public function index()
 		$this->table->set_template($template);
 		$Commenti=	$this->table->generate($query);
 		$data['Commenti'] = $Commenti  ;	
+
+
+
+		
+		
+		/* TODO 
+		
+		devi fare questo  metti la query  
+		
+		
+		*/	
+		
+		
+		
+		
 		$data['select'] =$this->squadre->select_drop_menu_squadre();
 	
 		$data['Commentitesto'] =   $t   ;

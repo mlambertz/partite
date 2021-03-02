@@ -24,17 +24,17 @@ public function get_last_ten_entries($like = null ) {
 
 		$sql ="select
 
-		pronostici.evento , 
-		CONCAT('evento del: ',pronostici.data) , 
-		CONCAT('<input id=',pronostici.idnew_table, 'sq1  type=number   placeholder=', IFNULL(Risutalti.SquadraA, 'x'),'   maxlength=3 ></input>'),
-		CONCAT('<input id=',pronostici.idnew_table, 'sq2  type=number   placeholder=',IFNULL(Risutalti.SquadraB, 'x')  ,'     maxlength=3 ></input>' ),
-		CONCAT('<input id=save mk=',pronostici.idnew_table, '     type=button      value=save></input>' )
+				pronostici.evento , 
+				CONCAT('evento del: ',pronostici.data) , 
+				CONCAT('<input id=',pronostici.idnew_table, 'sq1  type=number   placeholder=', IFNULL(Risutalti.SquadraA, 'x'),'   maxlength=3 ></input>'),
+				CONCAT('<input id=',pronostici.idnew_table, 'sq2  type=number   placeholder=',IFNULL(Risutalti.SquadraB, 'x')  ,'     maxlength=3 ></input>' ),
+				CONCAT('<input id=save mk=',pronostici.idnew_table, '     type=button      value=save></input>' )
 
-		from 
-		schedine.pronostici left join schedine.Risutalti 
-		on pronostici.idnew_table = Risutalti.idnew_table 
+				from 
+				schedine.pronostici left join schedine.Risutalti 
+				on pronostici.idnew_table = Risutalti.idnew_table 
 
-		where pronostici.data <= now()    and pronostici.evento like '%" . $like ."%'     order by pronostici.data";
+				where pronostici.data <= now()    and pronostici.evento like '%" . $like ."%'     order by pronostici.data";
 
 	} else {
 

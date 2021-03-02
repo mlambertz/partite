@@ -20,16 +20,19 @@ defined('BASEPATH') OR exit('No direct script access allowed');
     <script src="./libs/popper.js/1.14.3/umd/popper.min.js" ></script>
     <script src="./libs/bootstrap/4.1.3/js/bootstrap.min.js" ></script>
     <link rel="stylesheet" href="./awesome/css/font-awesome.min.css">
-    <!-- Favicons -->
-    <link rel="apple-touch-icon" href="./assets/img/favicons/apple-touch-icon.png" sizes="180x180">
-    <link rel="icon" href="./assets/img/favicons/favicon-32x32.png" sizes="32x32" type="image/png">
-    <link rel="icon" href="./assets/img/favicons/favicon-16x16.png" sizes="16x16" type="image/png">
 
-    <link rel="manifest" href="./assets/img/favicons/manifest.json">
-    <link rel="mask-icon" href="./assets/img/favicons/safari-pinned-tab.svg" color="#563d7c">
-    <link rel="icon" href="./assets/img/favicons/favicon.ico">
-    <meta name="msapplication-config" content="./assets/img/favicons/browserconfig.xml">
-    <meta name="theme-color" content="#563d7c">
+
+
+    
+    <!-- Favicons -->
+   <link rel="apple-touch-icon" href="./image/favicon.ico" sizes="180x180">
+   <link rel="icon" href="./image/favicon.ico" sizes="32x32" type="image/png">
+   <link rel="icon" href="./image/favicon.ico" sizes="16x16" type="image/png">
+   <link rel="manifest" href="./assets/img/favicons/manifest.json">
+   <link rel="mask-icon" href="./assets/img/favicons/safari-pinned-tab.svg" color="#563d7c">
+   <link rel="icon" href="./image/favicon.ico">
+   <meta name="msapplication-config" content="./assets/img/favicons/browserconfig.xml">
+   <meta name="theme-color" content="#563d7c">
     <style>
     .bd-placeholder-img {
     font-size: 1.125rem;
@@ -178,14 +181,15 @@ defined('BASEPATH') OR exit('No direct script access allowed');
             </div>
       </div>
       <div class="container">       <p><a href="./index.php?/welcome/BilanciamentoRiscio/10">Analisi in base 100 </a> <a href="./index.php?/welcome/BilanciamentoRiscio/1000">Analisi in base 1000 </a>Sono solo e soltanto le squadre che hai dato nelle voce commento un voto da 0 a 100 , il codice 10 significa che prende in considerazione quelle <b>al di sopra del valore 10 </b> ed esclude quelle al di sotto che ritiene poco probabili.       </p>
-      <br>
-      Cliccando su refresh si mescolano i vari elementi shuffle()
-      <!-- Example row of columns -->
+      <div >    
+   
+    <!-- fine Barra di navigazione  -->
+    
       <div class="row">
         <div class="col-md-12">
           <h2>Bilanciamento: 1 </h2>
-          <?php echo $RischioTesto; ?><br>
-          <?php echo $Rischio; ?>
+          <?php echo "testo"; ?><br>
+          <?php echo $Commenti; ?>
         </div>
       </div>
       <hr>
@@ -210,7 +214,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
               <?php echo $Rischio2; ?>
             </div>
           </div>
-          <hr>
+          
           </div> <!-- /container -->
         </main>
      
@@ -219,12 +223,14 @@ defined('BASEPATH') OR exit('No direct script access allowed');
         <table id="TableRisutatiTeam" ></table>
       </div>
       <link rel="stylesheet" type="text/css" href="css.css">
-    
+      
+    </body>
+
   <footer class="container">
     <p>&copy; Michael Lambertz 2017-2021</p>
     <p class="footer">Page rendered in <strong>{elapsed_time}</strong> seconds. <?php echo  (ENVIRONMENT === 'development') ?  'CodeIgniter Version <strong>' . CI_VERSION . '</strong>' : '' ?></p>
   </footer>
-</body>
+
     <script>
       $( function() {
 

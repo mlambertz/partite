@@ -53,7 +53,7 @@ public function index()	{
 		
 		$data['Commentitesto'] =  "Commenti, domande argomenti, clicca per filtrare  "  ;
 
-		$this->load->view('commentiView' ,  $data  );
+		$this->load->view('./boot4/commentiView' ,  $data  );
 	}
 
 
@@ -165,7 +165,7 @@ public function filtra(){
 		$Commenti=	$this->table->generate($query);
 		$data['Commenti'] = $Commenti  ;		
 		$data['Commentitesto'] =  "Miei commenti "  ;
-		$this->load->view('commentiView' ,  $data  );
+		$this->load->view('./boot4/commentiView' ,  $data  );
 
 	}
 	public function new() {
