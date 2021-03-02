@@ -97,7 +97,9 @@ public function index()
 		$data['select'] =$this->squadre->select_drop_menu_squadre();
 	
 		$data['Commentitesto'] =   $t   ;
-		$this->load->view('analisiView' ,  $data  );
+		$this->load->view('./boot4/analisiView' ,  $data  );
+		//		$this->load->view('analisiView' ,  $data  );
+
 	}
 
 	

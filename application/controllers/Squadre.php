@@ -90,7 +90,9 @@ class Squadre extends CI_Controller {
 				
 		
 
-		$this->load->view( 'SquadreView', $data  );
+	//	$this->load->view( 'SquadreView', $data  );
+		$this->load->view( './boot4/SquadreView', $data  );
+
 	}
 
 
