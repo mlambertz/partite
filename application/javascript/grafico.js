@@ -30,9 +30,30 @@ $("GraficButton").click(function(){
 
 
 
+$("#UltimiScontri").on("dblclick",function(){	
+
+
+var va = $(this).val();
+		var sq = va.split("-");
+		var sqa = sq[0].trim() ;
+		var sqb = sq[1].trim() ;
+		
+
+		var sqa = sqa.replace(/\//g, "-"); 
+
+		var sqb = sqb.replace(/\//g, "-"); 
+
+		DatiSquadra(sqa);
+		DatiSquadra(sqb);
+
+
+});
+
+
+
 var randomScalingFactor = function() {
 
-	var rda  = Math.round(Math.random() * 20); 			
+	var rda  = Math.round(Math.random() * 15); 			
 	return rda ;
 };
 
@@ -40,35 +61,19 @@ var color = Chart.helpers.color;
 var cfgChart = {
 	type: 'radar',
 	data: {
-		labels: [['Partite', 'Vinte'], ['Partite', 'Perse'],  ['Partite', 'Pareggi'],'GolFatti', 'GolSubiti', 'Media Gol'],
+		labels: [['Partite', 'Vinte'], ['Partite', 'Perse'],  ['Partite', 'Pareggi'],'GolFatti', 'GolSubiti', 'Media Gol','GolGol','Over25'     ],
 		datasets: [{
 			label: 'Atalanta',
 			backgroundColor: color(window.chartColors.red).alpha(0.2).rgbString(),
 			borderColor: window.chartColors.red,
 			pointBackgroundColor: window.chartColors.red,
-			data: [
-			randomScalingFactor(),
-			randomScalingFactor(),
-			randomScalingFactor(),
-			randomScalingFactor(),
-			randomScalingFactor(),
-			randomScalingFactor(),
-			randomScalingFactor()
-			]
+			data: [1,1,1,1,1,1,1,1,1 ]
 		}, {
 			label: 'Juventus',
 			backgroundColor: color(window.chartColors.blue).alpha(0.2).rgbString(),
 			borderColor: window.chartColors.blue,
 			pointBackgroundColor: window.chartColors.blue,
-			data: [
-			randomScalingFactor(),
-			randomScalingFactor(),
-			randomScalingFactor(),
-			randomScalingFactor(),
-			randomScalingFactor(),
-			randomScalingFactor(),
-			randomScalingFactor()
-			]
+			data: [1,1,1,1,1,1,1,1,1 ]
 		}]
 	},
 	options: {

@@ -34,7 +34,7 @@ public function getAjaxPower($squadra = null ){
 			$query = $this->db->query(" SELECT *   FROM `schedine`.`PowerSquadra` where squadra ='".$squadra. "';"); 
 			$row = $query->row();
 
-		$ret = 	 $row->Vinte.",". $row->Perse .",". $row->Pareggiate .",". $row->GolFatti .",". $row->GolSubiti .",". $row->mediaGol ;	
+		$ret = 	 $row->Vinte.",". $row->Perse .",". $row->Pareggiate .",". $row->GolFatti .",". $row->GolSubiti .",". $row->mediaGol .",".$row->stat_over25 . "," . $row->stat_GolGol  ;	
 				echo    $ret ;
 		}
 
