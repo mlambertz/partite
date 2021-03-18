@@ -384,7 +384,7 @@ foreach( $squadre_scelteB as $nome => $value){
 		}	
 		
 }
-	$c0 =  array('Data', 'Squadra ', 'Squadra', '-','-' ,'Vinto'	);
+	$c0 =  array('Data', 'Squadra ', 'Squadra', '-','-' ,'Vinto','G.ta'	);
 
 	$this->table->set_heading($c0 );
 	$this->table->set_template($SquadreScelteTemplate);
@@ -1401,6 +1401,10 @@ public   function SquadraNome($sqa)
 					$check[]= ['squadra'=>'Vicenza','nome'=>'L.R. Vicenza'];
 					$check[]= ['squadra'=>'West Ham United Fc','nome'=>'West Ham'];
 					$check[]= ['squadra'=>'Porto','nome'=>'FC Porto Portogallo'];
+					$check[]= ['squadra'=>'Tokushima Vortis','nome'=>'Tokushima'];
+
+
+
 
 
 

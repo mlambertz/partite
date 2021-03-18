@@ -87,43 +87,6 @@ color: black;
 }
 
 
-.evi1 {
-background:#72ff00;
-/*background: #72ff00; */
-color: black;
-
-}
-
-.evi2 {
-background:#448AF4;
-/*background: #72ff00; */
-color: black;
-
-}
-
-.evi3 {
-background:#F44444;
-/*background: #72ff00; */
-color: black;
-
-}
-.evi4 {
-background:#09E0F9;
-/*background: #72ff00; */
-color: black;
-
-}
-.evi7 {
-background: red;
-color: white;
-
-}
-
-.evi10 {
-background:#2DC307;
-color: white;
-
-}
 
 
 
@@ -215,10 +178,26 @@ background:#00ff00;
 color: black;
 
 }
-.evi3 {
-background:#448AF4;
-/*background: #72ff00; */
 
+
+
+
+.evi3 {
+  background: #448AF4;
+  box-shadow: 2px,2px,2px,aliceblue;
+  background-color: #448AF4 ;
+  color: #fff;
+  /* background-color: black; */
+  border-color: #f40909;
+  border-width: auto;
+  border-radius: 4px;
+  padding: 4px;
+  align-content: ;
+  border-width: medium;
+  box-shadow: 5px 5px 5px hsla(143.5, 100%, 50%, 0.8);
+  width: 193px;
+  border-width: 24px;
+  text-align: center;
 }
 .evi6 {
 background:#F44444;
@@ -242,7 +221,7 @@ color: black;
   background: #2DC307;
   box-shadow: 2px,2px,2px,aliceblue;
   background-color: #03a415c7;
-  /* color: #000; */
+  color: #fff;
   /* background-color: black; */
   border-color: #f40909;
   border-width: auto;
@@ -276,6 +255,8 @@ background:#fff000;
   border-width: 24px;
   text-align: center;
 }
+
+
 .red{
 background: #31708f;
 text-align: center;

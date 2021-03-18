@@ -115,7 +115,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
       <li class="nav-item">  </li>
 
       <li class="nav-item">
-        <a target="_dati" class="nav-link" href="./index.php?/welcome/formPdf" >In.to Dati</a>
+        <a target="_dati" class="nav-link" href="./index.php?/welcome/formPdf" >In.to Quote</a>
       </li>
       <li class="nav-item">
         <a target="_risultati" class="nav-link" href="./index.php?/welcome/risInsert">&nbsp;In.to Risultati</a>

@@ -61,19 +61,19 @@ var color = Chart.helpers.color;
 var cfgChart = {
 	type: 'radar',
 	data: {
-		labels: [['Partite', 'Vinte'], ['Partite', 'Perse'],  ['Partite', 'Pareggi'],'GolFatti', 'GolSubiti', 'Media Gol','GolGol','Over25'     ],
+		labels: [['Partite', 'Vinte'],['Partite', 'Perse'],  ['Partite', 'Pareggi'],'GolFatti', 'GolSubiti', 'Media Gol','GolGol','Over25'  ],
 		datasets: [{
 			label: 'Atalanta',
 			backgroundColor: color(window.chartColors.red).alpha(0.2).rgbString(),
 			borderColor: window.chartColors.red,
 			pointBackgroundColor: window.chartColors.red,
-			data: [1,1,1,1,1,1,1,1,1 ]
+			data: [1,1,1,1,1,1,1,1 ]
 		}, {
 			label: 'Juventus',
 			backgroundColor: color(window.chartColors.blue).alpha(0.2).rgbString(),
 			borderColor: window.chartColors.blue,
 			pointBackgroundColor: window.chartColors.blue,
-			data: [1,1,1,1,1,1,1,1,1 ]
+			data: [1,1,1,1,1,1,1,1 ]
 		}]
 	},
 	options: {
@@ -119,11 +119,13 @@ window.onload = function() {
 				borderColor: newColor,
 				backgroundColor: color(newColor).alpha(0.2).rgbString(),
 				pointBackgroundColor: newColor,
-				data: [],
+				data: []
 			};
 
 			for (var index = 0; index < cfgChart.data.labels.length; ++index) {
-				newDataset.data.push(randomScalingFactor());
+				newDataset.data.push(
+					randomScalingFactor()
+					);
 			}
 
 			cfgChart.data.datasets.push(newDataset);
@@ -132,7 +134,7 @@ window.onload = function() {
 
 		document.getElementById('addData').addEventListener('click', function() {
 			if (cfgChart.data.datasets.length > 0) {
-				cfgChart.data.labels.push('dataset #' + cfgChart.data.labels.length);
+				cfgChart.data.labels.push('mk dataset #' + cfgChart.data.labels.length);
 
 				cfgChart.data.datasets.forEach(function(dataset) {
 					dataset.data.push(randomScalingFactor());
@@ -199,7 +201,7 @@ $.ajax({
 	success: function(msg)
 	{
 
-		console.log(msg);
+		console.info(msg);
 
 		var mk= msg.split(",");
 
@@ -211,7 +213,7 @@ $.ajax({
 			borderColor: newColor,
 			backgroundColor: color(newColor).alpha(0.2).rgbString(),
 			pointBackgroundColor: newColor,
-			data: [],
+			data: []
 		};
 
 

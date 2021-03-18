@@ -98,8 +98,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
   </button>
 
   <div class="collapse navbar-collapse" id="navbarsExampleDefault">
-    <ul class="navbar-nav mr-auto">
-      
+    <ul class="navbar-nav mr-auto">     
 
 
 
@@ -153,7 +152,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
       <li class="nav-item  ">  </li>
 
       <li class="nav-item">
-        <a target="_dati" class="nav-link" href="./index.php?/welcome/formPdf" >In.to Dati</a>
+        <a target="_dati" class="nav-link" href="./index.php?/welcome/formPdf" >In.to Quote</a>
       </li>
       <li class="nav-item">
         <a target="_risultati" class="nav-link" href="./index.php?/welcome/risInsert">&nbsp;In.to Risultati</a>
@@ -209,7 +208,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 <main role="main">
   <div id="datepickerno"></div>
-
+Pagina creata il <?php  echo date("d/M/Y  G-i-s") ;  ?>
   <!-- Main jumbotron for a primary marketing message or call to action -->
   <div class="jumbotron">
 
@@ -273,30 +272,54 @@ defined('BASEPATH') OR exit('No direct script access allowed');
                 https://www.superscommesse.it/guide/8.9/metodo-delle-scommesse-singole.html
                 https://www.superscommesse.it/guide/8.12/metodo-poisson-scommesse.html
 
-                REGOLA 1<br>
+                <span>REGOLA 1<span> <br>
+
 
                Come pronosticare il gol/no gol: le migliori strategie e sistemi
 
-                Per puntare sulle scommesse sui gol occorre, in primis, conoscere lo stato di forma delle due squadre a confronto in una determinata partita. A tal proposito, soffermarsi sui precedenti e sulle ultime 5 uscite stagionali dei due club è sicuramente utile. Parliamo di un vero e proprio calcolo su gol/no gol o meglio conosciuto come metodo statistico gol no gol, ovvero che si basa su risultati già acquisti. Rispetto al passato, inoltre, i bookmaker hanno ampliato notevolmente il proprio palinsesto relativo alle scommesse sui gol, introducendo - ad esempio - le scommesse gol/no gol sui singoli tempi di gioco. A riguardo una delle strategie scommesse gol no gol per provare a vincere con questo genere di giocata potrebbe essere quella di scegliere la frazione di gioco nella quale, statisticamente, una squadra va maggiormente a segno. 
+                Per puntare sulle scommesse sui gol occorre, in primis, conoscere lo stato di forma delle due squadre a confronto in una determinata partita. A tal proposito, soffermarsi sui precedenti e sulle ultime 5 uscite stagionali dei due club è sicuramente utile. Parliamo di un vero e proprio calcolo su gol/no gol o meglio conosciuto come metodo statistico gol no gol, ovvero che si basa su risultati già acquisti. Rispetto al passato, inoltre, i bookmaker hanno ampliato notevolmente il proprio palinsesto relativo alle scommesse sui gol, introducendo 
 
                 Solitamente è opportuno tenere in cosiderazione tali fattori se si vogliono piazzare giocate nel mercato gol/no goal. Precisiamo che tali punti sono semplici riflessioni e non dati di fatto, poiché ogni partita fa storia a sé.
 
-                - Quando si affrontano due top club il segno gol sì è più indicato, poiché, sulla carta, la gara potrebbe essere contraddistinta dallo spettacolo e, di conseguenza, dalle reti. Inoltre il maggior tasso tecnico delle squadre aumenta la probabilità nel corso del match di una giocata individuale risolutiva. Ovviamente se la sfida è importante per la classifica e il rischio di pareggio è alto è conveniente evitare questa scelta.
+                -<font color="red"> Quando si affrontano due top club il segno gol sì è più indicato</font>, poiché, sulla carta, la gara potrebbe essere contraddistinta dallo spettacolo e, di conseguenza, dalle reti. Inoltre il maggior tasso tecnico delle squadre aumenta la probabilità nel corso del match di una giocata individuale risolutiva. Ovviamente se la sfida è importante per la classifica e il rischio di pareggio è alto è conveniente evitare questa scelta.
 
-                - Se ad affrontarsi sono due squadre in crisi di risultati, il segno consigliato è il no gol, perché l'attenzione tattica potrebbe spingere a un atteggiamento reciproco assai prudente. 
+                - Se ad affrontarsi sono<font color="red">  due squadre in crisi di risultati, </font>il segno consigliato è il no gol, perché l'attenzione tattica potrebbe spingere a un atteggiamento reciproco assai prudente. 
 
                 - Quando si sfidano una squadra in forma e una in difficoltà è opportuno puntare sul no gol, soprattutto se la squadra in forma è quella in casa. Questo perché la gara potrebbe essere "a senso unico", con una squadra in netto predominio sull'altra. In caso opposto una soluzione Gol potrebbe essere quella giusta.
 
-               <a href="  https://www.superscommesse.it/guide/8.20/strategie-metodi-gol-no-gol.html
-"> https://www.superscommesse.it/guide/8.20/strategie-metodi-gol-no-gol.html</a>
+               <a href="  https://www.superscommesse.it/guide/8.20/strategie-metodi-gol-no-gol.html"> https://www.superscommesse.it/guide/8.20/strategie-metodi-gol-no-gol.html</a>
 
               </p>
 
               <p>
                 
                 REGOLA 1<br>
-                X factor .
-                La regola [1] uno è relativa al fatto che l elemento X e al di sotto di 3 punti, questo di solito è indice di pareggio. O squadre che ormai hanno ottenuto i punti necessari e non fanno grosse  vittorie e scontri. Stanley Bet mette dei valori quando è certa del pareggio. Su  tre eventi, forse più il  pareggio ha dato questo risultato. Purtroppo riuscire a trovare una soluzione non è semplice. Statisticamente, è capitato.
+                GOL GOL  factor .
+
+                Si tratta di capire che le squadre hanno la possibilità di 
+
+                 tra due squadre la somma di vittorie che hanno differenza di > 2 o 3, 
+
+                 <br>
+
+                 a volte anche i pareggi sono un buon indice perchè hanno valori altissimi rispetto ai altri valori. 
+                 Ho statistiche di squadre che fanno pareggi.
+
+
+                 Le squadre tedesche e giapposnese hanno valori più coerenti con le scommesse quelle italiane no.
+
+                 Siccome la tendenza e quella di vincere con 2  / 3 attanccanti le difese non vengono o poco  coperte 
+                 quindi squadre che fanno anche 2 o 3 gol  ma ne prendono ugualmente difficile trovare squadre con valori 
+                 di media  gol fatti gol subiti uguale a zero . Ci sono squadre che hanno medie gol di 3 gol a partita.
+
+                 Anche i DC12  valgono , le quote sono diverse,    GG/NG   è al 50%  mente 1 /x /2  e  33% contro 66%
+
+                 le scommesse con  valori  <font color="red">al di sotto di 1.6</font> non dovrebbero essere giocati 
+
+                 <br>
+                 Il sistema dovrebbe scartare  in automatico le partite che non ha dati  ,  nell  da 0 a 10  le partite non dovrebbero essere prese in
+                 considerazione .<br>
+ 
 
               </p>
               <p>
@@ -501,14 +524,15 @@ Data <input  type=text  name="dataEvento" value="2020-10-14">
       <hr>Legenda colori
       <span class="evi">evi poco usato  </span>
 
-  <span class="evi1">evi1 Sicuro squadre A  </span>
-  <span class="evi2">evi2 Sicuro squadre AA  </span>
+  <span class="evi1">evi1 Sicuro squadre A    style evi1 </span>
+  <span class="evi1">evi1 Sicuro squadre AA  </span>
 
-  <span class="evi3"> evi Sicuro squadre B  </span>
+  <span class="evi2">evi2 Sicuro squadre AAA  style evi2 </span>
 
-  <span class="evi4"> evi Sicuro squadre BB  </span>
+  <span class="evi3"> evi Sicuro squadre BBB  style evi3 </span>
+  <span class="evi4"> evi Sicuro squadre BB  style evi4 </span>
 
-  <span class="evi5"> evi5 :Squadre B  </span>
+  <span class="evi5"> evi5 :Squadre B  style evi5</span>
 
   <span class="evi6"> evi 6:da controllare  </span>
   <span class="eviAi"> eviAI: AADati doppie combinazioni </span>

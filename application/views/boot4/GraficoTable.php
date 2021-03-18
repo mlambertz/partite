@@ -69,7 +69,23 @@ error_reporting(E_ERROR | E_WARNING | E_PARSE );
 
 <?php  echo $datiSquadre ;  ?>
 
-<h5>per aggiungere squadre un massimo di 5  fare   /Grafico/add/xxxx  <a target="_blank" href="./index.php?/grafico/add/"> <br> per cancellare tutti i dati basta cliccare su Grafico/truncate  <a href="./index.php?/grafico/truncate" >truncate </a></h5>
+<h5>per aggiungere squadre un massimo di 5  fare   /Grafico/add/xxxx  <a target="_blank" href="./index.php?/grafico/add/"> <br>
+
+<form action="./index.php?grafico/add/"  method="get">
+
+<input type="text">
+<input type="submit" value="submit">
+</form>
+
+
+<form action="./index.php?grafico/del/"  method="get">
+
+<input type="text" >
+<input type="submit" value="submit">
+</form>
+
+
+ per cancellare tutti i dati basta cliccare su Grafico/truncate  <a href="./index.php?/grafico/truncate" >truncate </a></h5>
 
 <script type="text/javascript">
 	

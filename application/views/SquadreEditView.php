@@ -43,7 +43,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 				<li class="active"><a href="./index.php?/Squadre" class="fa fa-list" aria-hidden="true">&nbsp;Squadre  </a></li>
 				<li><a href="./index.php?/Commenti "class="fa fa-list" aria-hidden="true" >&nbsp;Commenti</a></li>
 				<li><a href="./index.php?/Scommesse" class="fa fa-credit-card" aria-hidden="true" >&nbsp;Scommesse</a></li>
-				<li><a href="./index.php?/welcome/formPdf" class="fa fa-table" aria-hidden="true"">&nbsp;In.to Dati</a></li>
+				<li><a href="./index.php?/welcome/formPdf" class="fa fa-table" aria-hidden="true"">&nbsp;In.to Quote</a></li>
 				<li><a class="fa fa-balance-scale" aria-hidden="true"  href="./index.php?/welcome/BilanciamentoRiscio">&nbsp; B.mento</a></li>
 
 				<li><a class="fa fa-wrench" aria-hidden="true"  href="./index.php?/welcome/tools">&nbsp; Strumenti</a></li>

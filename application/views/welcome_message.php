@@ -255,7 +255,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 
 						<li class="nav-link" >
-							<a href="./index.php?/welcome/formPdf" class="fa fa-table" aria-hidden="true">&nbsp;In.to Dati</a>
+							<a href="./index.php?/welcome/formPdf" class="fa fa-table" aria-hidden="true">&nbsp;In.to Quote</a>
 						</li>
 
 

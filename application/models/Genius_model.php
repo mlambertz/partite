@@ -167,13 +167,13 @@ public function matchlast5($sq1 , $dalal='2020-03-01'){
 	$sql="
 
 	SELECT 
-	data, squadraA, squadraB, risA, Risb, vittoria
+	data, squadraA, squadraB, risA, risB, vittoria , Giornata
 	FROM
 	schedine.RisDiretta
 	WHERE
 	squadraA = '{$squadraA}' AND data > '{$dalal}'
 	UNION SELECT 
-	data, squadraA, squadraB, risA, Risb, vittoria
+	data, squadraA, squadraB, risA, Risb, vittoria, Giornata
 	FROM
 	schedine.RisDiretta
 	WHERE
