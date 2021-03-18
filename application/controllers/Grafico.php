@@ -72,6 +72,24 @@ public function add($squadra){
 
 
 
+public function del($squadra){
+
+
+	$this->load->database();
+
+	$ret = NULL  ;          
+
+	    $param=  ltrim ( $squadra )  ; 
+	    $param = rtrim($param );
+
+	    $sql = "delete from Grafico where squadre = '{$param}'";
+	   $this->db->query($sql); // $data included 3 param and binding & query to db
+	   echo "cancellato "  . $squadra ;
+
+}
+
+
+
 
 
 /*

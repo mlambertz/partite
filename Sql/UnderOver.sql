@@ -4,18 +4,18 @@
 
 drop table  StatisticheSQ ;
 commit;
-set @sq:="Atalanta";
+set @sq:="Magonza";
+set @camp :="Serie A" ;
 commit ;
-create temporary table StatisticheSQ select Giornata , if((risA+ risB)> 2,"over25",null ) as ov25  ,if(risA>0 and risB>0,"golgol",null ) as golgol,risA,risB, squadraA,squadraB ,data  FROM schedine.RisDiretta where Campionato like  "%Serie A%"   and data > '2020-09-01'  group by Giornata,data,squadraA ,squadraB, risA ,risB having SquadraA like concat("%",@sq,"%")   or SquadraB like concat("%",@sq, "%" ) ;
+create temporary table StatisticheSQ select Giornata , if((risA+ risB)> 2,"over25",null ) as ov25  ,if(risA>0 and risB>0,"golgol",null ) as golgol,risA,risB, squadraA,squadraB ,data  FROM schedine.RisDiretta where  data > '2020-09-01'  group by Giornata,data,squadraA ,squadraB, risA ,risB having `squadraA` like concat("%",@sq,"%")   or `squadraB` like concat("%",@sq, "%" ) ;
 
-commit ;
 
 set @totStatiche :=100 ;
 select count(data) into @totStatiche from StatisticheSQ ;
 select count(data) into @totStaticheOver25 from StatisticheSQ where ov25 ="over25"  ;
 select count(data) into @totStaticheGolGol from StatisticheSQ where golgol ="golgol"  ;
-select @totStatiche ,@totStaticheGolGol,@totStaticheOver25  from  StatisticheSQ ;
+select  @totStatiche ,@totStaticheGolGol,@totStaticheOver25 ,  (10 / @totStatiche * @totStaticheGolGol) as GolGol ,(10 / @totStatiche * @totStaticheOver25) as over25   ;
 
-#select  * from StatisticheSQ ;
+select  * from StatisticheSQ ;
 
 
