@@ -191,7 +191,18 @@ foreach ($query as  $value) {
 	}
 
 	//var_dump($value );	
-	$c100 =  array('Evento',' Data',' - ',' 1 '	,' X '	,' 2 '	,' GG '	,' NG ',' UN25 ',' OV25 '	,' 1X '	,' 12 '	,' X2 '	,' Valore '	,'S','Situazione'	);
+	$c100 =  array('Evento',' Data',' - ',' 1 '	,' X '	,' 2 '	,' GG '	,' NG ',' UN25 ',' OV25 '	,' 1X '	,' 12 '	,' X2 '	,' Valore '	,'S',' Giocate-Vinte-Sconfitte'	);
+
+
+
+	if ( $l =="scommesse30") { 
+
+		$c100 =  array('Evento',' Data',' - ',' 1 '	,' X '	,' 2 '	,' GG '	,' NG ',' UN25 ',' OV25 '	,' 1X '	,' 12 '	,' X2 '	,' Valore '	,'S','val'	,' Giocate-Vinte-Sconfitte');
+		$l= "Pronostici Scelti con valore superiore a 10 !";
+	}
+
+
+
 	$this->table->set_heading($c100 );
 	$this->table->set_template($template);
 	$Scommesse=	$this->table->generate($new);
@@ -511,7 +522,7 @@ public function Sq ($squadraAValo,$squadraBValo){
 			 }
 			 	
 
-			 	var_export($ret);
+			 // TODO 	var_export($ret);
 
 					
 	      $ret[]= $this->AiPesi($this->sqA_Vinte,
@@ -679,7 +690,7 @@ private function converti($st){
 		break;	
 
 		case "222":
-		$StrValore = "<span class='evi3'>Power Win BBB</span>";
+		$StrValore = "<span class='evi3'>Vittoria&nbsp;BBB</span>";
 		break;	
 		
 				
@@ -692,7 +703,7 @@ private function converti($st){
 		$StrValore = "<span class='eviAi'>Power Win B2</span>";
 		break;	
 		case "111":
-		$StrValore = "<span class='evi2'>Power Win AAA</span>";
+		$StrValore = "<span class='evi2'>Vittoria&nbsp;AAA</span>";
 		break;	
 		
 		case "11":
