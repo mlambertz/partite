@@ -1,7 +1,54 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
+
+
 class Genius_model  extends CI_Model {
+
+
+
+const DATA_ANALISI_PARTITE = '2020-09-01';  // variabile settaggio campionato 
+
+public function TeamUguali( $param, $shome){
+
+	$ret = NULL  ;          
+	    
+	
+	    $this->load->database();
+
+	    $sql = " CALL schedine.RISINCOMUNE('{$param}' , '{$shome}' )";	 
+	  //  $sql = " select  * from schedine.mk2 ";	    
+   
+	  	
+	    $risultatoObj  =   $this->db->query($sql); // $data included 3 param and binding & query to db
+
+
+	  //  $error = $this->db->error(); // Has keys 'code' and 'message'
+
+
+
+	      $ret  =  $risultatoObj->result_array(); 
+
+	
+
+	   	    return $ret ;
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /*
 
@@ -160,10 +207,10 @@ TODO:		this
 Commento php
 
 */
-public function matchlast5($sq1 , $dalal='2020-03-01'){
+public function matchlast5($sq1 , $dalal='2020-09-01'){
 
 	$squadraA = $sq1 ;
-	$dalal="2020-02-01";
+	$dalal=self::DATA_ANALISI_PARTITE ;
 	$sql="
 
 	SELECT 

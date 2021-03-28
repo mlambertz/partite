@@ -137,6 +137,63 @@ $("GraficButton").click(function(){
 
 })
 
+
+
+$("#UltimiUguali").on("click",function(){	
+
+		var va = $("#UltimiScontri").val();
+		var sq = va.split("-");
+		var sqa = sq[0].trim() ;
+		var sqb = sq[1].trim() ;
+		
+
+		var sqa = sqa.replace(/\//g, "-"); 
+
+		var sqb = sqb.replace(/\//g, "-"); 
+
+
+
+	 //	$.post("./index.php?/welcome/matchTeamUguali/", {squadraA:sqa , squadraB:sqb  }, function(result){
+	 
+	 	
+		
+
+
+	var 	ajaxtxt ="./index.php?/welcome/matchTeamUguali/";
+
+	var  dt = "squadraA=" + sqa  +"&squadraB=" + sqb + "";
+		//invio
+		$.ajax({
+		    type: "POST",
+		    url: ajaxtxt ,
+		    dataType: "html",
+		    data : dt ,
+		    success: function(msg)
+		    {
+
+		        console.log(msg);
+		        $("#HistoryTeam").html(msg);		     
+		        $("#htmlSqA").val(sqa) ; // preparo il grafico
+		         $("#htmlSqB").val(sqb) ;		          
+		         $("#HistoryTeam" ).dialog( "open" ); 
+
+
+
+		    },
+		    error: function()
+		    {
+		        alert("Chiamata fallita, si prega di riprovare...");
+		        
+		    }
+
+		});//ajax
+
+
+})
+
+
+
+
 /*
 
 	Roma      this/06/2020
@@ -150,13 +207,9 @@ $("GraficButton").click(function(){
 
 
 
-
-
-
-
 $("#UltimiScontri").on("dblclick",function(){	
 
-		var va = $(this).val();
+		var va = $("#UltimiScontri").val();
 		var sq = va.split("-");
 		var sqa = sq[0].trim() ;
 		var sqb = sq[1].trim() ;

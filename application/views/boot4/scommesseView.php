@@ -167,6 +167,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
         <div class="dropdown-menu" aria-labelledby="dropdown02">
             <a class="dropdown-item" href="./index.php?/scommesse/?like=scommesse&limit=15" >Tutti 15</a>
           <a class="dropdown-item" href="./index.php?/scommesse/?like=scommesse&limit=30" >Tutti 30</a>
+          <a class="dropdown-item" href="./index.php?/scommesse/?like=scommesse30&limit=90" >Quelle scelte</a>
 
           <a class="dropdown-item" href="./index.php?/grafico/" >Grafico</a>
 
@@ -247,11 +248,15 @@ Pagina creata il <?php  echo date("d/M/Y  G-i-s") ;  ?>
       
 
       <div class="col-md-12">
-        <a href="./index.php?/Scommesse/?like=passato" class="btn btn-primary">Eventi: passati</a> 
-        <a href="./index.php?/Scommesse/?like=ieri" class="btn btn-primary">Eventi: Ieri</a> 
+        <a href="./index.php?/Scommesse/?like=passato"            class="btn btn-primary">Eventi: passati</a> 
+        <a href="./index.php?/Scommesse/?like=ieri"               class="btn btn-primary">Eventi: Ieri</a> 
         <a href="./index.php?/scommesse/?like=scommesse&limit=10" class="btn btn-primary">Eventi: 12</a> 
         <a href="./index.php?/scommesse/?like=scommesse&limit=20" class="btn btn-primary">Eventi: 20</a> 
-        <a href="./index.php?/scommesse/?like=scommesse20&limit=20" class="btn btn-primary">Eventi: 20</a> 
+        <a href="./index.php?/scommesse/?like=scommesse20&limit=20" class="btn btn-primary"> Eventi: 20</a> 
+        <a href="./index.php?/scommesse/?like=scommesse30&limit=100"          class="btn btn-info"> Eventi: Scelti No limit</a> 
+
+
+        
 
 
         
@@ -396,7 +401,10 @@ Data <input  type=text  name="dataEvento" value="2020-10-14">
        <p>doppio click per lo storico  delle partite </p>
      <button class="btn btn-primary fa fa-eraser"  value="pulisci" id="pulisciUltimiScontri">Pulisci</button>
   <button class="btn btn-primary  fa fa-area-chart" > <GraficButton>Grafico</GraficButton>  </button> 
-     <input type="text"   id="UltimiScontri"></input><button id="UtimiScontri" class="btn btn-primary fa fa-bars">Storico</button>
+     <input type="text"   id="UltimiScontri"></input><button id="UtimiScontri" class="btn btn-primary fa fa-bars"> Storico</button>
+
+
+     <button id="UltimiUguali" class="btn btn-primary fa fa-bars"> Macth Uguali</button>
       </div>
     </div>
 

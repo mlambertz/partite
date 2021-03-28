@@ -1,6 +1,6 @@
 	<?php
 defined('BASEPATH') OR exit('No direct script access allowed');
-error_reporting(E_ERROR | E_WARNING );
+//error_reporting(E_ERROR | E_WARNING );
 
 class Welcome extends CI_Controller {
 	public $squadre ;
@@ -294,6 +294,60 @@ class Welcome extends CI_Controller {
 			
 		}
 
+
+
+
+
+		public function matchTeamUguali(){
+
+			$SquadreScelteTemplate = array(
+				'table_open'            => '<table id="squadreScelte" border="1" cellpadding="4" cellspacing="0" width="100%">',
+				'thead_open'            => '<thead class="red" align="center">',
+				'thead_close'           => '</thead>',
+				'heading_row_start'     => '<tr>',
+				'heading_row_end'       => '</tr>',
+				'heading_cell_start'    => '<th>',
+				'heading_cell_end'      => '</th>',
+				'tbody_open'            => '<tbody>',
+				'tbody_close'           => '</tbody>',
+				'row_start'             => '<tr class=lightgrey>',
+				'row_end'               => '</tr>',
+				'cell_start'            => '<td>',
+				'cell_end'              => '</td>',
+				'row_alt_start'         => '<tr class=white>',
+				'row_alt_end'           => '</tr>',
+				'cell_alt_start'        => '<td>',
+				'cell_alt_end'          => '</td>',
+				'table_close'           => '</table>'
+			);
+				
+			$squadraA =$_POST['squadraA'];
+			$squadraB =$_POST['squadraB'];
+
+			$this->load->library('table');
+			$this->load->database();
+			$this->load->model('Genius_model','genius');
+
+			$squadre_scelte_risultati =	$this->genius->TeamUguali($squadraA , $squadraB);	
+
+			//var_export($squadre_scelte_risultati);
+
+			$c0 =  array('SquadraA', 'SquadraB', 'contro', 'Ris A','Ris B' ,'Ris A','Ris B' , 'VittoriaA', 'VittoriaB','G.ta'	);
+
+			$this->table->set_heading($c0 );
+			$this->table->set_template($SquadreScelteTemplate);
+		//	echo "<b>".$squadraA."</b> -- <b>".$squadraB."</b>";
+			echo     $this->table->generate($squadre_scelte_risultati);
+			
+			
+		}
+
+
+
+
+
+
+
 public function ajax_matchTeam5(){
 
 	$SquadreScelteTemplate = array(
@@ -428,6 +482,8 @@ public function ajax_squadra(){
 
 	$squadra =$_GET['squadra'];
 	$risultati =$_GET['risultati'];
+
+
 
 	$scr =	$this->genius->ajax_squadra($squadra);	
 	$stat_pareggiate = 0;
@@ -819,7 +875,11 @@ echo $val;
 	$this->load->database();
 	$this->load->model('Risultati_model','risultati');
 /*Visualizza gli ultimi inserimetni  */
-	$campionato = $_POST['campionato'];
+
+
+
+	$campionato = (isset($_POST['campionato']))? $_POST['campionato'] : null ;
+
 	$ultimiRisultati =$this->risultati->risultatiRegistrati($campionato);
 	
 	$data['calendar']= $this->calendar->generate();
@@ -979,8 +1039,10 @@ public function BilanciamentoRiscio($parameter=0){
 	$table  = "";
 	$table1  = "";
 	$table2  = "";
-	$pari ;
-	$dispari ;
+	$pari = "";
+	$dispari ="" ;
+
+	$value = null ;
 	if ($elementi >= 0 and $elementi < 11 )
 	{
 		
