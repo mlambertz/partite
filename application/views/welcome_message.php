@@ -239,18 +239,22 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 							<a target="_blank" href="https://www.diretta.it/calcio/germania/bundesliga/" class="dropdown-item fa fa-table" aria-hidden="true" >&nbsp;Risultati BudenLiga</a> 
 							<a target="_blank" href="https://www.diretta.it/calcio/spagna/laliga/risultati/"  class="dropdown-item fa fa-table" aria-hidden="true" >&nbsp;Risultati Liga Spagnola</a>   
 							<a target="svenska" href="https://www.diretta.it/calcio/svezia/allsvenskan/risultati/"  class="dropdown-item fa fa-table" aria-hidden="true" >&nbsp;Risultati Svezia</a>   
-							<a target="_blank"  href="https://www.diretta.it/calcio/austria/tipico-bundesliga/classifiche/?t=foCMES4l&ts=OCEZ9kid" class="dropdown-item fa fa-table" aria-hidden="true" >&nbsp;Austria Bundensliga</a>  		     
+							<a target="_blank"  href="https://www.diretta.it/calcio/austria/tipico-bundesliga/classifiche/?t=foCMES4l&ts=OCEZ9kid" class="dropdown-item fa fa-table" aria-hidden="true" >&nbsp;Austria Bundensliga</a>  
+							<a target="_blank"  href="https://www.diretta.it/calcio/giappone/j1-league/risultati/	" class="dropdown-item fa fa-table" aria-hidden="true" >&nbsp;Risultati Giappone</a>   
+							<a target="_blank"  href="https://www.diretta.it/calcio/giappone/j1-league/risultati/	" class="dropdown-item fa fa-table" aria-hidden="true" >&nbsp;Risultati Giappone</a>  
+
+								     
 						</div>
 
 
-						<li class="nav-item dropdown">
-							<a class="nav-link dropdown-toggle" href="#" id="dropdown01" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Scommesse</a>
-							<div class="dropdown-menu" aria-labelledby="dropdown01">
-								<a class="dropdown-item" target="scommesse" href="./index.php?/Scommesse">Scommesse</a>
-								<a class="dropdown-item" target="passato" href="./index.php?/Scommesse/?like=passato" >Scommese passato</a>
-								<a class="dropdown-item" target="ieri" href="./index.php?/Scommesse/?like=ieri" >Scommesse ieri</a>
-							</div>
-						</li>
+			<li class="nav-item dropdown">
+				<a class="nav-link dropdown-toggle" href="#" id="dropdown01" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Scommesse</a>
+				<div class="dropdown-menu" aria-labelledby="dropdown01">
+					<a class="dropdown-item" target="scommesse" href="./index.php?/Scommesse">Scommesse</a>
+					<a class="dropdown-item" target="passato" href="./index.php?/Scommesse/?like=passato" >Scommese passato</a>
+					<a class="dropdown-item" target="ieri" href="./index.php?/Scommesse/?like=ieri" >Scommesse ieri</a>
+				</div>
+			</li>
 
 
 

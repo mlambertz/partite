@@ -152,10 +152,13 @@ defined('BASEPATH') OR exit('No direct script access allowed');
         <li class="nav-item dropdown">
               <a class="nav-link dropdown-toggle" href="#" id="dropdown02" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="fa fa-credit-card"></span> Scommesse</a>
               <div class="dropdown-menu" aria-labelledby="dropdown02">
-                <a class="dropdown-item" href="./index.php?/scommesse/?like=scommesse">Oggi</a>
-                <a class="dropdown-item" href="./index.php?/scommesse/?like=domani" >Domani</a>
-                <a class="dropdown-item" href="./index.php?/scommesse/?like=scommesse" >Tutti</a>
-                          <a class="dropdown-item" href="./index.php?/scommesse/?like=scommesse&limit=30" >Tutti 30</a>
+				<a class="dropdown-item" href="./index.php?/scommesse/?like=scommesse">Oggi</a>
+				<a class="dropdown-item" href="./index.php?/scommesse/?like=domani" >Domani</a>
+				<a class="dropdown-item" href="./index.php?/scommesse/?like=scommesse" >Tutti</a>
+				<a class="dropdown-item" href="./index.php?/scommesse/?like=scommesse&limit=30" >Tutti 30</a>
+				<a class="dropdown-item" href="./index.php?/scommesse/?like=scommesse30&limit=90" >Quelle scelte</a>
+				<a class="dropdown-item" href="./index.php?/grafico/" >Grafico</a>
+
 
               </div>
           </li>

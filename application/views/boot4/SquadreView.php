@@ -34,6 +34,8 @@ defined('BASEPATH') OR exit('No direct script access allowed');
   <link rel="icon" href="./image/favicon.ico">
   <meta name="msapplication-config" content="./assets/img/favicons/browserconfig.xml">
   <meta name="theme-color" content="#563d7c">
+
+  <link rel="stylesheet" type="text/css" href="css.css">
     <style>
     .bd-placeholder-img {
     font-size: 1.125rem;
@@ -135,8 +137,10 @@ defined('BASEPATH') OR exit('No direct script access allowed');
                   <div class="dropdown-menu" aria-labelledby="dropdown02">
                       <a class="dropdown-item" href="./index.php?/scommesse/?like=scommesse&limit=15" >Tutti 15</a>
                     <a class="dropdown-item" href="./index.php?/scommesse/?like=scommesse&limit=30" >Tutti 30</a>
-
+                    <a class="dropdown-item" href="./index.php?/scommesse/?like=scommesse30&limit=90" >Quelle scelte</a>
                     <a class="dropdown-item" href="./index.php?/grafico/" >Grafico</a>
+
+
                   </div>
                 </li>
 

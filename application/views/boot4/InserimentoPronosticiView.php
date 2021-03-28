@@ -128,6 +128,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
               <div class="dropdown-menu" aria-labelledby="dropdown02">
                   <a class="dropdown-item" href="./index.php?/scommesse/?like=scommesse&limit=15" >Tutti 15</a>
                 <a class="dropdown-item" href="./index.php?/scommesse/?like=scommesse&limit=30" >Tutti 30</a>
+                <a class="dropdown-item" href="./index.php?/scommesse/?like=scommesse30&limit=90" >Quelle scelte</a>
                 <a class="dropdown-item" href="./index.php?/grafico/" >Grafico</a>
 
               </div>

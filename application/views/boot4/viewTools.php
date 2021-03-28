@@ -128,7 +128,9 @@ defined('BASEPATH') OR exit('No direct script access allowed');
               <div class="dropdown-menu" aria-labelledby="dropdown02">
                   <a class="dropdown-item" href="./index.php?/scommesse/?like=scommesse&limit=15" >Tutti 15</a>
                 <a class="dropdown-item" href="./index.php?/scommesse/?like=scommesse&limit=30" >Tutti 30</a>
+                <a class="dropdown-item" href="./index.php?/scommesse/?like=scommesse30&limit=90" >Quelle scelte</a>
                 <a class="dropdown-item" href="./index.php?/grafico/" >Grafico</a>
+
 
               </div>
             </li>
@@ -174,7 +176,10 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 La particolarità dei transistor di possedere una deriva termica positiva, ovvero la caratteristica di aumentare la propria conducibilità elettrica al salire della temperatura in maniera del tutto autonoma, fa sì che i circuiti di regolazione del bias negli amplificatori a stato solido incorporino obbligatoriamente un sistema di compensazione del bias a caldo, senza il quale il circuito tende ad autodistruggersi per surriscaldamento (effetto valanga).  </p>
 
-      <p><a class="btn btn-primary btn-lg" href="#" role="button">Learn more &raquo;</a></p>
+<iframe width="400" height="240" src="https://www.youtube.com/embed/e01bBXDty6s" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+<iframe width="400" height="240" src="https://www.youtube.com/embed/YkGrHbM5Ds8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      <p><a class="btn btn-primary btn-lg" href="#" role="button"> minuto 143 </a></p>
     </div>
   </div>
 
