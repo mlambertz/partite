@@ -29,7 +29,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 
 
-<link rel="stylesheet" href="./awesome/css/font-awesome.min.css"> 
+    <link href="./awesome5/css/all.css" rel="stylesheet"> <!--load all styles -->
 
 
 

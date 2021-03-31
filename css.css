@@ -10,7 +10,10 @@ miki {
 
 }
 
+faGraicoUp {
 
+  
+}
 
 p.footer {
 text-align: right;
@@ -32,8 +35,9 @@ font-size:25;
 .cancella {
 color: black ;
 }
+
 .edit {
-color: green ;
+color: #458244 ;
 
 }
 

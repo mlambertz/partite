@@ -21,7 +21,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
     
     <script src="./libs/popper.js/1.14.3/umd/popper.min.js"  crossorigin="anonymous"></script>
     <script src="./libs/bootstrap/4.1.3/js/bootstrap.min.js"  crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="./awesome/css/font-awesome.min.css">
+    <link href="./awesome5/css/all.css" rel="stylesheet"> <!--load all styles -->
     <!-- Favicons -->
    <link rel="apple-touch-icon" href="./image/favicon.ico" sizes="180x180">
    <link rel="icon" href="./image/favicon.ico" sizes="32x32" type="image/png">
@@ -63,86 +63,102 @@ defined('BASEPATH') OR exit('No direct script access allowed');
     <link href="./libs/bootstrap/jumbotron.css" rel="stylesheet">
   </head>
   <body>
+  
+
     <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
       <a class="navbar-brand" href="#">Scommesse</a>
+
       <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarsExampleDefault" aria-controls="navbarsExampleDefault" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
+        <span class="navbar-toggler-icon"></span>
       </button>
+
       <div class="collapse navbar-collapse" id="navbarsExampleDefault">
-        <ul class="navbar-nav mr-auto">
-          
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="dropdown01" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="fa fa-home">Eventi</a>
+        <ul class="navbar-nav mr-auto">   
+
+
+
+
+      <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown01" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="fa fa-home"></span>Eventi</a>
             <div class="dropdown-menu" aria-labelledby="dropdown01">
               <a class="dropdown-item" href="./index.php?/welcome/?filtraData=oggi">Oggi</a>
               <a class="dropdown-item" href="./index.php?/welcome/?filtraData=domani" >Domani</a>
               <a class="dropdown-item" href="./index.php?/welcome/?filtraData=all" >Tutti</a>
             </div>
-          </li>
-          <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" id="dropdown02" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Squadre</a>
-          <div class="dropdown-menu" aria-labelledby="dropdown02">
-
-            <a class="dropdown-item" href="https://www.asianodds.com/en">Analis Extra</a>
-
-
-            <a class="dropdown-item" href="./index.php?/Commenti">Commenti</a>
-            <a class="dropdown-item" href="./index.php?/Analisi" >Analisi</a>
-            <a class="dropdown-item" href="./index.php?/Squadre" >Squadre</a>
-            <a class="dropdown-item" href="./index.php?/Risultati" aria-hidden="true" > <span class="fa fa-table"></span> Risultati</a>
-
-
-            <a class="dropdown-item" href="https://www.sofascore.com/it/" aria-hidden="true" target="_blank" > <span class="fa fa-table"></span> Ris. Sofascore.</a>
-
-
-            <a target="_blank" href=" https://www.diretta.it/calcio/inghilterra/premier-league/"  class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span> Risultati Premier League</a> 
-
-            <a target="_blank" href="https://www.diretta.it/calcio/germania/bundesliga/"  class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span> Risultati BudenLiga</a> 
-            <a target="_blank" href="https://www.diretta.it/calcio/spagna/laliga/risultati/"  class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span> Risultati Liga Spagnola</a>   
-            <a target="svenska" href="https://www.diretta.it/calcio/svezia/allsvenskan/risultati/"  class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span> Risultati Svezia</a>   
-            <a target="_blank"  href="https://www.diretta.it/calcio/austria/tipico-bundesliga/classifiche/?t=foCMES4l&ts=OCEZ9kid" class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span>Austria Bundensliga</a>           
-
-
-            <a target="_blank"  href="https://www.diretta.it/calcio/francia/ligue-1/" class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span>Risultati Francia liga1 </a>           
-
-            <a  class="dropdown-item " href="https://www.diretta.it/serie-b/risultati/" aria-hidden="true" ><span class="fa fa-table"></span> Risultati Serie B</a>
-            <a  class="dropdown-item " href="https://www.diretta.it/squadra/crotone/d8H0SxkJ/classifiche/" aria-hidden="true" ><span class="fa fa-table"></span> Risultati Serie B 19/20</a>
-
-
-
-            <a  target="seriaa" class="dropdown-item" href="https://www.diretta.it/serie-a/risultati/" aria-hidden="true" ><span class="fa fa-table"></span> Risultati Serie A</a>   
-            <a target="germania" class="dropdown-item " href="https://www.diretta.it/calcio/germania/bundesliga/"  aria-hidden="true" > <span class="fa fa-table"></span> Risultati BudenLiga</a>   
-          </div>
         </li>
-          <li class="nav-item  ">  </li>
-          <li class="nav-item active">
-            <a class="nav-link" href="./index.php?/welcome/formPdf" >In.to Quote</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="./index.php?/welcome/risInsert">&nbsp;In.to Risultati</a>
-          </li>
 
 
       <li class="nav-item dropdown">
-              <a class="nav-link dropdown-toggle" href="#" id="dropdown02" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="fa fa-credit-card"></span> Scommesse</a>
-              <div class="dropdown-menu" aria-labelledby="dropdown02">
-                  <a class="dropdown-item" href="./index.php?/scommesse/?like=scommesse&limit=15" >Tutti 15</a>
-                <a class="dropdown-item" href="./index.php?/scommesse/?like=scommesse&limit=30" >Tutti 30</a>
-                <a class="dropdown-item" href="./index.php?/scommesse/?like=scommesse30&limit=90" >Quelle scelte</a>
-                <a class="dropdown-item" href="./index.php?/grafico/" >Grafico</a>
+        <a class="nav-link dropdown-toggle" href="#" id="dropdown02" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> Squadre</a>
+        <div class="dropdown-menu" aria-labelledby="dropdown02">
 
-              </div>
-            </li>
-
+          <a target="_blank" class="dropdown-item" href="https://www.asianodds.com/en"><i class="fas fa-newspaper"></i> Analisi Extra</a>
+          <a target="_blank" class="dropdown-item" href="./index.php?/Commenti"><i class="fas fa-newspaper"></i> Commenti</a>
+          <a target="_blank" class="dropdown-item" href="./index.php?/Analisi" ><i class="fas fa-newspaper"></i> Analisi</a>
+          <a target="_blank" class="dropdown-item" href="./index.php?/Squadre" ><i class="fas fa-newspaper"></i> Squadre</a>
+          <a target="_blank" class="dropdown-item" href="./index.php?/Risultati" aria-hidden="true" > <span class="fa fa-table"></span> Risultati</a>
 
 
-          
+          <a target="_blank" class="dropdown-item" href="https://www.sofascore.com/it/" aria-hidden="true" target="_blank" > <span class="fa fa-table"></span> Ris. Sofascore.</a>
+
+
+          <a target="_blank" href=" https://www.diretta.it/calcio/inghilterra/premier-league/"  class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span> Risultati Premier League</a> 
+
+          <a target="_blank" href="https://www.diretta.it/calcio/germania/bundesliga/"  class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span> Risultati BudenLiga</a> 
+          <a target="_blank" href="https://www.diretta.it/calcio/spagna/laliga/risultati/"  class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span> Risultati Liga Spagnola</a>   
+          <a target="svenska" href="https://www.diretta.it/calcio/svezia/allsvenskan/risultati/"  class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span> Risultati Svezia</a>   
+          <a target="_blank"  href="https://www.diretta.it/calcio/austria/tipico-bundesliga/classifiche/?t=foCMES4l&ts=OCEZ9kid" class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span>  Austria Bundensliga</a>           
+
+
+          <a target="_blank"  href="https://www.diretta.it/calcio/francia/ligue-1/" class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span> Risultati Francia liga1 </a>           
+
+          <a  class="dropdown-item " href="https://www.diretta.it/serie-b/risultati/" aria-hidden="true" ><span class="fa fa-table"></span> Risultati Serie B</a>
+          <a  class="dropdown-item " href="https://www.diretta.it/squadra/crotone/d8H0SxkJ/classifiche/" aria-hidden="true" ><span class="fa fa-table"></span> Risultati Serie B 19/20</a>
+
+
+
+          <a  target="seriaa" class="dropdown-item" href="https://www.diretta.it/serie-a/risultati/" aria-hidden="true" ><span class="fa fa-table"></span> Risultati Serie A</a>   
+          <a target="germania" class="dropdown-item " href="https://www.diretta.it/calcio/germania/bundesliga/"  aria-hidden="true" > <span class="fa fa-table"></span> Risultati BudenLiga</a>   
+        </div>
+      </li>
+
+          <li class="nav-item  ">  </li>
+
+          <li class="nav-item active">
+            <a target="_dati" class="nav-link" href="./index.php?/welcome/formPdf" > <i class="fas fa-plus"></i> In.to Quote</a>
+          </li>
           <li class="nav-item">
+            <a target="_risultati" class="nav-link" href="./index.php?/welcome/risInsert"><i class="fas fa-plus"></i> In.to Risultati</a>
+          </li>
+
+
+
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="dropdown02" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fas fa-calculator"></i> Scommesse</a>
+            <div class="dropdown-menu" aria-labelledby="dropdown02">
+                <a class="dropdown-item" href="./index.php?/scommesse/?like=scommesse&limit=15" >Tutti 15</a>
+              <a class="dropdown-item" href="./index.php?/scommesse/?like=scommesse&limit=30" >Tutti 30</a>
+              <a class="dropdown-item" href="./index.php?/scommesse/?like=scommesse30&limit=90" >Quelle scelte</a>
+
+              <a class="dropdown-item" href="./index.php?/grafico/" >Grafico</a>
+
+            </div>
+          </li>
+
+
+
+      <li class="nav-item">
             <a class="nav-link  "  href="./index.php?/welcome/BilanciamentoRiscio"><span class="fa fa-balance-scale"></span> Bilanciamento</a>
-          </li>
-          <li class="nav-item ">
+      </li>
+
+
+            <li class="nav-item ">
             <a class="nav-link  " href="./index.php?/welcome/tools"><span class="fa fa-wrench" aria-hidden="true" ></span> Strumenti</a>
-          </li>
+          </li>    
+
+
+
         </ul>
         <form class="form-inline my-2 my-lg-0">
           <input id="SearchTeamDataSquadra" class="form-control mr-sm-2" type="text" placeholder="Cerca Squadra" aria-label="Search">
@@ -150,11 +166,12 @@ defined('BASEPATH') OR exit('No direct script access allowed');
         </form>
       </div>
     </nav>
-    
+
+
     <ol class="breadcrumb">
       <li class="breadcrumb-item"><a href="http://localhost/scommesse/index.php?/welcome/">Home</a></li>
       <li class="breadcrumb-item"><a href="#">Dati</a></li>
-      <li class="breadcrumb-item active">Inserimento dati pdf</li>
+      <li class="breadcrumb-item ">Inserimento dati pdf</li>
     </ol>
     <span class="badge badge-pill bg-light align-text-bottom">27</span>
     <main role="main">
@@ -185,26 +202,34 @@ defined('BASEPATH') OR exit('No direct script access allowed');
               
               <p>Date: yyyymmdd per il Db     <input type="text"  id="EventoData" name="EventoData" value="" ></input>
               </p>
-              <h3>
-              </h3>
-              <table>
-                <thead>
-                  <tr>
-                    <td> evento  </td>
-                    <td> data </td>
-                    <td> descrizione </td>
-                    <td> segno1 </td>
-                    <td> segnox </td>
-                    <td> segno2 </td>
-                    <td> goal </td>
-                    <td> no goal </td>
-                    <td> under25 </td>
-                    <td> over25 </td>
-                  </tr>
-                </thead>
-              </table>
-              Attezione alla squadra giappone <b>Shimizu S-pulse</b> togliere il trattino che sbaglia i dati <b>Shimizu S/pulse</b>.
-              Attezione alla squadra francese <b>Paris Saint-germain</b> togliere il trattino e mettere / <b>Paris Saint/Germain</b>.
+              <div class="alert alert-info" role="alert">  La data viene presa in automatico solo nel caso di eventi diversi </div>
+
+              
+             
+            <div class="alert alert-warning" role="alert">  Attezione alla squadra giappone <b>Shimizu S-pulse</b> togliere il trattino che sbaglia i dati <b>Shimizu S/pulse</b>.</div>
+
+           
+
+           <div class="alert alert-warning" role="alert"> 
+            Attezione alla squadra francese <b>Paris Saint-germain</b> togliere il trattino e mettere / <b>Paris Saint/Germain</b>.
+           </div>
+  <table>
+    <thead>
+      <tr>
+        <td> evento  </td>
+        <td> data </td>
+        <td> descrizione </td>
+        <td> segno1 </td>
+        <td> segnox </td>
+        <td> segno2 </td>
+        <td> goal </td>
+        <td> no goal </td>
+        <td> under25 </td>
+        <td> over25 </td>
+      </tr>
+    </thead>
+  </table>
+
               <TEXTAREA NAME='pdftable' ROWS='20' COLS='120' WRAP='OFF'></TEXTAREA><br>
               <TEXTAREA hidden=true NAME='pdfTableprima' ROWS='20' COLS='100' WRAP='OFF'><?php echo $pdfTableprima; ?></TEXTAREA>
               <input type='reset' class="btn btn-default">

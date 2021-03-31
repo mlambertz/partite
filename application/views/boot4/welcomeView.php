@@ -32,7 +32,9 @@ defined('BASEPATH') OR exit('No direct script access allowed');
   <script src="./libs/popper.js/1.14.3/umd/popper.min.js" ></script>
   <script src="./libs/bootstrap/4.1.3/js/bootstrap.min.js" ></script>
 
-  <link rel="stylesheet" href="./awesome/css/font-awesome.min.css"> 
+  <link href="./awesome5/css/all.css" rel="stylesheet"> <!--load all styles -->
+
+
 
 <!-- Favicons -->
 <link rel="apple-touch-icon" href="./image/favicon.ico" sizes="180x180">
@@ -170,13 +172,15 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 <h4>Statistiche partite</h4>
 <h5>Numero di eventi  registrati:
 <span class="badge badge-pill bg-light align-text-bottom"><?php echo $totelementi; ?></span>
-/ Eventi futuri: <span class="badge badge-pill bg-light align-text-bottom"><?php echo $tot_futuri; ?> </span>
+/ Scommesse da analizzare : <span class="badge badge-pill bg-light align-text-bottom"><?php echo $tot_futuri; ?> </span>
 </h5>
 <div class="memoText">
-  <span class="fa fa-chart-line"></span> <GraficButton>Grafico</GraficButton> <br>
+  <span class="fas fa-chart-line"></span> <GraficButton>Grafico</GraficButton> <br>
   <a href="./index.php?/commenti/new" target="_blank">Nuova Nota</a>
-  <span id="pulisciUltimiScontri" class="fa fa-trash">clean</span>
-  <input type="text" id="UltimiScontri" value="Juventus - Roma">
+  <span id="pulisciUltimiScontri" class="fa fa-trash"></span>
+  <span id="UltimiUguali" class="fa fa-bars">Match</span>
+ 
+  <input type="text" id="UltimiScontri" class="fa fa-codiepie"  value="Juventus - Roma">
 </div>
 <div align="right">
   <button type="button" id="ModalWindow" class="btn btn-info"><i class="fa fa-calendar fa-lg" aria-hidden="true"></i>&nbsp;Eventi prossimi giorni </button>
@@ -186,9 +190,9 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 </div>
 
 <div class="col-md-12">
-  <h4>Questa è la visualizzazione per eventi  :<u> <?php echo $VistaNome; ?></u></h4>
+  <h5>Questa è la visualizzazione per eventi  :<u> <?php echo $VistaNome; ?></u></h5>
 
-  <h4>I  dati riguardano una vincita per  <?php echo $TotaleVincita; ?></h4>
+  <h5>I  dati riguardano una vincita per  <?php echo $TotaleVincita; ?></h5>
   <br>
   <a class="btn btn-primary" href="index.php?/welcome/?filtraData=oggi">Eventi di oggi</a>/
   <a class="btn btn-primary" href="index.php?/welcome/?filtraData=domani">Eventi di  domani</a>/

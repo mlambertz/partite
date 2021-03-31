@@ -292,6 +292,8 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 <ol class="breadcrumb">
 	<li class="breadcrumb-item active" ><span class="fa fa-home"></span> Home</li>
+
+	vecchia versione da togliere
 </ol>
 
 		<!--  fine  bread crumb Barra di navigazione  -->
@@ -314,6 +316,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 	<GraficButton>Grafico</GraficButton> <br>	
 	<a href="./index.php?/commenti/new" target="_blank">Nuova Nota</a>
 	<span id="pulisciUltimiScontri">clean</span>
+
 	<input type="text" id="UltimiScontri" value="Juventus - Roma"> 
 	
 	

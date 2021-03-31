@@ -178,6 +178,7 @@ La particolarità dei transistor di possedere una deriva termica positiva, ovver
 
 <iframe width="400" height="240" src="https://www.youtube.com/embed/e01bBXDty6s" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
+
 <iframe width="400" height="240" src="https://www.youtube.com/embed/YkGrHbM5Ds8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
       <p><a class="btn btn-primary btn-lg" href="#" role="button"> minuto 143 </a></p>
     </div>

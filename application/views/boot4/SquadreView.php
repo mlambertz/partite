@@ -24,7 +24,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
     <script src="./libs/bootstrap/4.1.3/js/bootstrap.min.js" ></script>
     
     
-    <link rel="stylesheet" href="./awesome/css/font-awesome.min.css">
+    <link href="./awesome5/css/all.css" rel="stylesheet"> <!--load all styles -->
     <!-- Favicons -->
   <link rel="apple-touch-icon" href="./image/favicon.ico" sizes="180x180">
   <link rel="icon" href="./image/favicon.ico" sizes="32x32" type="image/png">
@@ -34,6 +34,8 @@ defined('BASEPATH') OR exit('No direct script access allowed');
   <link rel="icon" href="./image/favicon.ico">
   <meta name="msapplication-config" content="./assets/img/favicons/browserconfig.xml">
   <meta name="theme-color" content="#563d7c">
+  <link href="./awesome5/css/all.css" rel="stylesheet"> <!--load all styles -->
+
 
   <link rel="stylesheet" type="text/css" href="css.css">
     <style>
