@@ -1,6 +1,6 @@
 	<?php
 defined('BASEPATH') OR exit('No direct script access allowed');
-//error_reporting(E_ERROR | E_WARNING );
+error_reporting(E_ERROR | E_WARNING );
 
 class Welcome extends CI_Controller {
 	public $squadre ;
@@ -330,6 +330,27 @@ class Welcome extends CI_Controller {
 
 			$squadre_scelte_risultati =	$this->genius->TeamUguali($squadraA , $squadraB);	
 
+			$contaElementi = count($squadre_scelte_risultati);
+
+			$contaA=0 ;
+			$contaB=0 ;
+
+			$Tot = "i risultati " ;
+
+			foreach ($squadre_scelte_risultati as $key => $value) {
+				
+				if ( $value['Sq1'] == $value['win1'] ) {
+					$contaA++;
+				}
+
+				if ( $value['Sq2']== $value['win2']) {
+					$contaB++;
+				}
+
+				$Tot ="tot match : ". $contaElementi . " " .$value['Sq1'] . " Vinti: " . $contaA . " / ". $value['Sq2'] . " Vinti: " . $contaB . "</br>";
+			}
+
+
 			//var_export($squadre_scelte_risultati);
 
 			$c0 =  array('SquadraA', 'SquadraB', 'contro', 'Ris A','Ris B' ,'Ris A','Ris B' , 'VittoriaA', 'VittoriaB','G.ta'	);
@@ -337,7 +358,8 @@ class Welcome extends CI_Controller {
 			$this->table->set_heading($c0 );
 			$this->table->set_template($SquadreScelteTemplate);
 		//	echo "<b>".$squadraA."</b> -- <b>".$squadraB."</b>";
-			echo     $this->table->generate($squadre_scelte_risultati);
+			echo  $Tot  ;
+			echo   $this->table->generate($squadre_scelte_risultati);
 			
 			
 		}
@@ -478,14 +500,27 @@ public function ajax_squadra(){
 	);
 	$this->load->library('table');
 	$this->load->database();
-	$this->load->model('Genius_model','genius');
+
 
 	$squadra =$_GET['squadra'];
-	$risultati =$_GET['risultati'];
+	$risultati =NULL ;
 
-
-
+	
+	$this->load->model('Genius_model','genius');	
 	$scr =	$this->genius->ajax_squadra($squadra);	
+
+	
+	
+
+	if ( count($scr)==0 ){
+
+		echo "<b>squadra NON trovata e/o non esiste <b>";
+		die("squadra non esiste");
+		exit ;
+
+	}
+
+
 	$stat_pareggiate = 0;
 	$stat_perse = 0 ;
 	$stat_vinte = 0 ;
@@ -543,6 +578,7 @@ public function ajax_squadra(){
 	$value['squadraB']=null ;
 
 	$mediaGol =  $golSubiti /$golFatti ;
+
 	$c0 =  array('data', 'evento', 'Sq. A', 'Sq. B', 'vittoria','giornata','col'	);
 	$this->table->set_heading($c0 );
 	$this->table->set_template($SquadreScelteTemplate);
@@ -1039,8 +1075,8 @@ public function BilanciamentoRiscio($parameter=0){
 	$table  = "";
 	$table1  = "";
 	$table2  = "";
-	$pari = "";
-	$dispari ="" ;
+	$pari = [];
+	$dispari = [] ;
 
 	$value = null ;
 	if ($elementi >= 0 and $elementi < 11 )

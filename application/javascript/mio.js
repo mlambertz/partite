@@ -151,16 +151,9 @@ $("#UltimiUguali").on("click",function(){
 
 		var sqb = sqb.replace(/\//g, "-"); 
 
-
-
 	 //	$.post("./index.php?/welcome/matchTeamUguali/", {squadraA:sqa , squadraB:sqb  }, function(result){
 	 
-	 	
-		
-
-
 	var 	ajaxtxt ="./index.php?/welcome/matchTeamUguali/";
-
 	var  dt = "squadraA=" + sqa  +"&squadraB=" + sqb + "";
 		//invio
 		$.ajax({
@@ -177,8 +170,6 @@ $("#UltimiUguali").on("click",function(){
 		         $("#htmlSqB").val(sqb) ;		          
 		         $("#HistoryTeam" ).dialog( "open" ); 
 
-
-
 		    },
 		    error: function()
 		    {
@@ -187,7 +178,6 @@ $("#UltimiUguali").on("click",function(){
 		    }
 
 		});//ajax
-
 
 })
 
@@ -299,7 +289,9 @@ $('a.toggle-vis').on( 'click', function (e) {
 		column.visible( ! column.visible() );
 	} );
 $(".cancella").html("<i class='fa fa-trash' aria-hidden='true'></i>");
-$(".edit").html("<i class='fa fa-pencil-square-o' aria-hidden='true'></i>");
+//$(".edit").html("<i class='fa fa-pencil-square-o' aria-hidden='true'></i>");
+$(".edit").html("<i class='far fa-edit' aria-hidden='true'></i>");
+
 
 /* se nella pagina non ci sono queste tabelle non deve caricare il datatabel
 	probbilemtne stati inalla pagine    Bilanciamento
@@ -397,31 +389,35 @@ $("#SearchTeamData").on( "click", function(e) {
 	va = va.trimLeft();		
 	console.log("squadra " +  va );	
 
-	var ajxUrl = "./index.php?/welcome/ajax_squadra/?squadra="+ va ;
+	 //	$.post("./index.php?/welcome/matchTeamUguali/", {squadraA:sqa , squadraB:sqb  }, function(result){
+	 
+//	var 	ajaxtxt ="./index.php?/welcome/matchTeamUguali/";
+	var ajaxtxt = "./index.php?/welcome/ajax_squadra/";
+	var  dt = "squadra=" + va  +"";
+		//invio
+		$.ajax({
+		    type: "POST",
+		    url: ajaxtxt ,
+		    dataType: "html",
+		    data : dt ,
+		    success: function(msg)
+		    {
 
-			//var va = 'roma';
-	$.get(ajxUrl ,function(result){
+		        $("#HistoryTeam").html(msg);		     
+		         $("#HistoryTeam" ).dialog( "open" ); 
 
-		$("#TableRisutatiTeam").html(result);	
-		var result = null ; 
-		var yes ="dati";  
+		    },
+		    error: function(msg)
+		    {
+		        alert("Chiamata fallita, si prega di riprovare...");
+		        console.log("errore : " + msg);
+		        
+		    }
 
-	$( "#HistoryTeam" ).dialog( "open" );
+		});//ajax
 
 
 
-	    } );
-
-
-	$.get("./index.php?/welcome/ajax_squadra/?risultati=yes",{squadra:va }, function(result){
-		
-		$("#TableRisutatiTeam").append(result);
-	  result = null ; 
-	  $( "#HistoryTeam" ).dialog( "open" );
-					   
-					} ); 
-
-//	$( "#HistoryTeam" ).dialog( "open" );
 	});
 
 
@@ -649,15 +645,6 @@ if (numero > 0 ){
 );
 
 
-
-
-
-
-
-
-
-
-
 	/*
 	da pulsante posso cancellare il commento nella dialogbox
 	*/
@@ -674,9 +661,6 @@ console.log(dati);
 
 var send ="./index.php?/analisi/ajax_analisi_del/" ;
 
-
-
-
 $.get("./index.php?/analisi/ajax_analisi_del/", {delid: va}, function(result){
 	//mk console.log(" coomento >" + result  );
 				// converte da jason a ogetto jquery
@@ -688,16 +672,6 @@ $.get("./index.php?/analisi/ajax_analisi_del/", {delid: va}, function(result){
 });
 
 });
-
-
-
-
-
-
-
-
-
-
 
 
 	/*
@@ -724,17 +698,14 @@ $.ajax({
 	delay: 120,
 
 	success: function(msg)
-	{
-		
+	{	
 
 		console.log(msg);
-
 		$("#divAlertTxt").html(msg);
 		$( "#divAlert" ).removeClass( "alert-danger" );
 		$("#divAlert").toggleClass("alert-success")	;
 		$("span[mk='"+va+"']").append(''); 
 
-	//	$("span[mk='"+va+"']").append('<i class="fa fa-commenting" aria-hidden="true"></i>');         
 
 	},
 	error: function()
@@ -747,8 +718,6 @@ $.ajax({
 	}
 
 	});//ajax
-
-
 
 });
 

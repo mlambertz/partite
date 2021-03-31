@@ -1,8 +1,8 @@
 <?php
+
+defined('BASEPATH') OR exit('No direct script access allowed');
+
 class Config_model  extends CI_Model {
-
-
-
 
 
 
@@ -16,20 +16,10 @@ class Config_model  extends CI_Model {
 
     $query = $this->db->query(" select mk5.data,  mk5.Roma, Atalanta from  mk5  inner join mk6  on  mk5.giornata = mk6.giornata" );
     $temparr =  $query->result_array();
-
   
     return $temparr ;
 
     }
-
-
-
-
-
-
-
-
-
 
 
 
@@ -38,21 +28,27 @@ class Config_model  extends CI_Model {
     // non mettere gli apici che si incazza
   //eventi_futuri
 
-    $this->load->database();
 
-    $query = $this->db->query(" SELECT  `squadraDiretta` from schedine.config where `squadraStanley` like '{$squadra}' limit 1 "); 
-    $row = $query->row();
+     $return = NULL ;
+     $this->load->database();
+     
+     $query = $this->db->query(" SELECT  `squadraDiretta` from schedine.config where `squadraStanley` like '{$squadra}' limit 1 "); 
+
+     if (  $query->num_rows() > 0 ) {
+
+      $row = $query->row();
+      $ret = $row->squadraDiretta;
+      $return =  (strlen($ret)> 1)? $ret : NULL ;
+      
+
+     } 
 
 
-   
-    return  $row->squadraDiretta;
+     
 
-    
+return $return   ;
 
-  }
-
-
-
+}
 
 /*
 

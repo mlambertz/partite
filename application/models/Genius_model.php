@@ -9,46 +9,30 @@ class Genius_model  extends CI_Model {
 
 const DATA_ANALISI_PARTITE = '2020-09-01';  // variabile settaggio campionato 
 
+
+
+/* TODO 
+
+funzione per la visualizzazione degli scontri che sono 
+comuni ad entrambe. 
+
+
+*/
 public function TeamUguali( $param, $shome){
 
 	$ret = NULL  ;          
-	    
+	$sql = NULL ;
+
+	$this->load->database();
+	$sql = " CALL schedine.RISINCOMUNE('{$param}' , '{$shome}' )";		   	
+	$risultatoObj  =   $this->db->query($sql); // $data included 3 param and binding & query to db
+	//  $error = $this->db->error(); // Has keys 'code' and 'message'
+	$ret  =  $risultatoObj->result_array(); 
+
+return $ret ;
 	
-	    $this->load->database();
-
-	    $sql = " CALL schedine.RISINCOMUNE('{$param}' , '{$shome}' )";	 
-	  //  $sql = " select  * from schedine.mk2 ";	    
-   
-	  	
-	    $risultatoObj  =   $this->db->query($sql); // $data included 3 param and binding & query to db
-
-
-	  //  $error = $this->db->error(); // Has keys 'code' and 'message'
-
-
-
-	      $ret  =  $risultatoObj->result_array(); 
-
-	
-
-	   	    return $ret ;
-
 
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /*
 
@@ -86,6 +70,7 @@ public function CreateSchedine(){
 
 	$query = $this->db->query( $sql );
 }
+
 public function RenameSchedine(){
 	$sql ="ALTER TABLE `schedine`.`Scommesse` RENAME TO  `schedine`.`ScommessebAK` ;";
 	$query = $this->db->query( $sql );
@@ -833,25 +818,26 @@ public function ajax_lista_storica(){
 
 }
 
-public function ajax_squadra( $sq = null ){
-/*
-nb miki  prodotto non somma
-*/
-$res[]= null ;    
-$oggi = date ('Ymd')  ;
-if ( is_null( $sq) ){
-	$res[] = array('msg'=>'non trovato');
-} else {
 
 
-	$this->load->model('Config_model','cfg');
 
-$SquadraDiretta =  $this->cfg->get_config_squadra( $sq );  //  Digione Dijon  vado a cercarle nella configurazione  , ho un sistema di memeorizzazione su tool 
+public function ajax_squadra( $sqa = null ){
 
-if (isset($SquadraDiretta ) ){
+$oggi = date ('Ymd');
 
-	$sq = $SquadraDiretta ;
-}
+$res[] = array('msg'=>'Squadra NON Esiste');
+
+$res =NULL ;
+
+$this->load->model('Config_model','cfg');
+
+$SquadraDiretta =  $this->cfg->get_config_squadra( $sqa );  //  Digione Dijon  vado a cercarle nella configurazione  , ho un sistema di memeorizzazione su tool 
+
+
+ $sq  =  (!is_null($SquadraDiretta) )? $SquadraDiretta : $sqa  ;
+
+
+	$this->load->database();
 
 
 /*
@@ -859,16 +845,36 @@ $sql ="Select pronostici.data, pronostici.evento, SquadraA, SquadraB  from prono
 */
 $sql = " SELECT   RisDiretta.data, concat(  RisDiretta.Campionato , ' ',  RisDiretta.squadraA , ' - ' ,   RisDiretta.squadraB) as evento ,  risA , risB , squadraA, squadraB ,vittoria , Giornata
 FROM schedine.RisDiretta 
-where  RisDiretta.squadraB like '".$sq."%'   
+where  RisDiretta.squadraB like '".$sq."%'  
 or 
 RisDiretta.squadraA like '". $sq . "%' order by RisDiretta.data desc  limit 60";
 // ottengo il valore che cercavo 
 
 $query = $this->db->query( $sql );
-$res =  $query->result_array();
+
+
+if ( isset($query) ){
+	$res =  $query->result_array();
+
+}else {
+
+	$res =" Squadra NON esiste ";
 }
-return $res  ;
+
+
+
+
+return $res ;
+
+
 }
+
+
+
+
+
+
+
 
 /*
 ritrovo il codice  link a codice diretta 
@@ -894,6 +900,9 @@ else
 }
 return $ret  ;
 }
+
+
+
 public function listaEventi( $days= null ){
 /*
 nb miki  prodotto non somma
