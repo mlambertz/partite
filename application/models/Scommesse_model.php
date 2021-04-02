@@ -34,7 +34,7 @@ $ret = NULL  ;
     $sql = "CALL schedine.STATISTICHE2('{$param}')";
     $result = $this->db->query($sql); // $data included 3 param and binding & query to db
     $ret =   $result->result_array();                 
-    mysqli_next_result( $this->db->conn_id );   // non gestisce il secondo array della procedura     
+    mysqli_next_result( $this->db->conn_id );   // non gestisce il secondo array della procedura     va fuori sincronizzazine
 
 return  $ret  ;   
 

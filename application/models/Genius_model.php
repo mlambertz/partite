@@ -1046,6 +1046,9 @@ $this->add          = $res[0]['segno'];
 $this->segno        = $segno;
 $this->id_pronostici        = $id;
 $this->icon         = '<i class="fa fa-bookmark" aria-hidden="true"></i>';
+$this->icon         = '<i class="fas fa-flag-checkered"></i>';
+
+
 $_GET['id'] = NULL; 
 $_GET['seg'] = NULL ; 
 
@@ -1057,7 +1060,7 @@ echo  $res[0]['note'];
 $this->evento       = $res[0]['note']; // please read the below note
 $this->add          = $res[0]['segno'];
 $this->segno        = $segno;
-$this->icon         = '<i class="fa fa-bookmark" aria-hidden="true">up</i>';
+$this->icon         = '<i class="fas fa-flag-checkered"></i>';
 $_GET['id'] = NULL; 
 $_GET['seg'] = NULL ; 
 //	$this->db->update('analisi', $this, array('id' => $_POST['id']));

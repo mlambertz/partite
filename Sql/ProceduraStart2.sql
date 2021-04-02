@@ -48,4 +48,14 @@ WHERE
 
 call Storico("Aggiornati i campi procedura Start",null) ;
 
+update squadre as s 
+  inner join  TopTeam  as   t  on  t.Squadra = s.squadra_nome 
+  set  s.squadra_valore = 100
+where  t.Last5 > 9 ;
+
+
+call Storico("Aggiornati le squadre top team ",null) ;
+
+
+
 END

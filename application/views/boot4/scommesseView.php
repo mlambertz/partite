@@ -37,8 +37,8 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 <link rel="apple-touch-icon" href="./image/favicon.ico" sizes="180x180">
 <link rel="icon" href="./image/favicon.ico" sizes="32x32" type="image/png">
 <link rel="icon" href="./image/favicon.ico" sizes="16x16" type="image/png">
-<link rel="manifest" href="./assets/img/favicons/manifest.json">
-<link rel="mask-icon" href="./assets/img/favicons/safari-pinned-tab.svg" color="#563d7c">
+<!-- <link rel="manifest" href="./assets/img/favicons/manifest.json">
+ --><link rel="mask-icon" href="./assets/img/favicons/safari-pinned-tab.svg" color="#563d7c">
 <link rel="icon" href="./image/favicon.ico">
 <meta name="msapplication-config" content="./assets/img/favicons/browserconfig.xml">
 <meta name="theme-color" content="#563d7c">
@@ -386,7 +386,7 @@ Data <input  type=text  name="dataEvento" value="2020-10-14">
 
     <div align="right">
 
-      <textarea name="" rows="5" cols="70" wrap="ON"> <?php echo $AllInfortmation; ?></textarea>
+      <textarea id="consigliami" name="" rows="5" cols="70" wrap="ON"> <?php echo $AllInfortmation; ?></textarea>
     </div>
 
 
@@ -528,7 +528,7 @@ Data <input  type=text  name="dataEvento" value="2020-10-14">
 </div>
 
 
-
+<span id="nggg">gol/NoGola</span>
 
   <link rel="stylesheet" type="text/css" href="css.css"> 
 
@@ -547,7 +547,36 @@ Data <input  type=text  name="dataEvento" value="2020-10-14">
     $( "#datepicker" ).datepicker( $.datepicker.regional[ "it" ] );
 
 
-    
+
+    $("#nggg").on("click",function() {
+
+
+      
+    var     result = Math.random(1);
+            result = result* 10 ;
+
+            var dimmi ="";
+
+         if ( ( result % 2) > 1  ){
+           console.log("No Goal");
+           dimmi = "NO Goal ";
+
+         } else 
+
+          {
+
+            console.log("Goal");
+            dimmi = "Goal ";
+          }
+        
+          $("#consigliami").html("");
+
+          $("#consigliami").val(dimmi);
+
+       // console.log(result );   
+
+
+    });
 
 
 

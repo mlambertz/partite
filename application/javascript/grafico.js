@@ -61,7 +61,7 @@ var color = Chart.helpers.color;
 var cfgChart = {
 	type: 'radar',
 	data: {
-		labels: [['Partite', 'Vinte'],['Partite', 'Perse'],  ['Partite', 'Pareggi'],'GolFatti', 'GolSubiti', 'Media Gol','GolGol','Over25'  ],
+		labels: [['Partite', 'Vinte'],['Partite', 'Perse'],  ['Partite', 'Pareggi'], 'Media Gol','GolGol','Over25','GolFatti', 'GolSubiti'  ],
 		datasets: [{
 			label: 'Atalanta',
 			backgroundColor: color(window.chartColors.red).alpha(0.2).rgbString(),

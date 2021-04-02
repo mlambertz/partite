@@ -415,13 +415,13 @@ foreach( $squadre_scelteA as $nome => $value){
 
 		if ($squadre_scelteA[$nome]['squadraA'] === $squadraA && $squadre_scelteA[$nome]['squadraB']===$squadraB){ 
 
-					$squadre_scelteA[$nome]['vittoria']=">> <span class=''>".$value['vittoria']."</span>";
+					$squadre_scelteA[$nome]['vittoria']=">> <span class='evired'>".$value['vittoria']."</span>";
 
 		}
 
 		if ($squadre_scelteA[$nome]['squadraA'] === $squadraB && $squadre_scelteA[$nome]['squadraB']===$squadraA){ 
 
-					$squadre_scelteA[$nome]['vittoria']=">> <span class=''>".$value['vittoria']."</span>";
+					$squadre_scelteA[$nome]['vittoria']=">> ><span class=''>".$value['vittoria']."</span>";
 
 		}
 

@@ -27,8 +27,7 @@ public function index()	{
 		'table_close'           => '</table>'
 	);		
 
-$this->load->library('calendar');	
-$data['calendar']= $this->calendar->generate();
+
 $this->load->library('table');		
 $this->load->database();
 $this->load->model('scommesse_model','scommesse');
@@ -50,7 +49,12 @@ $l =  (isset($_GET['like']) )? 	$_GET['like']: "scommesse" ;				# code...
 $limit= (isset($_GET['limit']) )? $_GET['limit'] :30;
 $test = (isset($_GET['test']))? true  : false  ; 
 
-$this->scommesse->delete_table();
+
+
+ $this->scommesse->delete_table();
+
+
+
 $query = $this->scommesse->default($l,$limit);	
 $SquadraPower = $this->scommesse->obj_squadreForti();
 
@@ -126,6 +130,8 @@ foreach ($query as  $value) {
 	$AValobj =  	$this->AggiornaSquadra($squadraA);	
 	$BValobj =		$this->AggiornaSquadra($squadraB);		
 
+
+
 	$id  = $value['note'];				
 	if ( $test ){
 
@@ -151,7 +157,7 @@ foreach ($query as  $value) {
 
 			$retAIanalisi = null ;
 			
-			if ($AValobj->Giocate > 0 && $BValobj->Giocate > 0 ){
+	if ($AValobj->Giocate > 0 && $BValobj->Giocate > 0 ){
 
 						$Ai = new ArtificialIntelligence();
 							$Ai->Set_Analisi_A($AValobj);
@@ -233,38 +239,14 @@ public function html_save_scommesse(){
 	*/
 private function AggiornaSquadra($squadra){
 	
-	if (!strcasecmp($squadra,"Paris Saint" >= 0 )){
-		$squadra ="Paris SG";
-	}
-
-	if (!strcasecmp(trim($squadra),"G/Osaka")){
-		$squadra ="G-Osaka";
-	}
-
-	if (!strcasecmp(trim($squadra),"C/Osaka")){
-		$squadra ="C-Osaka";
-	}
-
-
-
-	if (!strcasecmp($squadra,"Yokohama")){
-		$squadra ="Yokohama FC";
-	}
-
-	if (!strcasecmp($squadra,"Lille")){
-		$squadra ="Lilla";
-	}
-
-	if (!strcasecmp($squadra,"Manchester United Fc")){
-		$squadra ="Manchester Utd";
-	}
-
-	
-	if (!strcasecmp($squadra,"Real Betis")){
-		$squadra ="Betis";
-	} 
-
-	
+if (!strcasecmp($squadra,"Paris Saint" >= 0 )){ 	$squadra ="Paris SG"; 		}
+if (!strcasecmp(trim($squadra),"G/Osaka"))	  { 	$squadra ="G-Osaka"; 	}
+if (!strcasecmp(trim($squadra),"C/Osaka"))    { 	$squadra ="C-Osaka";	}
+if (!strcasecmp($squadra,"Yokohama"))       { 		$squadra ="Yokohama FC";	}
+if (!strcasecmp($squadra,"Lille"))      { 		$squadra ="Lilla";	}
+if (!strcasecmp($squadra,"Manchester United Fc")){	$squadra ="Manchester Utd";	}	
+if (!strcasecmp($squadra,"Real Betis")){	$squadra ="Betis";	} 
+		
 
 	$dati = new stdClass;	  
 
@@ -277,7 +259,8 @@ private function AggiornaSquadra($squadra){
 	$dati->Potenza		=0; //	$sq1[0]['PuntiTotali'];	
 	$dati->stat_over25  = 0;   // occhio il numero va da 1 a 10
 	$dati->stat_golgol = 0;	// occhio il numero va da 1 a 10
-
+	$dati->GolFatti =20;
+	$dati->GolSubiti =0 ;
 
 	$this->load->database();
 	$this->load->model('scommesse_model','scommesse');	
@@ -285,11 +268,6 @@ private function AggiornaSquadra($squadra){
 	if (  strlen( $squadra ) > 3 ) {
 
 		$sq1  =   $this->scommesse->proceduraCall( $squadra )  ; 
-
-	//	var_export ($sq1);
-
-	//	die();
-	//	$dati = "G:". $sq1[0]['giocate']  . "/V:". $sq1[0]['VittorieTotali'] ."/Sc:" .$sq1[0]['PerseTotali'] ."" ;
 
 			$dati->Giocate = $sq1[0]['giocate'];
 			$dati->Vittorie = $sq1[0]['VittorieTotali'];
@@ -301,10 +279,10 @@ private function AggiornaSquadra($squadra){
 			$dati->Last10 = $sq1[0]['Last10'];
 			$dati->stat_over25  = $sq1[0]['stat10over'];   // occhio il numero va da 1 a 10
 			$dati->stat_golgol = $sq1[0]['stat10gg'];	// occhio il numero va da 1 a 10
-
-
-
+			$dati->GolFatti = $sq1[0]['Gol_Fatti'];
+			$dati->GolSubiti = $sq1[0]['GolSubiti'];
 		}
+
 
 return $dati;
 
@@ -449,281 +427,276 @@ public function Sq ($squadraAValo,$squadraBValo){
 */
 			
 
-	public  function logica(){
+public  function logica(){
 
 	$ret= null ;
-	$reg8=0;
-	$reg10=0;
-	$reg9=0;
+	$skip = true ;
+
+	$sqA_future = "" ;
+	$sqB_future = "" ;
+
+
+
 		/*la squadra a e piu forte della b con uno scarti di 3 partite vinte*/
 
-		if ( ($this->sqA_Vinte - $this->sqB_Vinte) >3) {
-			$ret[]= array(  "segno"=>  $this->segno1, "scelta" => "WinA"  );
-		}
-
-		/*la squadra B e piu forte della A con uno scarti di 3 partite vinte*/
-
-		if ( ($this->sqB_Vinte - $this->sqA_Vinte)>3) {
-			$ret[]= array(  "segno"=>$this->segno2, "scelta" => "WinB"  );			
-
-		} 
-
-		if ( ($this->sqA_Vinte - $this->sqB_Vinte) >=5) {
-			$ret[]= array(  "segno"=>  $this->segno1, "scelta" => "WinAA"  );
-		}
-		if ( ($this->sqB_Vinte - $this->sqA_Vinte)>=5) {
-			$ret[]= array(  "segno"=>$this->segno2, "scelta" => "WinBB"  );			
-
-		} 
-				
-		/*la media dei gol e superiore a 1 */
-		if ( $this->sqA_StatMediaGol>1.4 && $this->sqB_StatMediaGol>1.4 ){
-			$ret[]= array(  "segno"=>$this->segnoGG, "scelta" => "regGolGol"  );	
 
 
 
-		}
+	$sqA_future .=  ( $this->sqA_Punti5 > 8 )? "AA" :"";
+	$sqA_future .=  ( $this->sqA_Punti10 >16 )? "A":""; 
 
-		if( $this->segnox>0 and $this->segnox<3){
-			#regola 11
-			$ret[]= array(  "segno"=>$this->segnox, "scelta" => "reg11"  );		
+	$sqB_future .=  ( $this->sqB_Punti5 >8 )? "BB":"";
+	$sqB_future .=  ( $this->sqB_Punti10 > 16 )? "B":"";
 
-		}
-		if (  $this->segno2<=1.63)  {
-				 	#regola12
-			$ret[]= array(  "segno"=>$this->segno2, "scelta" => "reg12"  );		
+	$sqA_future =  (  $this->sqA_Potenza>90)? "PowerA" : $sqA_future ;
+	$sqB_future =  (  $this->sqB_Potenza>90 )? "PowerB": $sqB_future ;
 
-				}
 
-		if  ($this->segno1 <1.65  && $this->segno2>=6) {
-				 	#regola13
-		 	$ret[]= array(  "segno"=>$this->segnoNoGol, "scelta" => "SegnoNG"  );		
+	echo "<hr>";
 
-				}
 
-	  	if ((($this->segno2>1 && $this->segno2 >=1.63 ) && $this->segno1>=7) ) {
-	  			 #regola14
-			$ret[]= array(  "segno"=>$this->segno2, "scelta" => "reg14"  );		
-				} 
-		 if (   ( $this->segnox >3.05 && $this->segnox<3.3) && ($this->segno2>2.50 &&  $this->segno2<3.0  )  )
-		{#regola16
-			#$ret[]= array(  "segno"=>$this->segnoGG, "scelta" => "reg15"  );		
-		}			
+	echo "sqA partite giocate:" .$this->sqA_Giocate;
+	echo "sqA gol subiti " . $this->sqA_GolSubiti ;
 
-		if (  !($this->segno1 <= $this->segno2)  and (round( ($this->segno1 - $this->segno2 ) ,2) <= 0.6)  ) {
-				$ret[]= array(  "segno"=>$this->dc12, "scelta" => "DC12"  );	
-			} 
 
+	echo  "<br> sqB partite giocate " . $this->sqB_Giocate;
+	echo  "sqB gol subiti " . $this->sqB_GolSubiti ;
+
+
+
+
+echo "<br>SqA MediaGolFatti "  . round ( $this->sqA_GolFatti /$this->sqA_Giocate ,3) ;
+
+
+
+
+
+echo "<br>SaA MediaGolSubiti "  . round( $this->sqA_Giocate /$this->sqA_GolSubiti , 3) ;
+
+echo "<br>Sqb MediaGolFatti " . round( $this->sqB_GolFatti / $this->sqB_Giocate ,4)  ;
+echo "<br>Sqb MediaGolSubiti " .round($this->sqB_Giocate / $this->sqB_GolSubiti  ,4);
+
+
+//	$sqA_future .= 	( $this->sqA_StatMediaGol>1.4)?  " Agol " : " aGG " ;
+//	$sqB_future .= 	( $this->sqB_StatMediaGol>1.4)?  " Bgol " : " bGG " ;
+
+
+	$sqA_future_GG =	( ($this->sqA_GolFatti / $this->sqA_Giocate  ) > 1.5 )? " NGFa " : "  " ;  /// 1.89
+	$sqA_future_GG .=	( ($this->sqA_Giocate / $this->sqA_GolSubiti ) > 0.75 )? " NGSa ":"  " ;   // 0.8 + basso + gol meno di 1 gol a partia
+
+	$sqB_future_GG = 	( ($this->sqB_GolFatti / $this->sqB_Giocate  ) > 1.5 )? "NGFb " :" "; 
+	$sqB_future_GG .= 	( ($this->sqB_Giocate / $this->sqB_GolSubiti ) > 0.75 )? "NGSb ":" " ;  //  .5 2 gol a 
+
+	echo "<br>";
+echo "sqA stat gol gol:" . round(  $this->sqA_statGolGol , 4) ; echo "<br>";
+
+echo "sqB stat gol gol " . round(  $this->sqB_statGolGol , 4) ; 
+
+echo "<br>";
+
+	$sqA_future_idG=	($this->sqA_statGolGol > 4 )? "idxA":"";
+	$sqB_future_idG= 	($this->sqB_statGolGol > 4 )? "idxB":"";
+
+
+
+	echo " sqA stat over25  " . round(   $this->sqA_statOver25 ,4) ; echo "<br";
+
+	echo "sqB stat over25  " .  round(  $this->sqB_statOver25 ,4) ; echo "<br>";
+
+
+
+	$sqA_future_idG =	($this->sqA_statOver25 > 7 )? "over25": $sqA_future_idG; 
+	$sqB_future_idG = 	($this->sqB_statOver25 > 7)? "over25": $sqB_future_idG; 
+
+
+
+	/*la squadra B e piu forte della A con uno scarti di 3 partite vinte*/
+		
+
+	  	echo  "<br> squadraA " . $this->sqA_nomeSquadra . "//" .  $sqA_future . "<br>";
+	  	echo  "squadraB " . $this->sqB_nomeSquadra . "//" .  $sqB_future ;
+
+
+	 if ($sqA_future==="AAA" or $sqA_future==="AA"){
+
+	 	$ret[]= array(  "segno"=>$this->segno1,	 "scelta" => "WinAAA");
+
+	 	}else if ( $sqA_future==="A") {
+
+	 	$ret[]= array(  "segno"=>$this->segno1,	 "scelta" => "WinA");
+
+
+	 	} else if ( $sqA_future ==="PowerA"){
+
+	 	$ret[]= array(  "segno"=>$this->segno1,	 "scelta" => "PowerA");
+
+	 	}else {
+
+	 //	$ret[]= array(  "segno"=>10,	 "scelta" => "nulla");
+
+
+	 }
+
+
+	 if ($sqB_future==="BBB" or $sqB_future==="BB"){
+	 	$ret[]= array(  "segno"=>$this->segno2,	 "scelta" => "WinBBB");
+
+	 } else  if ($sqB_future==="B" ){
+	 	$ret[]= array(  "segno"=>$this->segno2,	 "scelta" => "WinB");
+
+	 }else if ( $sqB_future ==="PowerB"){
+
+	 	$ret[]= array(  "segno"=>$this->segno2,	 "scelta" => "PowerB");
+
+	 } 
+	 	else {
+
+	 		// 	$ret[]= array(  "segno"=>10,	 "scelta" => "NullaB");	 		 
+
+	 }
+	
+		
+
+		if ($sqA_future==="PowerA" and  $sqB_future==="PowerB"){
+
+			$ret= null ;
+			$ret[]= array(  "segno"=>$this->segnoUO2,	 "scelta" => "PWinAAABBB");
+			$skip=false ; // non eseguire il calcolo gol gol
+
+		}else if ($sqA_future==="AAA" and $sqB_future==="BBB"){
+			$ret = null ;
+			$ret[]= array(  "segno"=>$this->segnoUO2,	 "scelta" => "WinAAABBB");
+			$skip =false  ;  // non eseguire il calcolo gol gol
+
+		} 	
+
+			echo "idg: ".$sqA_future_idG."/". $sqB_future_idG;
+
+
+	//		$sqA_future_idG="over25";
+	//		$sqB_future_idG="over25";
+
+
+			if ( $sqA_future_idG === "idxA" && $sqB_future_idG === "idxB"){
+				$ret[]= array(  "segno"=>$this->segnoGG,	 "scelta" => "GolGol");
+			}
+
+
+			if ( ($sqA_future_idG === "over25") && ($sqB_future_idG ==="over25")){
+				$ret[]= array(  "segno"=>$this->segnoUO2,	 "scelta" => "OVER25");
+
+			}
+
+
+
+		if ( $skip ) { 
+
+
+
+			$sqA_mediaGolFatti=NULL ;
+			$sqB_mediaGolFatti=NULL ;
+
+
+			$sqA_mediaGolFatti = round ($this->sqA_GolFatti /$this->sqA_Giocate ,4) ;
+			$sqB_mediaGolFatti = round( $this->sqB_GolFatti / $this->sqB_Giocate ,4) ;
 			
 
-			 /* continua e squadre con tanti pareggi  */
-			 if ( $this->sqA_pareggi > 4 && $this->sqB_pareggi>5 ){
-			 	$ret[]= array(  "segno"=>$this->segnox, "scelta" => "reg18"  );			
-			 }
-			 	
+			$squadrea =null ;
+			$squadrea =    ($sqA_mediaGolFatti <= 1.2)? "0":"1";
+			$squadrea .=   ($sqB_mediaGolFatti <= 1.2)? "-0":"-1";
 
-			 // TODO 	var_export($ret);
+			echo $squadrea;
 
-					
-	      $ret[]= $this->AiPesi($this->sqA_Vinte,
-					      	       $this->sqB_Vinte,
-					      	       $this->sqA_Potenza,
-							       $this->sqB_Potenza,
-							       $this->sqA_Giocate ,
-							       $this->sqB_Giocate ,
-							       $this->sqA_sconfitte ,
-							       $this->sqB_sconfitte,
-							       $this->sqA_Punti5 ,$this->sqB_Punti5
-							   	);		
+			if ( $squadrea==="0-0"){
+				$ret = null;
+				$ret[]= array(  "segno"=>$this->segnox,	 "scelta" => "WinX");
+
+
+			}
+			if ( $squadrea==="1-0"){
+				$ret = null;
+				$ret[]= array(  "segno"=>$this->segnoNoGol,	 "scelta" => "NoGoal");
+
+
+			}
+			if ( $squadrea==="0-1"){
+				$ret = null;
+				$ret[]= array(  "segno"=>$this->segnoNoGol,	 "scelta" => "GoalNo");
+
+
+			}
+		}
+
+
 
 		//	var_export($ret); 19:1707 February 2021 (Sunday)
 			 
 
 					 /* continua e squadre con tanti pareggi  */
-			if ( $this->segnox < 3 ) {
-					 	$ret[]= array(  "segno"=>$this->segnox,
-					 	 "scelta" => "xfactor"  );	
-					 }
-					 
-				$x =  count($ret)-1;
-				if  ( $x>=0 ) { 
+	if ( $this->segnox < 3 ) { 	$ret[]= array(  "segno"=>$this->segnox,	 "scelta" => "xfactor"  ); }
 
-						sort($ret); // lascia la doppia sort 
+
+						//sort($ret); // lascia la doppia sort 
 						arsort($ret);
+
+
+
 					//	echo"<br>";
 					//    echo $this->sqA_nomeSquadra;
-					//	var_export($ret);
+						var_export($ret);
 				//=   $ret[$x]['scelta'] ." " . $ret[$x]['segno']."</br>";
-						return $this->converti($ret[$x]['scelta']);
+						return $this->converti($ret[0]['scelta']);
 
-				} else {
-
-					return  $this->converti(" *** ");
-				}		
+				
+				//	return  $this->converti(" *** ");
+						
 
 				 
 			}
 	
 
-public function AiSommaGol(){
 
-	$ret  = null ;
 
-	$ret  = ( $this->sqA_StatMediaGol  > 1.4 )? "MediaGolAltaA":"no media";
-
-	$ret  = ($this->sqB_StatMediaGol > 1.4)? "MediaGolAltaB":"no media ";
-return $ret ;
-
-}
-public function AiPesi ($avittorie,$bvittorie,$apotenza,$bpotenza ,$aGiocate, $bGiocate,$aSconfitte,$bSconfitte,$aLastFive,$bLastFive){
-
-$thissegno1 	=0;    //$this->segno1;
-$thissegno2 	=0;		//$this->segno2
-$thissegnoX2 	=0;	   //$this->segnoX2;
-$thissegnoX 	=0;		//$this->segnoX; 
-// ci mettiamo anche il random
- $rda  = rand(1,3); 			
-
-//echo  $rda;
-
-$aNome=$this->sqA_nomeSquadra;
-$bNome =$this->sqB_nomeSquadra;
-$indexWinTeamA =null;
-$indexWinTeamB =null;
-
-$ret = null ;
-
-$indexLostteamA =round( $aSconfitte / $aGiocate ,2 );
-$indexLostteamB =round( $bSconfitte / $bGiocate ,2 );
-
-$indexWinTeamA 	=round( $avittorie  / $aGiocate ,3 );
-$indexWinTeamB 	=round( $bvittorie  / $bGiocate ,3 );
-
-/*
-echo "*********************************";
-
-echo "\n" ;
-echo $indexWinTeamA  . "=A Win B=". $indexWinTeamB . " /";
-echo "\n" ;
-
-echo $indexLostteamA ."A Lost B ". $indexLostteamB ;
-*/
-
-$retur =NULL;
-$indiceMoltiplicazione = 2;
-
-/*Attenzione:  l'if gestisce uno evento true  */
-
-if (  ($indexWinTeamA > $indexWinTeamB)  && ($indexLostteamA < $indexLostteamB )) 
-{
-// se la squadra A un indice vittorie e un indice  perdite piu piccole di B
-// grande squadra
-// ultimo dato indice vittore 5 e 10  e dato da 13 su 15 punti massimi e 10  su 30 
-#due vittore e un pareggio
-
-	if ($aLastFive > 9 ) {
-		$ret = "Eccezionale  A 3V1X ". $aNome ;
-		$thissegno = "111";
-
-	} else if ($aLastFive > 7 ){
-		$ret = "Ottima A". $aNome;
-		$thissegno = "11";
-
-	} else 	if ($aLastFive > 4 ){
-		$ret = "Benino1v2pareggi ". $aNome;
-		$thissegno = "1";
-
-	} else {
-		$ret ="schifezza A ". $aNome;
-		$thissegno = "ZeroA" ;
-	}
-
-} else 
-{
-// valori a decrescere
-
-	if ($bLastFive > 9 ) {
-		$ret = "Eccezionale B 3V1Pari ". $bNome ;
-		$thissegno = "222";
-
-	}else if ($bLastFive > 7 ){
-		$ret = "Ottima B ". $bNome ;
-		$thissegno = "22";
-
-	} else 	if ($bLastFive > 4 ){
-
-		$ret = "Buona  B ". $bNome ;
-		$thissegno = "2";
-	}else {
-		$ret ="schifezza B". $bNome ;
-		$thissegno = "zeroB";
-	}
-
-}
-return 	 array(  "segno"=>$ret, "scelta" => $thissegno  );	
-
-//return $ret ;
-
-}
 private function converti($st){
 	switch ($st) {
 		
-		case "MediaGolAltaA":
-		$StrValore = "<span class='evi6'>AI:Sq A> 1.5</span>";
+		case "PowerA":
+		$StrValore = "<span class='evi2'>Auto A</span>";
 		break;
 
-		case "MediaGolAltaB":
-		$StrValore = "<span class='evi6'>AI:SqB >1.5 </span>";
+		case "PowerB":
+		$StrValore = "<span class='evi3'>Auto B</span>";
 		break;
 
-		case "pariforze":
-		$StrValore = "<span class='evi6'>AI: powerA</span>";
-		break;	
-		case "potenzaA+forte":
-		$StrValore = "<span class='eviAi'>AI: powerA</span>";
-		break;	
-		case "potenzaB+forte":
-		$StrValore = "<span class='evi2'>AI: powerB</span>";
-		break;	
 		case "xfactor":
 		$StrValore = "<span class='evi6'>X Factor</span>";
 		break;	
 
-		case "222":
-		$StrValore = "<span class='evi3'>Vittoria&nbsp;BBB</span>";
+		case "WinAAA":
+		$StrValore = "<span class='evi2'>AAA</span>";
+		break;	
+
+		case "WinA":
+		$StrValore = "<span class='evi2'>A</span>";
+		break;	
+		case "WinBBB":
+		$StrValore = "<span class='evi3'>BBB</span>";
 		break;	
 		
 				
-		case "22":
-		case "squadraB2":
-		$StrValore = "<span class='eviAi'>Power Win B</span>";
+		case "GolGol":
+		$StrValore = "<span class='evi3'>GolGol</span>";
 		break;				
 				
-		case "squadraB1":
-		$StrValore = "<span class='eviAi'>Power Win B2</span>";
+		case "WinAAABBB":
+		$StrValore = "<span class='eviAi'>AAA/BBB Ov25</span>";
 		break;	
-		case "111":
-		$StrValore = "<span class='evi2'>Vittoria&nbsp;AAA</span>";
+
+		case "PWinAAABBB":
+		$StrValore = "<span class='eviAi'>AAA/BBB Ov25</span>";
 		break;	
 		
-		case "11":
-		case "squadraA2":
-		$StrValore = "<span class='eviAi'>Power Win A</span>";
-		break;	
-		case "squadraA1":
-		$StrValore = "<span class='evi2'>Power Win A1</span>";
-		break;	
-
-		case "1":
-		case "WinA":
-		$StrValore = "<span class='eviAi'>Win sq.A </span>";
-		break ;
-
-		case "2":
-		case "WinB":
-		$StrValore = "<span class='eviAi'>Win sq.B </span>";
-		break ;
-
+	
 		case "WinAA":
 		$StrValore = "<span class='eviAi'>Vittoria sq.A++ </span>";
 		break ;
@@ -731,35 +704,26 @@ private function converti($st){
 		case "WinBB":
 		$StrValore = "<span class='evi2'>Vittoria sq.B++ </span>";
 		break ;
-		case "regGolGol":
-		$StrValore = "<span class='eviAi'>AI: GG *>1 </span>";
+		case "OVER25":
+		$StrValore = "<span class='evi3'>Over25</span>";
 		break ;
-		case "reg11":
-		$StrValore  = "<span  class='evi1'>Segna X fisso !/ Sempre pareggio/REG11 </span>";
-		break ;
-		case "reg12":
-		$StrValore  = "<span class='eviAi'>Segna 2 /REG2 </span>";
+		
+		case "WinX":
+		$StrValore = "<span class='eviAi'>Pari 0-0 / NG </span>";
 		break ;
 
-		case "SegnoNG":
-		$StrValore  = "<span class='evi2'>Segna 1 + No Goal AI </span>";
-		break ;
-		case "reg14":
-		$StrValore  = "<span class='eviAi'>Segna 2 Vincente +   No Goal /REG 4</span>";
-		break ;
-		case "reg15":
-		$StrValore  = "<span class='eviAi'>Regno del GOL GOL / REG 6 </span>";
-		break ;
-		case "DC12":
-		$StrValore  = "<span class='evi2'>AI:DC1/2  </span>";
-		break ;
-		case "WinPochiGol":
-		$StrValore  = "<span class='evi1'>Segno AI: 1 testato </span>";
+		case "NoGoal":
+		$StrValore = "<span class='eviAi'>Pari 1-0 / NG </span>";
 		break ;
 
-		case "reg18":
-		$StrValore  = "<span class='eviAi'>Pareggi in storia </span>";
+		case "GoalNo":
+		$StrValore = "<span class='eviAi'>Pari 0-1 / NG </span>";
 		break ;
+
+
+
+
+		
 		case "***":
 		$StrValore = "<span class='eviAi'> AI nulla </span>";
 		break ;
@@ -791,6 +755,8 @@ public  function Set_Analisi_A($sqa) {
 
 	$this->sqA_statGolGol = $sqa->stat_golgol ;
 	$this->sqA_statOver25 = $sqa->stat_over25 ;
+	$this->sqA_GolFatti = $sqa->GolFatti ;
+	$this->sqA_GolSubiti = $sqa->GolSubiti ;
 
 }
 
@@ -809,6 +775,10 @@ public  function Set_Analisi_B($sqb) {
 
 		$this->sqB_statGolGol = $sqb->stat_golgol ;
 		$this->sqB_statOver25 = $sqb->stat_over25 ;
+
+		$this->sqB_GolFatti = $sqb->GolFatti ;
+		$this->sqB_GolSubiti = $sqb->GolSubiti ;
+
 
 }
 

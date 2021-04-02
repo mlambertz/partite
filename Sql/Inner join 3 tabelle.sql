@@ -1,3 +1,7 @@
+  
+  
+  #quando hai le join  non sai mai quale voce è doppia , in più tabelle usa sempre gli alias
+  
   select distinct pronostici.note,
  pronostici.evento as evento  ,
  pronostici.data ,

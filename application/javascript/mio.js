@@ -478,7 +478,10 @@ if ( conta ==0){
 
 		if ( eval(msg) > 0 ) {
 			$("evento[mk='"+va+"']").removeClass()	;
-			$("evento[mk='"+va+"']").append("_d");  
+			$("evento[mk='"+va+"']").val("");  
+
+			$("evento[mk='"+va+"']").addClass("evigreen");          
+
 
 
 		}
@@ -518,6 +521,8 @@ $('evento' ).on( "dblclick", function() {
 	{
 		console.info('inserito '+va);	
 		$("evento[mk='"+va+"']").toggleClass("evi")	;
+	//	$("evento[mk='"+va+"']").addClass("evigreen");          
+
 
 	},
 	error: function()
