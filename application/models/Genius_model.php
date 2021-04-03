@@ -824,30 +824,22 @@ public function ajax_lista_storica(){
 public function ajax_squadra( $sqa = null ){
 
 $oggi = date ('Ymd');
-
 $res[] = array('msg'=>'Squadra NON Esiste');
-
 $res =NULL ;
 
 $this->load->model('Config_model','cfg');
-
 $SquadraDiretta =  $this->cfg->get_config_squadra( $sqa );  //  Digione Dijon  vado a cercarle nella configurazione  , ho un sistema di memeorizzazione su tool 
 
 
  $sq  =  (!is_null($SquadraDiretta) )? $SquadraDiretta : $sqa  ;
 
-
 	$this->load->database();
-
-
 /*
 $sql ="Select pronostici.data, pronostici.evento, SquadraA, SquadraB  from pronostici inner join  Risutalti  on pronostici.idnew_table = Risutalti.idnew_table where pronostici.evento like '%".$sq. "%' order by pronostici.data desc "  ;
 */
-$sql = " SELECT   RisDiretta.data, concat(  RisDiretta.Campionato , ' ',  RisDiretta.squadraA , ' - ' ,   RisDiretta.squadraB) as evento ,  risA , risB , squadraA, squadraB ,vittoria , Giornata
-FROM schedine.RisDiretta 
-where  RisDiretta.squadraB like '".$sq."%'  
+$sql = " SELECT   RisDiretta.data, concat(  RisDiretta.Campionato , ' ',  RisDiretta.squadraA , ' - ' ,   RisDiretta.squadraB) as evento ,  risA , risB , squadraA, squadraB ,vittoria , Giornata FROM schedine.RisDiretta where  RisDiretta.squadraB like '".$sq."%'  
 or 
-RisDiretta.squadraA like '". $sq . "%' order by RisDiretta.data desc  limit 60";
+RisDiretta.squadraA like '". $sq . "%'    having data  >= DATE(NOW() - INTERVAL 13 MONTH) order by RisDiretta.data desc  limit 60";
 // ottengo il valore che cercavo 
 
 $query = $this->db->query( $sql );
