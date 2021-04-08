@@ -213,6 +213,18 @@ defined('BASEPATH') OR exit('No direct script access allowed');
            <div class="alert alert-warning" role="alert"> 
             Attezione alla squadra francese <b>Paris Saint-germain</b> togliere il trattino e mettere / <b>Paris Saint/Germain</b>.
            </div>
+
+           <div class="alert alert-danger" role="alert"> 
+            Questi sono i campi che arrivano su risdiretta, e hanno uno brevita nella lunghezzase sono differente vanno corretti
+            a mano.           update set  
+          </div>
+
+       
+
+          
+     
+
+
   <table>
     <thead>
       <tr>
@@ -229,7 +241,19 @@ defined('BASEPATH') OR exit('No direct script access allowed');
       </tr>
     </thead>
   </table>
+  <select name="tipologiaCampionato"  >  
 
+   <option  value="[Austria / Bundesliga]">  [Austria / Bundesliga]</option>
+   <option  value="[Francia / Ligue 1]">  [Francia / Ligue 1]</option>
+   <option  value="[Germany / Bunden]">  [Germania / Bundesliga]</option>
+   <option  value="[Inghilterra / Premier League]">  [Inghilterra / Premier League]</option>
+   <option  value="[Italy / Serie A]">[Italy / Serie A]</option>
+   <option  value="[Italy / Serie B]">  [Italy / Serie B]</option>
+   <option  value="[Japan / J1]">  [Japan / J1]</option>
+   <option  value="[Spagna / Liga]">  [Spagna / LaLiga]</option>
+   <option  value="[Svezia / AllSveskan]">  [Svezia / AllSveskan]</option>
+
+  </select>
               <TEXTAREA NAME='pdftable' ROWS='20' COLS='120' WRAP='OFF'></TEXTAREA><br>
               <TEXTAREA hidden=true NAME='pdfTableprima' ROWS='20' COLS='100' WRAP='OFF'><?php echo $pdfTableprima; ?></TEXTAREA>
               <input type='reset' class="btn btn-default">

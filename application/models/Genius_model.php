@@ -72,9 +72,11 @@ public function CreateSchedine(){
 }
 
 public function RenameSchedine(){
-	$sql ="ALTER TABLE `schedine`.`Scommesse` RENAME TO  `schedine`.`ScommessebAK` ;";
+	$sql ="drop table `schedine`.`ScommessebAK`   ;   ALTER TABLE `schedine`.`Scommesse` RENAME TO  `schedine`.`ScommessebAK` ;";
 	$query = $this->db->query( $sql );
 	$res =  $query->result_array();
+
+	echo "modificato in scommesseBak";
 }
 /*
 
@@ -1145,9 +1147,44 @@ i dati del vecchio
 o lascio per il futuro ?
 */
 public function DeleteInsert($id ){
+
+	// 	$id  = $_POST['id'];
+
+
+
 	$this->db->delete('pronostici',  array('note' =>  $id ));
 	$this->db->delete('analisi',  array('note' =>  $id ));
 	$this->db->delete('Genius',  array('evento' =>  $id ));
+
+
+
+
+	 	$query = $this->db->query("	SELECT max(idnew_table) as uno FROM schedine.pronostici ;" );	
+
+	 	$numer = $query->result_array();
+
+	 	if (isset($numer)){
+	 	$uno  = $numer[0]['uno'];
+	 	$uno++;	 	$uno++;
+
+
+			$sql1  =" update  pronostici set note={$uno}  where note={$id} " ; 
+			$sql2 =" update  analisi set note={$uno}   where note={$id} "  ;
+			$sql3= "update  Genius set evento={$uno}	 where evento={$id};  ";
+
+			$this->db->query($sql1);
+			$this->db->query($sql2);
+			$this->db->query($sql3);
+
+	 	}
+
+	 	else 
+	 	{
+
+	 		die("Genius moel 1179");
+	 	}
+	
+	
 
 }
 /*

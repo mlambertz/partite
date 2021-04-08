@@ -28,22 +28,18 @@ public function obj_squadreForti() {
 
 public function  proceduraCall( $squadra) {
     //  $squadra = $this->real_escape_string( $squadra );
-$ret = NULL  ;          
 
-    $param=  ltrim ( $squadra )  ; 
-    $param = rtrim($param );
+  $ret = NULL  ;
+  $param=  ltrim ( $squadra )  ; 
+  $param = rtrim($param );
+  $sql = "CALL schedine.STATISTICHE2('{$param}')";
+  $result = $this->db->query($sql); // $data included 3 param and binding & query to db
+  $ret =   $result->result_array();                 
+  mysqli_next_result( $this->db->conn_id );   // non gestisce il secondo array della procedura     va fuori sincronizzazine
 
-    $sql = "CALL schedine.STATISTICHE2('{$param}')";
-    $result = $this->db->query($sql); // $data included 3 param and binding & query to db
-    $ret =   $result->result_array();                 
-    mysqli_next_result( $this->db->conn_id );   // non gestisce il secondo array della procedura     va fuori sincronizzazine
-
-return  $ret  ;   
-
-   
+return  $ret  ;      
 
 }
-
 
 
 public function delete_table( ) {    
@@ -261,6 +257,40 @@ $sql =" select distinct pronostici.note,
  where analisi.calcolo > 10 and         pronostici.data > curdate()    AND  pronostici.data < DATE_ADD(CURDATE(), INTERVAL 10 DAY )  order by  pronostici.data asc   ";
 
 
+
+}
+
+
+
+    $pattern = '/\[(\w*)\s.(\w*)/i';      echo "preg " . preg_match($pattern, $like  );
+
+if (     preg_match($pattern, $like   )   ){
+
+
+
+  $sql ="select  pronostici.note,
+   pronostici.evento as evento  ,
+    concat('<b>',pronostici.data  ,'</b>' ) as data  ,
+
+   CONCAT('<span class=\'edit\'   mk=',  pronostici.note,'></span> &nbsp;') as edit   
+   , segno1 , segno2, segnox  ,pronostici.note , segnoGG as segnoG , segnoNoGol as segnoN ,
+   concat('<evento mk=\'id=',idnew_table ,'&seg=1\'>',segno1,'</evento>' ) as segno11 , 
+   concat('<evento mk=\'id=', idnew_table ,'&seg=x\'>',segnox,'</evento>' ) as segnoxx , 
+   concat('<evento mk=\'id=', idnew_table ,'&seg=2\'>',segno2,'</evento>' ) as segno22 ,
+   concat('<b><evento mk=\'id=',idnew_table ,'&seg=segnoGG\'>',segnoGG,'</evento>   </b>  ' ) as segnoGG , 
+   concat('<evento mk=\'id=',idnew_table ,'&seg=segnoNoGol\'>',segnoNoGol,'</evento>' )  as segnoNoGol, 
+   concat('<evento mk=\'id=',idnew_table ,'&seg=over25\'>',segnoUO2,'</evento>' ) as segnoOv25, 
+   concat('<evento mk=\'id=',idnew_table ,'&seg=under25\'>',segnoUnder25,'</evento>') segnoUN25 , 
+   concat('<evento mk=\'id=',idnew_table ,'&seg=dc1x\'>',dc1x,'</evento>' ) as dc1x, 
+   concat('<evento mk=\'id=',idnew_table ,'&seg=dc2x\'>',dc2x,'</evento>' ) as dc2x , 
+   concat('<evento mk=\'id=',idnew_table ,'&seg=dc12\'>',dc12,'</evento>' ) as dc12  , pronostici.evento as  valore ,  segnoUnder25,segnoUO2 ,analisi.calcolo
+
+   from 
+   schedine.pronostici 
+   left  JOIN
+    schedine.analisi ON pronostici.note = analisi.note
+    where   
+    pronostici.data >=curdate()  and pronostici.evento like '%{$like}%'  order by pronostici.data  asc limit {$limit}  ;  ";
 
 }
 //

@@ -415,13 +415,13 @@ foreach( $squadre_scelteA as $nome => $value){
 
 		if ($squadre_scelteA[$nome]['squadraA'] === $squadraA && $squadre_scelteA[$nome]['squadraB']===$squadraB){ 
 
-					$squadre_scelteA[$nome]['vittoria']=">> <span class='evired'>".$value['vittoria']."</span>";
+					$squadre_scelteA[$nome]['vittoria']=">> <span class='evi'>".$value['vittoria']."</span>";
 
 		}
 
 		if ($squadre_scelteA[$nome]['squadraA'] === $squadraB && $squadre_scelteA[$nome]['squadraB']===$squadraA){ 
 
-					$squadre_scelteA[$nome]['vittoria']=">> ><span class=''>".$value['vittoria']."</span>";
+					$squadre_scelteA[$nome]['vittoria']=">> ><span class='evi'>".$value['vittoria']."</span>";
 
 		}
 
@@ -448,6 +448,11 @@ foreach( $squadre_scelteB as $nome => $value){
 		$squadre_scelteB[$nome]['vittoria']="<span class='green'>".$squadre_scelteB[$nome]['squadraB']."</span>";
 
 		} 
+		if ($squadre_scelteB[$nome]['squadraA'] === $squadraB && $squadre_scelteA[$nome]['squadraB']===$squadraB){ 
+
+					$squadre_scelteA[$nome]['vittoria']=">> w><span class='evi'>".$value['vittoria']."</span>";
+
+		}
 
 		if ($value['vittoria']!==$squadraB){
 
@@ -878,12 +883,13 @@ public function tools  (){
 		faceva casino  aggiustavi una parte e spaccavi dall altra
 
 */
-public function risInsert ( $val =null  ){
+public function risInsert ( $val =null ){
 echo $val;
+
 	$this->load->library('calendar');
 
 	$template = array(
-		'table_open'            => '<table  id="tableNoGol" border="1" cellpadding="4" cellspacing="0" width="75%" >',
+		'table_open'            => '<table  id="tableNoGol" border="1" cellpadding="4" cellspacing="0"  >',
 		'thead_open'            => '<thead>',
 		'thead_close'           => '</thead>',
 		'heading_row_start'     => '<tr>',
@@ -920,9 +926,20 @@ echo $val;
 	
 	$data['calendar']= $this->calendar->generate();
 	$data['sqlresult']= "Risultati Partite: 20 ultimi risultati ".$campionato;
-	$web =	$this->table->generate($ultimiRisultati);						
+	$web =	$this->table->generate($ultimiRisultati);	
 
-	$data['ultimiElementiINseriti']=$web;			
+	$data['ultimiElementiINseriti']=$web;	
+
+
+
+	$web =$this->risultati->risultatiDoppi($campionato);
+
+	$c0 =  array('Gi.ta',  'Teams');
+	$this->table->set_heading($c0 );
+
+	$webTable = $this->table->generate(  $web );
+	$data['NumeriEventiInGioranta']=$webTable;	
+
 
 	$this->load->model('Squadre_model','squadre');		
 	$data['tipologia_squadre']	= $this->squadre->select_drop_menu_squadre();
@@ -1546,6 +1563,11 @@ public function GetFromPdfForm(){
 	$dataEvento 		= $_POST['EventoData'];
 	$dataPrecedente 	= $_POST['pdfTableprima'];
 	$desc 				= $_POST['pdftable'];
+	$tipologiaCampionato =$_POST['tipologiaCampionato'];
+
+
+echo $tipologiaCampionato ;
+
 	$DataAutomatica 	= null ;
 	if ( ! is_NULL($desc)   );
 	{
@@ -1581,10 +1603,18 @@ public function GetFromPdfForm(){
 			/* Cancello gli elementi prima  di inserirlli */
 
 		$evento = $col1[2];
+
+
 	$evento = str_replace("[Europa League / Europa League ]", "[EuropaLeague / EuropaLeague] ", $evento);
 	$evento = str_replace("[Champions League / Champions League]", "[Champion / Champ]", $evento);
 	$evento = str_replace("[Svezia / Svezia I Div]", "[Svezia / AllSveskan ]", $evento);
-	$evento = str_replace("[Giappone / Giappone I Div]", "[Japan / J1]", $evento);
+	$evento = str_replace("[Giappone / Giappone I Div]", "[Japan / J1]", $evento );
+	$evento = str_replace("[Giappone / Giappone 1]", "[Japan / J1]", $evento);	
+	$evento = str_replace("[Italia / Serie A]", "[Italy / Serie A]", $evento);
+	$evento = str_replace("[Italia / Serie B]", "[Italy / Serie B]", $evento);
+	$evento = str_replace("[Germania / Bundesliga]", "[Germany / Bunden]", $evento);
+
+
 
 	$squadre = explode("-", $evento );	
 	$string =$squadre[0];
@@ -1628,7 +1658,7 @@ echo "A " .  $squadraA . "-	" . "B". $squadraB;
 		//		$str1 =  str_replace("-", "0", $str1);
 		//	    $str1 =  str_replace(" ", "", $str1);
 		$str1 = trim($str1);  
-		$sq .=  $sqli   . " VALUES ('" . $str1 ."'); xxx \n"; 			
+		$sq .=  $sqli   . " VALUES ('" . $str1 ."'); xxx \n"; 		
 
 
 

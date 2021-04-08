@@ -41,19 +41,15 @@ $segGG =0;
 
 $AllInfortmation=0;
 
-$AValobj = new stdClass;	  
-$BValobj =	new stdClass;	  
-$stat = new stdClass;
+$AValobj 	= new stdClass;	  
+$BValobj 	= new stdClass;	  
+$stat 		= new stdClass;
 		
 $l =  (isset($_GET['like']) )? 	$_GET['like']: "scommesse" ;				# code...
 $limit= (isset($_GET['limit']) )? $_GET['limit'] :30;
 $test = (isset($_GET['test']))? true  : false  ; 
 
-
-
- $this->scommesse->delete_table();
-
-
+$this->scommesse->delete_table();
 
 $query = $this->scommesse->default($l,$limit);	
 $SquadraPower = $this->scommesse->obj_squadreForti();
@@ -84,10 +80,7 @@ foreach ($query as  $value) {
 	$stat->segnoNoGol 	= $value['segnoN'];
 	$stat->segnoNoGol 	= $value['segnoNoGol'];
 	$stat->segnoUnder25 = $value['segnoUnder25'];
-	$stat->segnoUO2 	= $value['segnoUO2'];
-
-
-	
+	$stat->segnoUO2 	= $value['segnoUO2'];	
 	$stat->segnox 		= $value['segnox'];
 	$stat->sevento 	    = $value['evento']; 
 
@@ -103,18 +96,18 @@ foreach ($query as  $value) {
 	$ShortEvento = str_replace("[Italia / Serie A]", "[SA] ", $ShortEvento);
 	$ShortEvento = str_replace("[Italia / Serie B]", "[SB] ", $ShortEvento);
 	$ShortEvento = str_replace("[Spagna / Liga]", "[Liga]", $ShortEvento);
-	$ShortEvento = str_replace("[Svezia / Svezia I Div]", "[  AllSveskan ]", $ShortEvento);
-	$ShortEvento = str_replace("[Germania / Bundesliga]", "[Bunden] ", $ShortEvento);
-	$ShortEvento = str_replace("[Giappone / Giappone 1]", "[J1] ", $ShortEvento);		
-	$value['evento']=$ShortEvento;
-
-	$squadre = explode("-", $evento );		
-
-	$string =$squadre[0];
-	$pattern = '/\[(\w*) \/ (\w*|\w*\s\w*|\w*\s\w*\s\w+)\] (\w*|\w*\s\w*)/i';
-	$replacement = '${3}';
-
-	$squadraA = preg_replace($pattern, $replacement, $string);
+	$ShortEvento = str_replace("[Svezia / AllSveskan]", "[AllSveskan]", $ShortEvento);
+	$ShortEvento = str_replace("[Germany / Bunden]", "[Bunden] ", $ShortEvento);
+	$ShortEvento = str_replace("[Giappone / Giappone 1]", "[J1] ", $ShortEvento);	
+	$ShortEvento = str_replace("[Japan / J1]", "[J1] ", $ShortEvento);		
+	
+	$value['evento'] = $ShortEvento;
+	         
+	        $squadre = explode("-", $evento );	
+			 $string = $squadre[0];
+			$pattern = '/\[(\w*) \/ (\w*|\w*\s\w*|\w*\s\w*\s\w+)\] (\w*|\w*\s\w*)/i';
+		$replacement = '${3}';
+			$squadraA = preg_replace($pattern, $replacement, $string);
 			 
 
 	if ( strlen($squadraA)>25  ) {
@@ -129,8 +122,6 @@ foreach ($query as  $value) {
 	$AValobj =  	$this->AggiornaSquadra($squadraA);	
 	$BValobj =		$this->AggiornaSquadra($squadraB);		
 
-
-
 	$id  = $value['note'];				
 	if ( $test ){
 
@@ -142,7 +133,7 @@ foreach ($query as  $value) {
 			$squadraAValo = "G:". $AValobj->Giocate. "/V:". $AValobj->Vittorie ."/Sc:" .$AValobj->Perse."" ;
 			$squadraBValo = "G:". $BValobj->Giocate . "/V:". $BValobj->Vittorie."/Sc:" .$BValobj->Perse."" ;
 
-		foreach ( $SquadraPower as $nome){	
+		foreach ( $SquadraPower as $nome) {	
 
 			if(  trim($nome->sq_nome) === trim($squadraA)) {
 				$squadraAValo = "<img width=30 height=30 src='".$nome->pic. "'></img><b>".$squadraAValo."</b> ";
@@ -154,29 +145,20 @@ foreach ($query as  $value) {
 				}
 			}
 
-			$retAIanalisi = null ;
-			
-	if ($AValobj->Giocate > 0 && $BValobj->Giocate > 0 ){
+			$retAIanalisi = NULL ;			
 
-						$Ai = new ArtificialIntelligence();
-							$Ai->Set_Analisi_A($AValobj);
-							$Ai->Set_Analisi_B($BValobj);
-							$Ai->Set_quote($stat);
-
-					$retAIanalisi= 	     $Ai->logica();
-
-
-						//  $Ai= null ;
-
+			if ($AValobj->Giocate > 0 && $BValobj->Giocate > 0 ){
+				$Ai = new ArtificialIntelligence();
+				$Ai->Set_Analisi_A($AValobj);
+				$Ai->Set_Analisi_B($BValobj);
+				$Ai->Set_quote($stat);
+				$retAIanalisi= 	 $Ai->logica();			
 			}
 
 		$StrValore = " " . $retAIanalisi ." ";
-	$pattern = '/Premier League/i';
+	
 
-	if (preg_match($pattern, $evento)){ 	
- 	 (is_null( $StrValore))? $StrValore = "<span class='evi2'> Segno DC12 / Segno Over 2.5 /REGxx</span>" : $StrValore = $StrValore ;
-	}  
-	    $StrValoreDati = "<span class=''> " .  $squadraAValo  ."  - ".   $squadraBValo  ."</span>"     ;
+	   $StrValoreDati = "<span> " .  $squadraAValo  ."  - ".   $squadraBValo  ."</span>"     ;
 		$squadraValTot = $squadraAValo ."-". $squadraBValo ;
 
      	$this->registra_scommesse( $StrValore ,$id ,$squadraA, $squadraB,$dt,$squadraValTot , $seg1,$segx,$seg2,$segGG,$segNG);
@@ -269,18 +251,18 @@ if (!strcasecmp($squadra,"Real Betis")){	$squadra ="Betis";	}
 
 		$sq1  =   $this->scommesse->proceduraCall( $squadra )  ; 
 
-			$dati->Giocate = $sq1[0]['giocate'];
-			$dati->Vittorie = $sq1[0]['VittorieTotali'];
-			$dati->Perse 	= $sq1[0]['PerseTotali'];
+			$dati->Giocate 		= $sq1[0]['giocate'];
+			$dati->Vittorie 	= $sq1[0]['VittorieTotali'];
+			$dati->Perse 		= $sq1[0]['PerseTotali'];
 			$dati->StatMediaGol = $sq1[0]['StatMediaGol'];
-			$dati->PuntiTotali=	$sq1[0]['PuntiTotali'];
-			$dati->Nomesquadra = $squadra ;
-			$dati->Last5  = $sq1[0]['Last5'];
-			$dati->Last10 = $sq1[0]['Last10'];
+			$dati->PuntiTotali  = $sq1[0]['PuntiTotali'];
+			$dati->Nomesquadra 	= $squadra ;
+			$dati->Last5  		= $sq1[0]['Last5'];
+			$dati->Last10 		= $sq1[0]['Last10'];
 			$dati->stat_over25  = $sq1[0]['stat10over'];   // occhio il numero va da 1 a 10
-			$dati->stat_golgol = $sq1[0]['stat10gg'];	// occhio il numero va da 1 a 10
-			$dati->GolFatti = $sq1[0]['Gol_Fatti'];
-			$dati->GolSubiti = $sq1[0]['GolSubiti'];
+			$dati->stat_golgol 	= $sq1[0]['stat10gg'];	// occhio il numero va da 1 a 10
+			$dati->GolFatti 	= $sq1[0]['Gol_Fatti'];
+			$dati->GolSubiti 	= $sq1[0]['GolSubiti'];
 		}
 
 
@@ -502,7 +484,7 @@ if ($test){
 
 
 	$sqA_future_GG =	( ($this->sqA_GolFatti / $this->sqA_Giocate  ) > 1.5 )? " NGFa " : "" ;  /// 1.89
-	$sqA_future_GG .=	( ($this->sqA_Giocate / $this->sqA_GolSubiti ) > 0.75 )? " NGSa ":"  " ;   // 0.8 + basso + gol meno di 1 gol a partia
+	$sqA_future_GG .=	( ($this->sqA_GolSubiti / $this->sqA_Giocate ) > 1.5  )? " NGSa ":"  " ;   // 0.8 + basso + gol meno di 1 gol a partia
 
 	$sqB_future_GG = 	( ($this->sqB_GolFatti / $this->sqB_Giocate  ) > 1.5 )? "NGFb " :" "; 
 	$sqB_future_GG .= 	( ($this->sqB_Giocate / $this->sqB_GolSubiti ) > 0.75 )? "NGSb ":" " ;  //  .5 2 gol a 
@@ -604,7 +586,6 @@ if ($test){
 			if ( $squadrea==="0-0"){
 				$ret = null;
 				$ret[]= array(  "segno"=>$this->segnox,	 "scelta" => "WinX");
-
 
 			}
 			if ( $squadrea==="1-0"){
@@ -723,60 +704,60 @@ private function converti($st){
 
 public  function Set_Analisi_A($sqa) {
 
-	$this->sqA_Giocate =  	$sqa->Giocate;
-	$this->sqA_Vinte =   $sqa->Vittorie;
-	$this->sqA_sconfitte =  $sqa->Perse ;
-	$this->sqA_nomeSquadra = $sqa->Nomesquadra;
-	$this->sqA_StatMediaGol = $sqa->StatMediaGol;
-	$this->sqA_Potenza = $sqa->Potenza ;
 
-	$this->sqA_PuntiTotali=	$sqa->PuntiTotali;
-	$this->sqA_pareggi=$sqa->Giocate - $sqa->Vittorie  - $sqa->Perse;
 
-	$this->sqA_Punti5 =$sqa->Last5 ;
-	$this->sqA_Punti10= $sqa->Last10 ;
 
-	$this->sqA_statGolGol = $sqa->stat_golgol ;
-	$this->sqA_statOver25 = $sqa->stat_over25 ;
-	$this->sqA_GolFatti = $sqa->GolFatti ;
-	$this->sqA_GolSubiti = $sqa->GolSubiti ;
+	$this->sqA_Giocate 			= $sqa->Giocate;
+	$this->sqA_GolFatti 		= $sqa->GolFatti ;
+	$this->sqA_GolSubiti 		= $sqa->GolSubiti ;
+	$this->sqA_nomeSquadra 		= $sqa->Nomesquadra;
+	$this->sqA_pareggi 			=$sqa->Giocate - $sqa->Vittorie  - $sqa->Perse;
+	$this->sqA_Potenza 			= $sqa->Potenza ;
+	$this->sqA_Punti10 			= $sqa->Last10 ;
+	$this->sqA_Punti5 			=$sqa->Last5 ;
+	$this->sqA_PuntiTotali 		=	$sqa->PuntiTotali;
+	$this->sqA_sconfitte 		=  $sqa->Perse ;
+	$this->sqA_statGolGol 		= $sqa->stat_golgol ;
+	$this->sqA_StatMediaGol 	= $sqa->StatMediaGol;
+	$this->sqA_statOver25 		= $sqa->stat_over25 ;
+	$this->sqA_Vinte 			=  $sqa->Vittorie;
 
 }
 
 public  function Set_Analisi_B($sqb) {
-		$this->sqB_Giocate =  $sqb->Giocate ;
-		$this->sqB_Vinte =  $sqb->Vittorie ;
-		$this->sqB_sconfitte =  $sqb->Perse ;
-		$this->sqB_nomeSquadra = $sqb->Nomesquadra;
-		$this->sqB_StatMediaGol = $sqb->StatMediaGol;
-		$this->sqB_PuntiTotali=	$sqb->PuntiTotali;
-		$this->sqB_Potenza = $sqb->Potenza ;
-		$this->sqB_pareggi=$sqb->Giocate -( $sqb->Vittorie + $sqb->Perse);
 
-		$this->sqB_Punti5 =$sqb->Last5 ;
-		$this->sqB_Punti10= $sqb->Last10 ;
 
-		$this->sqB_statGolGol = $sqb->stat_golgol ;
-		$this->sqB_statOver25 = $sqb->stat_over25 ;
 
-		$this->sqB_GolFatti = $sqb->GolFatti ;
-		$this->sqB_GolSubiti = $sqb->GolSubiti ;
+	$this->sqB_Giocate 				=  $sqb->Giocate ;
+	$this->sqB_GolFatti 			= $sqb->GolFatti ;
+	$this->sqB_GolSubiti 			= $sqb->GolSubiti ;
+	$this->sqB_nomeSquadra 			= $sqb->Nomesquadra;
+	$this->sqB_pareggi				=$sqb->Giocate -( $sqb->Vittorie + $sqb->Perse);
+	$this->sqB_Potenza 				= $sqb->Potenza ;
+	$this->sqB_Punti10				= $sqb->Last10 ;
+	$this->sqB_Punti5 				=$sqb->Last5 ;
+	$this->sqB_PuntiTotali			=	$sqb->PuntiTotali;
+	$this->sqB_sconfitte 			=  $sqb->Perse ;
+	$this->sqB_statGolGol 			= $sqb->stat_golgol ;
+	$this->sqB_StatMediaGol 		= $sqb->StatMediaGol;
+	$this->sqB_statOver25 			= $sqb->stat_over25 ;
+	$this->sqB_Vinte 				=  $sqb->Vittorie ;
 
 
 }
 
 public function Set_quote($quote) {
 
-	$this->segno1 = $quote->segno1;	
-	$this->segnox = $quote->segnox;
-	$this->segno2 = $quote->segno2	;
-	$this->segnoGG = $quote->segnoGG;
-	$this->segnoNoGol = $quote->segnoNoGol;
-	$this->segnoUO2 = $quote->segnoUO2	;
-	$this->segnoUnder25  = $quote->segnoUnder25	;
-	$this->dc1x  = $quote->dc1x 	;
-	$this->dc2x = $quote->dc2x 	;
-	$this->dc12 = $quote->dc12 	;
+	$this->segno1 			= $quote->segno1;	
+	$this->segnox 			= $quote->segnox;
+	$this->segno2 			= $quote->segno2	;
+	$this->segnoGG 			= $quote->segnoGG;
+	$this->segnoNoGol 		= $quote->segnoNoGol;
+	$this->segnoUO2 		= $quote->segnoUO2	;
+	$this->segnoUnder25  	= $quote->segnoUnder25	;
+	$this->dc1x  			= $quote->dc1x 	;
+	$this->dc2x 			= $quote->dc2x 	;
+	$this->dc12 			= $quote->dc12 	;
 
 }
 

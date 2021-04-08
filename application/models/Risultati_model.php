@@ -12,7 +12,7 @@ public function main  ($like = null ) {
 public function risultatiRegistrati  ($Campionato = "[Italy / Serie A]" )
 {
 	
-	$sql ="SELECT * FROM schedine.RisDiretta where Campionato = '{$Campionato}' order by giornata  desc limit 200 ; " ;
+	$sql ="SELECT * FROM schedine.RisDiretta where Campionato = '{$Campionato}' having  data  >= DATE(NOW() - INTERVAL 4 MONTH)  order by giornata  desc limit 30 " ;
 
 	$query = $this->db->query($sql ) ;
 		$res =  $query->result_array();
@@ -22,6 +22,19 @@ public function risultatiRegistrati  ($Campionato = "[Italy / Serie A]" )
 
 }
 
+
+public function risultatiDoppi  ($Campionato = "[Italy / Serie A]" )
+{
+	
+	$sql =" SELECT Giornata,count(squadraA)  FROM RisDiretta where campionato like '{$Campionato}'  and  data  >= DATE(NOW() - INTERVAL 4 MONTH) group by Giornata    order by Giornata desc    " ;
+
+	$query = $this->db->query($sql ) ;
+		$res =  $query->result_array();
+	return $res  ;
+		
+
+
+}
 
 public function risultatiRegistrati2  ($like = null )
 {
