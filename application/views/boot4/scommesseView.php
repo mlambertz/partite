@@ -45,6 +45,11 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 
 <style>
+
+
+  edit { width: 100px; height: 100px; padding: 0.5em; float: left; margin: 10px 10px 10px 0; }
+  #droppable { width: 150px; height: 50px; padding: 0.5em; float: left; margin: 10px; }
+
 .bd-placeholder-img {
 font-size: 1.125rem;
 text-anchor: middle;
@@ -71,107 +76,109 @@ font-size: 3.5rem;
 <body>
 
 
-<nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
-<a class="navbar-brand" href="#">Scommesse</a>
+  <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+    <a class="navbar-brand" href="#">Scommesse</a>
 
-<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarsExampleDefault" aria-controls="navbarsExampleDefault" aria-expanded="false" aria-label="Toggle navigation">
-<span class="navbar-toggler-icon"></span>
-</button>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarsExampleDefault" aria-controls="navbarsExampleDefault" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
 
-<div class="collapse navbar-collapse" id="navbarsExampleDefault">
-<ul class="navbar-nav mr-auto">   
-
-
-
-
-<li class="nav-item dropdown">
-<a class="nav-link dropdown-toggle" href="#" id="dropdown01" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="fa fa-home"></span>Eventi</a>
-<div class="dropdown-menu" aria-labelledby="dropdown01">
-<a class="dropdown-item" href="./index.php?/welcome/?filtraData=oggi">Oggi</a>
-<a class="dropdown-item" href="./index.php?/welcome/?filtraData=domani" >Domani</a>
-<a class="dropdown-item" href="./index.php?/welcome/?filtraData=all" >Tutti</a>
-</div>
-</li>
-
-
-<li class="nav-item dropdown">
-<a class="nav-link dropdown-toggle" href="#" id="dropdown02" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> Squadre</a>
-<div class="dropdown-menu" aria-labelledby="dropdown02">
-
-<a target="_blank" class="dropdown-item" href="https://www.asianodds.com/en"><i class="fas fa-newspaper"></i> Analisi Extra</a>
-<a target="_blank" class="dropdown-item" href="./index.php?/Commenti"><i class="fas fa-newspaper"></i> Commenti</a>
-<a target="_blank" class="dropdown-item" href="./index.php?/Analisi" ><i class="fas fa-newspaper"></i> Analisi</a>
-<a target="_blank" class="dropdown-item" href="./index.php?/Squadre" ><i class="fas fa-newspaper"></i> Squadre</a>
-<a target="_blank" class="dropdown-item" href="./index.php?/Risultati" aria-hidden="true" > <span class="fa fa-table"></span> Risultati</a>
-
-
-<a target="_blank" class="dropdown-item" href="https://www.sofascore.com/it/" aria-hidden="true" target="_blank" > <span class="fa fa-table"></span> Ris. Sofascore.</a>
-
-
-<a target="_blank" href=" https://www.diretta.it/calcio/inghilterra/premier-league/"  class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span> Risultati Premier League</a> 
-
-<a target="_blank" href="https://www.diretta.it/calcio/germania/bundesliga/"  class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span> Risultati BudenLiga</a> 
-<a target="_blank" href="https://www.diretta.it/calcio/spagna/laliga/risultati/"  class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span> Risultati Liga Spagnola</a>   
-<a target="svenska" href="https://www.diretta.it/calcio/svezia/allsvenskan/risultati/"  class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span> Risultati Svezia</a>   
-<a target="_blank"  href="https://www.diretta.it/calcio/austria/tipico-bundesliga/classifiche/?t=foCMES4l&ts=OCEZ9kid" class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span>  Austria Bundensliga</a>           
-
-
-<a target="_blank"  href="https://www.diretta.it/calcio/francia/ligue-1/" class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span> Risultati Francia liga1 </a>           
-
-<a  class="dropdown-item " href="https://www.diretta.it/serie-b/risultati/" aria-hidden="true" ><span class="fa fa-table"></span> Risultati Serie B</a>
-<a  class="dropdown-item " href="https://www.diretta.it/squadra/crotone/d8H0SxkJ/classifiche/" aria-hidden="true" ><span class="fa fa-table"></span> Risultati Serie B 19/20</a>
-
-
-
-<a  target="seriaa" class="dropdown-item" href="https://www.diretta.it/serie-a/risultati/" aria-hidden="true" ><span class="fa fa-table"></span> Risultati Serie A</a>   
-<a target="germania" class="dropdown-item " href="https://www.diretta.it/calcio/germania/bundesliga/"  aria-hidden="true" > <span class="fa fa-table"></span> Risultati BudenLiga</a>   
-</div>
-</li>
-
-<li class="nav-item  ">  </li>
-
-<li class="nav-item">
-<a target="_dati" class="nav-link" href="./index.php?/welcome/formPdf" > <i class="fas fa-plus"></i> In.to Quote</a>
-</li>
-<li class="nav-item">
-<a target="_risultati" class="nav-link" href="./index.php?/welcome/risInsert"><i class="fas fa-plus"></i> In.to Risultati</a>
-</li>
+    <div class="collapse navbar-collapse" id="navbarsExampleDefault">
+      <ul class="navbar-nav mr-auto">   
 
 
 
 
-<li class="nav-item dropdown">
-<a class="nav-link dropdown-toggle active" href="#" id="dropdown02" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fas fa-calculator"></i> Scommesse</a>
-<div class="dropdown-menu" aria-labelledby="dropdown02">
-<a class="dropdown-item" href="./index.php?/scommesse/?like=scommesse&limit=15" >Tutti 15</a>
-<a class="dropdown-item" href="./index.php?/scommesse/?like=scommesse&limit=30" >Tutti 30</a>
-<a class="dropdown-item" href="./index.php?/scommesse/?like=scommesse30&limit=90" >Quelle scelte</a>
-
-<a class="dropdown-item" href="./index.php?/grafico/" >Grafico</a>
-
-</div>
-</li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="dropdown01" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="fa fa-home"></span>Eventi</a>
+          <div class="dropdown-menu" aria-labelledby="dropdown01">
+            <a class="dropdown-item" href="./index.php?/welcome/?filtraData=oggi">Oggi</a>
+            <a class="dropdown-item" href="./index.php?/welcome/?filtraData=domani" >Domani</a>
+            <a class="dropdown-item" href="./index.php?/welcome/?filtraData=all" >Tutti</a>
+          </div>
+        </li>
 
 
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="dropdown02" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> Squadre</a>
+          <div class="dropdown-menu" aria-labelledby="dropdown02">
 
-<li class="nav-item">
-<a class="nav-link  "  href="./index.php?/welcome/BilanciamentoRiscio"><span class="fa fa-balance-scale"></span> Bilanciamento</a>
-</li>
+            <a target="_blank" class="dropdown-item" href="https://www.asianodds.com/en"><i class="fas fa-newspaper"></i> Analisi Extra</a>
+            <a target="_blank" class="dropdown-item" href="./index.php?/Commenti"><i class="fas fa-newspaper"></i> Commenti</a>
+            <a target="_blank" class="dropdown-item" href="./index.php?/Analisi" ><i class="fas fa-newspaper"></i> Analisi</a>
+            <a target="_blank" class="dropdown-item" href="./index.php?/Squadre" ><i class="fas fa-newspaper"></i> Squadre</a>
+            <a target="_blank" class="dropdown-item" href="./index.php?/Risultati" aria-hidden="true" > <span class="fa fa-table"></span> Risultati</a>
 
 
-<li class="nav-item ">
-<a class="nav-link  " href="./index.php?/welcome/tools"><span class="fa fa-wrench" aria-hidden="true" ></span> Strumenti</a>
-</li>    
+            <a target="_blank" class="dropdown-item" href="https://www.sofascore.com/it/" aria-hidden="true" target="_blank" > <span class="fa fa-table"></span> Ris. Sofascore.</a>
+
+
+            <a target="_blank" href=" https://www.diretta.it/calcio/inghilterra/premier-league/"  class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span> Risultati Premier League</a> 
+
+            <a target="_blank" href="https://www.diretta.it/calcio/germania/bundesliga/"  class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span> Risultati BudenLiga</a> 
+            <a target="_blank" href="https://www.diretta.it/calcio/spagna/laliga/risultati/"  class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span> Risultati Liga Spagnola</a>   
+            <a target="svenska" href="https://www.diretta.it/calcio/svezia/allsvenskan/risultati/"  class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span> Risultati Svezia</a>   
+            <a target="_blank"  href="https://www.diretta.it/calcio/austria/tipico-bundesliga/classifiche/?t=foCMES4l&ts=OCEZ9kid" class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span>  Austria Bundensliga</a>           
+
+
+            <a target="_blank"  href="https://www.diretta.it/calcio/francia/ligue-1/" class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span> Risultati Francia liga1 </a>           
+
+            <a  class="dropdown-item " href="https://www.diretta.it/serie-b/risultati/" aria-hidden="true" ><span class="fa fa-table"></span> Risultati Serie B</a>
+            <a  class="dropdown-item " href="https://www.diretta.it/squadra/crotone/d8H0SxkJ/classifiche/" aria-hidden="true" ><span class="fa fa-table"></span> Risultati Serie B 19/20</a>
 
 
 
-</ul>
-<form class="form-inline my-2 my-lg-0">
-<input id="SearchTeamDataSquadra" class="form-control mr-sm-2" type="text" placeholder="Cerca Squadra" aria-label="Search">
-<button id="SearchTeamData"   class="btn btn-outline-success my-2 my-sm-0" type="submit">Search</button>
-</form>
-</div>
-</nav>
+            <a  target="seriaa" class="dropdown-item" href="https://www.diretta.it/serie-a/risultati/" aria-hidden="true" ><span class="fa fa-table"></span> Risultati Serie A</a>   
+            <a target="germania" class="dropdown-item " href="https://www.diretta.it/calcio/germania/bundesliga/"  aria-hidden="true" > <span class="fa fa-table"></span> Risultati BudenLiga</a>   
+            <a target="germania" class="dropdown-item " href="https://www.diretta.it/calcio/giappone/j1-league/"  aria-hidden="true" > <span class="fa fa-table"></span> Risultati Giappone J1</a>  
+
+          </div>
+        </li>
+
+        <li class="nav-item  ">  </li>
+
+        <li class="nav-item">
+          <a target="_dati" class="nav-link" href="./index.php?/welcome/formPdf" > <i class="fas fa-plus"></i> In.to Quote</a>
+        </li>
+        <li class="nav-item">
+          <a target="_risultati" class="nav-link" href="./index.php?/welcome/risInsert"><i class="fas fa-plus"></i> In.to Risultati</a>
+        </li>
+
+
+
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle active" href="#" id="dropdown02" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fas fa-calculator"></i> Scommesse</a>
+          <div class="dropdown-menu" aria-labelledby="dropdown02">
+            <a class="dropdown-item" href="./index.php?/scommesse/?like=scommesse&limit=15" >Tutti 15</a>
+            <a class="dropdown-item" href="./index.php?/scommesse/?like=scommesse&limit=30" >Tutti 30</a>
+            <a class="dropdown-item" href="./index.php?/scommesse/?like=scommesse30&limit=90" >Quelle scelte</a>
+
+            <a class="dropdown-item" href="./index.php?/grafico/" >Grafico</a>
+
+          </div>
+        </li>
+
+
+
+        <li class="nav-item">
+          <a class="nav-link  "  href="./index.php?/welcome/BilanciamentoRiscio"><span class="fa fa-balance-scale"></span> Bilanciamento</a>
+        </li>
+
+
+        <li class="nav-item ">
+          <a class="nav-link  " href="./index.php?/welcome/tools"><span class="fa fa-wrench" aria-hidden="true" ></span> Strumenti</a>
+        </li>    
+
+
+
+      </ul>
+      <form class="form-inline my-2 my-lg-0">
+        <input id="SearchTeamDataSquadra" class="form-control mr-sm-2" type="text" placeholder="Cerca Squadra" aria-label="Search">
+        <button id="SearchTeamData"   class="btn btn-outline-success my-2 my-sm-0" type="submit">Search</button>
+      </form>
+    </div>
+  </nav>
 
 
 
@@ -338,6 +345,20 @@ Pagina creata il <?php  echo date("d/M/Y  G-i-s") ;  ?>
 Data <input  type=text  name="dataEvento" value="2020-10-14">
 
 
+<span id="draggable1" mk="[Austria / Bundesliga]">  [Austria / Bundesliga]</span>
+<span id="draggable2" mk="[Francia / Ligue 1]">  [Francia / Ligue 1]</span>
+<span id="draggable4" mk="[Germany / Bunden]">  [Germania / Bundesliga]</span>
+<span id="draggable5" mk="[Inghilterra / Premier League ]">  [Inghilterra / Premier League]</span>
+<span id="draggable6" mk="[Italy / Serie A]">[Italy / Serie A]</span>
+<span id="draggable7" mk="[Italy / Serie B]">  [Italy / Serie B]</span>
+<span id="draggable8" mk="[Japan / J1]">  [Japan / J1]</span>
+<span id="draggable9" mk="[Spagna / Liga]">  [Spagna / Liga]</span>
+<span id="draggable11" mk="[Svezia / AllSveskan]"> [AllSveskan]</span>
+
+<input type="text" class="btn btn-info" name="" id="query" maxlength="25">query  </input>
+
+<a id="QueryCreata" href="" > query : 20</a> 
+
   </div> <!-- /container -->
 
 
@@ -353,28 +374,35 @@ Data <input  type=text  name="dataEvento" value="2020-10-14">
        
        <div id="GraficoChartjs"  title="Grafico"> 
 
-       <div style="width:60%">
-          <canvas id="canvas"></canvas>
-        </div>
+           <div style="width:60%">
+              <canvas id="canvas"></canvas>
+            </div>
 
-        <div id="MenuLaterale">doppio Click per eseguire<br>
-          <button id="addDataset">Aggiungi Squadra</button>
-          <button id="removeDataset">Rimuovi Squadra</button>
-          <button id="addData">Aggiungi Campi </button>
-          <button id="removeData">Rimuovi Campi</button>
-          <input type="text" id="htmlSqA" value="Lazio" >
-          <input type="text" id="htmlSqB" value="Roma">
-          <input type="text" id="htmlSqC" value="Atalanta"> 
-          <input type="text" id="htmlSqD" value="Atalanta"> 
+            <div id="MenuLaterale">doppio Click per eseguire<br>
+              <button id="addDataset">Aggiungi Squadra</button>
+              <button id="removeDataset">Rimuovi Squadra</button>
+              <button id="addData">Aggiungi Campi </button>
+              <button id="removeData">Rimuovi Campi</button>
+              <input type="text" id="htmlSqA" value="Lazio" >
+              <input type="text" id="htmlSqB" value="Roma">
+              <input type="text" id="htmlSqC" value="Atalanta"> 
+              <input type="text" id="htmlSqD" value="Atalanta"> 
 
-        </div>
+            </div>
 
        </div>
 
        <p>doppio click per lo storico  delle partite </p>
-     <button class="btn btn-primary"  value="pulisci" id="pulisciUltimiScontri"> <span class="fa fa-eraser"></span>Pulisci</button>
+     <button class="btn btn-primary"  value="pulisci" id="pulisciUltimiScontri"> 
+      <span class="fa fa-eraser"></span>Pulisci
 
-  <button class="btn btn-primary"><span class="  fas fa-chart-pie"></span> <GraficButton>Grafico</GraficButton>  </button> 
+    </button>
+
+  <button class="btn btn-primary">
+    <span class="  fas fa-chart-pie"></span> 
+    <GraficButton>Grafico</GraficButton>  
+  </button> 
+
      <input type="text"   id="UltimiScontri"></input><button id="UtimiScontri" class="btn btn-primary"><span class="fas fa-history"></span> Storico</button>
 
 
@@ -383,11 +411,6 @@ Data <input  type=text  name="dataEvento" value="2020-10-14">
     </div>
 
 
-
-    <div align="right">
-
-      <textarea id="consigliami" name="" rows="5" cols="70" wrap="ON"> <?php echo $AllInfortmation; ?></textarea>
-    </div>
 
 
     <hr>
@@ -491,7 +514,7 @@ Data <input  type=text  name="dataEvento" value="2020-10-14">
       
 
 
-
+        <input type="text"   id="UltimiScontri1">
 
 
 
@@ -539,22 +562,126 @@ Data <input  type=text  name="dataEvento" value="2020-10-14">
     <p class="footer">Page rendered in <strong>{elapsed_time}</strong> seconds. <?php echo  (ENVIRONMENT === 'development') ?  'CodeIgniter Version <strong>' . CI_VERSION . '</strong>' : '' ?></p>
   </footer>
 </body>
+<script>
+  $( function() {
 
+  $( ".edit" ).draggable({revert:"valid"});// specifica cosa deve essere draggabile
+
+
+
+  function handleDropEvent( event, ui ) {
+    var draggable = ui.draggable;
+    console.log( 'The square with ID "' + draggable.attr('mk') + '" was dropped onto me!' );
+    var isS =  draggable.attr('mk'); 
+   // $("#UltimiScontri").val( "sq"+isS );
+   console.log("codiceMatch " +  isS  ); 
+   $("#UltimiScontri,#UltimiScontri1").val("");    
+
+
+       // $.post("./index.php?/welcome/matchTeamUguali/", {squadraA:sqa , squadraB:sqb  }, function(result){
+
+    //  var   ajaxtxt ="./index.php?/welcome/matchTeamUguali/";
+    var ajaxtxt = "./index.php?/powersquadra/getAjaxMach/";
+    var  dt = "idMatch=" + isS   +"";
+        //invio
+        $.ajax({
+          type: "POST",
+          url: ajaxtxt ,
+          dataType: "html",
+          data : dt ,
+          success: function(msg)
+          {
+
+            $("#UltimiScontri").val(msg);    
+            $("#UltimiScontri1").val(msg);    
+
+
+                //console.info( msg );     
+
+              },
+              error: function(msg)
+              {
+                alert("Chiamata fallita, si prega di riprovare...");
+                console.log("errore : " + msg);
+                
+              }
+
+        });//ajax
+
+
+      }
+
+      $( "#UltimiScontri,#UltimiScontri1" ).droppable({
+        classes: {
+          "ui-droppable-active": "ui-state-active",
+          "ui-droppable-hover": "ui-state-hover"
+        },
+        drop: handleDropEvent
+      });
+
+
+
+      $( "#draggable" ).draggable({revert:"valid"});// specifica cosa deve essere draggabile
+      $( "#draggable1" ).draggable({revert:"valid"});// specifica cosa deve essere draggabile
+      $( "#draggable2" ).draggable({revert:"valid"});// specifica cosa deve essere draggabile
+      $( "#draggable3" ).draggable({revert:"valid"});// specifica cosa deve essere draggabile
+      $( "#draggable4" ).draggable({revert:"valid"});// specifica cosa deve essere draggabile
+      $( "#draggable5" ).draggable({revert:"valid"});// specifica cosa deve essere draggabile
+      $( "#draggable6" ).draggable({revert:"valid"});// specifica cosa deve essere draggabile
+      $( "#draggable7" ).draggable({revert:"valid"});// specifica cosa deve essere draggabile
+      $( "#draggable8" ).draggable({revert:"valid"});// specifica cosa deve essere draggabile
+      $( "#draggable9" ).draggable({revert:"valid"});// specifica cosa deve essere draggabile
+      $( "#draggable10" ).draggable({revert:"valid"});// specifica cosa deve essere draggabile
+      $( "#draggable11" ).draggable({revert:"valid"});// specifica cosa deve essere draggabile
+
+
+
+
+
+
+      function DropQuery( event, ui ) {
+        var draggable = ui.draggable;
+        console.log( 'The square with ID "' + draggable.attr('mk') + '" was dropped onto me!' );
+
+        var c = draggable.attr('mk');
+
+        $("#query").val(c);
+
+        var url ="./index.php?/scommesse/?like=" + c+ "&limit=15";
+
+          $("#QueryCreata").attr("href"  ,url );
+
+
+
+
+      }
+
+
+    
+
+
+      $( "#query" ).droppable({
+        classes: {
+          "ui-droppable-active": "ui-state-active",
+          "ui-droppable-hover": "ui-state-hover"
+        },
+        drop: DropQuery
+      });
+
+
+
+    } );
+  </script>
  <script>
       $( function() {
 
 
     $( "#datepicker" ).datepicker( $.datepicker.regional[ "it" ] );
 
-
-
     $("#nggg").on("click",function() {
-
-
       
     var     result = Math.random(1);
             result = result* 10 ;
-
             var dimmi ="";
 
          if ( ( result % 2) > 1  ){
@@ -572,9 +699,7 @@ Data <input  type=text  name="dataEvento" value="2020-10-14">
           $("#consigliami").html("");
 
           $("#consigliami").val(dimmi);
-
        // console.log(result );   
-
 
     });
 

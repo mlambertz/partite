@@ -1,8 +1,6 @@
 CREATE DEFINER=`mlambertz`@`localhost` PROCEDURE `Statistiche2`(in squadra varchar(30) )
 BEGIN
 
-
-
 set  @sq:= squadra ;  
 set  @cmp:="Campionato" ;
 set  @cmpTemp:= null;
@@ -11,12 +9,13 @@ set  @t :=0 ;
 set  @vittorie :=0 ;
 set  @vitParzA :=0;
 set  @vitParzB :=0 ;
-set  @sqa ="Elenco squadre";
-set @idx =null;
-set @perse =0;
-set @pareggiA=0;
-set @pareggiB=0;
-set @golfatti = 0;set @golfatta= 0;set @golsubita= 0;set @golsubitb= 0;set @golSubiti= 0;set @GolGol=0;
+set  @sqa :="Elenco squadre";
+set @idx :=null;
+set @idxfound := null ;
+set @perse :=0;
+set @pareggiA:=0;
+set @pareggiB:=0;
+set @golfatti := 0;set @golfatta= 0;set @golsubita= 0;set @golsubitb= 0;set @golSubiti= 0;set @GolGol=0;
 
  set @vittorieCasa=0;set @vittorieFuoriCasa=0;set @PerseCasa=0;set @PerseFuoriCasa=0;set @GolGol1=0;set @GolGol2=0;set @zeroGol1=0;set @zeroGol2=0;
 
@@ -25,7 +24,7 @@ SELECT `SquadreECampionati`.`Campionato` into @cmp  FROM `schedine`.`SquadreECam
 # attenzione che esiste oltre alla juve come juventus il juvestabia
  SELECT `SquadreECampionati`.`squadra` into @sqa   FROM `schedine`.`SquadreECampionati`  where `SquadreECampionati`.`squadra` = @sq limit 1   ; 
 # se l'elemento non esite non pouo cancellarlo devo fare l update
-SELECT  `PowerSquadra`.`idPowerSquadra` into @idx  FROM `schedine`.`PowerSquadra` where `PowerSquadra`.`Squadra` like @sq LIMIT 1 ;
+SELECT  `PowerSquadra`.`idPowerSquadra` into @idxfound  FROM `schedine`.`PowerSquadra` where `PowerSquadra`.`Squadra` like concat("%",@sq)  LIMIT 1 ;
 
 
 SELECT count(idRisDiretta) into  @vitParzA   FROM `schedine`.`RisDiretta` where (squadraA = @sq and risA > risB) AND `RisDiretta`.`data` > @datapartite  ;
@@ -65,20 +64,55 @@ set @golfatti    =(@golfatta + @golfattb );
 set @golsubiti   =(@golsubita + @golsubitb) ;  
 
 set @totmatch = @perse  + @vittorie + @pareggiate ; 
-set @stat_golpartitaa = round(@golfatti/ @golsubiti,2) ;
 
+set @media_gol_subiti := round( @golsubiti / @totmatch ,2 );
+set @media_gol_fatti := round( @golfatti / @totmatch ,2 );
+
+set @stat_golpartitaa = round(@golfatti/ @golsubiti,2) ;
 set @puntiTotalizzati = (@vittorie * 3) + @pareggiate ;
 
-## se e nuovo 
+#last punti 5 e 10
+ drop table if exists mk5 ; 
+ drop table if exists mk10;
+ drop table if exists StatisticheSQ ;
+
+ #set @sq = "Juventus" ;
+ #https://dev.mysql.com/doc/refman/8.0/en/create-temporary-table.html for future 
+ CREATE TEMPORARY TABLE mk5 SELECT    if(vittoria=@sq ,3, if(vittoria="P",1,0 ) ) as punti5 , @sq , data FROM `schedine`.`RisDiretta` where squadraA = @sq  or squadraB= @sq order by data desc  limit 5; 
+ select sum(punti5) into @punti5 from mk5 ;
+ 
+ CREATE TEMPORARY TABLE mk10 SELECT    if(vittoria=@sq ,3, if(vittoria="P",1,0 ) ) as punti10 , @sq , data FROM `schedine`.`RisDiretta` where squadraA = @sq  or squadraB= @sq order by data desc  limit 10; 
+ select sum(punti10) into @punti10 from mk10 ;
+ 
+ create temporary table StatisticheSQ select `RisDiretta`.`Giornata` , if((risA+ risB)> 2,"over25",null ) as ov25  ,if(risA>0 and risB>0,"golgol",null ) as golgol,`RisDiretta`.`risA`,`RisDiretta`.`risB`, `RisDiretta`.`squadraA`,`RisDiretta`.`squadraB` ,`RisDiretta`.`data`  FROM `schedine`.`RisDiretta`  where  `RisDiretta`.`data` > '2020-09-01'  group by Giornata,data,squadraA ,squadraB, risA ,risB having `RisDiretta`.`squadraA` like concat('%',@sqa,'%')   or `RisDiretta`.`squadraB` like concat("%",@sqa, "%" )  ;
+  
+
+#inizio calcolo statistiche over e gol gol
+set @totStatiche :=0 ;
+
+select count(data) into @totStatiche from StatisticheSQ ;
+select count(data) into @totStaticheOver25 from StatisticheSQ where ov25 ="over25"  ;
+select count(data) into @totStaticheGolGol from StatisticheSQ where golgol ="golgol"  ;
+ set  @stat_golgol := (10 / @totStatiche) * @totStaticheGolGol;
+ set  @stat_over25 := (10 / @totStatiche) * @totStaticheOver25;
+ 
+ 
+#fine calcolo statitischie
+
+if ( @idxfound > 0 ) then
+set  @idx := @idxfound  ; 
+ else  set @idx := null; 
+ 
+ end if;
+
+## se e nuovo ha un valore predefinto NULL
 if ( ISNULL(@idx)) THEN
 INSERT INTO `schedine`.`PowerSquadra` (
 `Squadra`,`Campionato`,`Giocate`,`Vinte`,`Perse`,`Pareggiate`,`GolFatti`,`GolSubiti`,`Last10`,
-`Last5`,`indice`,`mediaGol`,`PuntiTotalizzati`) VALUES
-(@sq , @cmp,@totmatch,@vittorie,@perse,@pareggiate, @golfatti , @golSubiti, 0,0,null,@stat_golpartitaa,@puntiTotalizzati);
+`Last5`,`indice`,`mediaGol`,`PuntiTotalizzati`,`stat_over25`,`stat_GolGol`) VALUES 
+(@sq , @cmp,@totmatch,@vittorie,@perse,@pareggiate, @golfatti , @golSubiti, @punti10,@punti5,null,@stat_golpartitaa,@puntiTotalizzati ,@stat_over25, @stat_golgol);
 
-
-
-else 
+else
 
 UPDATE `schedine`.`PowerSquadra`
 SET
@@ -91,7 +125,12 @@ SET
 `GolFatti`=@golfatti,
 `GolSubiti`=@golsubiti,
 `mediaGol`=@stat_golpartitaa,
-`puntiTotalizzati`=@puntiTotalizzati
+`puntiTotalizzati`=@puntiTotalizzati,
+`Last5`=@punti5,
+`Last10`=@punti10,
+`stat_over25`=@stat_over25,
+`stat_GolGol`= @stat_golgol 
+
 where 
 `idPowerSquadra`=@idx ;
 end if;
@@ -113,7 +152,11 @@ select
         @GolGol as GolGol      ,
         @stat_golpartitaa as StatMediaGol,
         @puntiTotalizzati as PuntiTotali        ,
-        @zerogol as PartiteNoGoalSubiti;
+        @zerogol as PartiteNoGoalSubiti,
+        @punti5 as Last5,
+        @punti10 as Last10 ,
+        @stat_over25 as stat10over, 
+        @stat_golgol as stat10gg          ;
 
 
 
