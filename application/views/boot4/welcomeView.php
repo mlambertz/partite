@@ -355,47 +355,75 @@ defined('BASEPATH') OR exit('No direct script access allowed');
   </div>
 </div>  <!-- ultimo tab dei  tabs -->
 <!-- Dialog Forti debogli -->
-<div id="commento"  title="Tuo commento personale">
-  <form  id="FormCommenti" >
-    <input type="hidden" id="idanalisi" name="idanalisi" value="" >
-    <div class="form-group row">
-      <div class="col-sm-10">
-        <input type="hidden" class="form-control"  id="commentoid" name="id" >
-      </div>
-    </div>
-    <div class="form-group row">
-      <label for="commentoTesto" class="col-sm-2 col-form-label">Commento</label>
-      <div class="col-sm-10"> <input type="text" id="commentoTesto" value="" name="commento" class="form-control"></div>
-    </div>
-    <div class="form-group row">
-      <label for="inputEmail3" class="col-sm-2 col-form-label">Valore</label>
-      <div class="col-sm-10"><input type="number" placeholder="" id="commentovaloreTesto" name="valore" class="form-control"></div>
-    </div>
-    <div class="form-group row">
-      <label for="inputEmail3" class="col-sm-2 col-form-label">Match</label>
-      <div class="col-sm-10"> <input type="text" id="commentodireta" name="CmtDirettaLnk" placeholder="Linkdiretta.itxx" class="form-control" > </div>
-      <a id="commentodiretaLink"  href="" target="_blank"><i class="fa fa-anchor" aria-hidden="true"></i>link  </a>
-    </div>
-    <div class="form-group row">
-      <label for="inputEmail3" class="col-sm-2 col-form-label">Segno</label>
-      <div class="col-sm-10"><input type="text"  placeholder="" id="segno" name="segno" class="form-control"></div>
-    </div>
-    <div class="form-group row">
-      <label for="inputEmail3" class="col-sm-2 col-form-label">Val squ1</label>
-      <div class="col-sm-10"><input type="text" placeholder="" id="squadra1" name="squadra1" class="form-control"></div>
-    </div>
-    <div class="form-group row">
-      <label for="inputEmail3" class="col-sm-2 col-form-label">val sq2</label>
-      <div class="col-sm-10"><input type="text" placeholder="" id="squadra2" name="squadra2" class="form-control"></div>
-    </div>
-    <button id="CancellaComment" mk="" >Elimina Nota</button>
-    <input type="button" id="btn_submit" value="Aggiorna">
-    <div id="divAlert"  class="alert alert-danger" >
-      <strong>Danger!</strong> <span id="divAlertTxt">comment xxx cancellato</span> .
-    </div>
-  </form>
-</div>
+
+
+<!-- Dialog Forti debogli -->
+        <div id="commento"  title="Tuo commento personale">
+          <form  id="FormCommenti" >
+            <input type="hidden" id="idanalisi" name="idanalisi" value="" >
+
+            <div class="form-group row">
+
+              <div class="col-sm-10">
+                <input type="hidden" class="form-control"  id="commentoid" name="id" > 
+              </div>
+
+            </div>
+            <div class="form-group row">      
+              <label for="commentoTesto" class="col-sm-2 col-form-label">Commento <i class="fas fa-pen"></i> </label>
+              <div class="col-sm-10"> 
+                <input type="text" id="commentoTesto" value="" name="commento" class="form-control">
+              </div>
+
+            </div>
+            
+            <div class="form-group row">
+              <label for="inputEmail3" class="col-sm-2 col-form-label">Valore <i class="fas fa-info-circle"></i></label>
+              <div class="col-sm-10">
+
+<!--                 <input type="number" placeholder="cod 100 buoni cod 1000 pari " id="commentovaloreTesto" name="valore" class="form-control"></div>
+ -->
+
+
+
+                 <select id="commentovaloreTesto" name="valore" class="custom-select custom-select-sm" >
+                   <option value="1000">1000 sicuro</option>
+                   <option value="-1" selected>NO Good </option>
+                   <option value="100">Da analizare</option>
+                 </select></div>
+            
+            </div>
+            <div class="form-group row">
+
+              <label for="inputEmail3" class="col-sm-2 col-form-label">Match <i class="fas fa-pen"></i> </label>
+              <div class="col-sm-10"> <input type="text" id="commentodireta" name="CmtDirettaLnk" placeholder="Linkdiretta.it" class="form-control" >         </div>
+              <a id="commentodiretaLink"  href="" target="_blank"><i class="fa fa-anchor" aria-hidden="true"></i>link  </a> 
+            </div>
+
+
+            <div class="form-group row">
+
+              <label for="inputEmail3" class="col-sm-2 col-form-label">Segno <i class="fas fa-pen"></i> </label>
+              <div class="col-sm-10"><input type="text"  placeholder="" id="segno" name="segno" class="form-control"></div>
+
+            </div>
+          
+            <button id="CancellaComment" mk="" >Elimina Nota</button> 
+
+            <input type="button" id="btn_submit" value="Aggiorna">
+            <div id="divAlert"  class="alert alert-danger" >
+              <strong>Aggiorna!</strong> <span id="divAlertTxt">comment xxx cancellato</span> .
+            </div>
+          </form>
+        </div> <!--fine commenti -->     
+
+
+
+
 <!-- Dialog Eventi -->
+
+
+
 <div id="Eventi"  title="Eventi prossimi">
   <form method="post" action="index.php?/Welcome/">
     <p>Date: yyyymmdd per il Db     <input type="text"  id="EventoData" name="days" value="" > </p>
@@ -505,7 +533,6 @@ defined('BASEPATH') OR exit('No direct script access allowed');
   <script>
     $( function() {
       $( "#tabs" ).tabs();
-
 
       $('#abilitaBottone').on( "click", function(event)  {
 

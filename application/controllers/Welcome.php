@@ -1382,178 +1382,80 @@ $ret = str_replace("xx", $m ,$AnnoGiorno);
 
 return $ret ;
 }
-/*
 
-	Roma      20:39/06/2020
-	TODO:		squadra  nome cambia alla fase iniziale il nome della squadra inserendola in maniera
-	corretta e definitiva dentro alle database scommesse. In questa maniera non bisogna 
-	ricorreggere tutte le volte ma lo si fa all'nizio ed e finta
-
-	unica accoretzza  
-
-	siccome ci sono due squadre in diretta   che si chiama Gamba Osaka  e Cerzo Osaka che 
-	in diretta   si chiamano  G-Osaka e C-Osaka , ma siccome  il trattino
-	è un campo di sepazazione non puo essere camibaot
-	
-
-	Commento php
-		quando tagli gli elementi con lo 0  esite una o piu squadre 
-		come lo Schale04  quindi la striga viene sbagliata
-
-
-		15:04  15 February 2021 (Monday)
-
-		FC POrto non lo trovi percheè campionato Portoghese che non segui !!!!
-*/
-public   function SquadraNome($sqa)
-				{
-
-
-
-
-					$chech[]= ['squadra'=>'Tottenham Hotspur Fc'	,	'nome'=> 'Tottenham']; 
-					$check[] = ['squadra'=>'Ascoli Calcio 1898 Fc'	,	'nome'=>  'Ascoli'];    
-					$check[] = ['squadra'=>'Atalanta Bc'	,	'nome'=>     'Atalanta']; 
-					$check[] = ['squadra'=>'Bologna Fc 1909'	,	'nome'=>     'Bologna'];  
-					$check[] = ['squadra'=>'Chievo Verona'	,	'nome'=>      'Chievo'];
-					$check[] = ['squadra'=>'Delfino Pescara 1936'	,	'nome'=>'Pescara'];      
-					$check[] = ['squadra'=>'Fc Inter Milano'	,	'nome'=>     'Inter'];  
-					$check[] = ['squadra'=>'Hellas Verona'	,	'nome'=>     ' Verona'];  
-					$check[] = ['squadra'=>'Ifk Goteborg'	,	'nome'=>' Göteborg'];
-					$check[] = ['squadra'=>'Ifk Norrkoping Fk'	,	'nome'=>'Norrkoping'];
-					$check[] = ['squadra'=>'Juventus Fc'	,	'nome'=>     'Juventus'];  
-					$check[] = ['squadra'=>'Manchester City Fc'	,	'nome'=>'Manchester City'];   
-					$check[] = ['squadra'=>'Manchester United'		,'nome'=> 'Manchester Utd'];     
-					$check[] = ['squadra'=>'Parma Calcio 1913'	,	'nome'=>        'Parma'];
-					$check[] = ['squadra'=>'Perugia Calcio Spa'		,'nome'=>     'Perugia'];   
-					$check[] = ['squadra'=>'Real Valladolid'	,	'nome'=> ' Valladolid'];      
-					$check[] = ['squadra'=>'Sheffield United'	,	'nome'=> ' Sheffield Utd'];
-					$check[] = ['squadra'=>'Ss Lazio'	,	'nome'=> ' Lazio']; 
-					$check[] = ['squadra'=>'Torino Fc'	,	'nome'=>     ' Torino']; 
-					$check[] = ['squadra'=>'Varbergs Bois Fc'	,	'nome'=>'Varbergs'];
-					$check[] = ['squadra'=>'Virtus Entella'		,'nome'=>        ' Entella'];    
-					$check[]= ['squadra'=>'Ac Monza'	,	'nome'=>'Monza'];
-					$check[]= ['squadra'=>'Arminia Bielefeld'	,	'nome'=>'Bielefeld'];
-					$check[]= ['squadra'=>'As Monaco Fc'	,	'nome'=>  ' Monaco'];
-					$check[]= ['squadra'=>'Athletic Bilbao'	,	'nome'=>   ' Ath. Bilbao'];  
-					$check[]= ['squadra'=>'Atletico Madrid'	,	'nome'=>' Atl. Madrid'];
-					$check[]= ['squadra'=>'Augsburg'	,	'nome'=>'Augusta'];
-					$check[]= ['squadra'=>'Bayer Leverkusen'	,	'nome'=>'Leverkusen'];
-					$check[]= ['squadra'=>'Bologna Fc'	,	'nome'=>'Bologna'];
-					$check[]= ['squadra'=>'Borussia Dortmund'	,	'nome'=>'Dortmund'];
-					$check[]= ['squadra'=>'Borussia Monchengladbach'	,	'nome'=>'Monchengladbach'];
-					$check[]= ['squadra'=>'Consadole Sapporo'	,	'nome'=>'Sapporo'];
-					$check[]= ['squadra'=>'Deportivo Alaves','nome'=>'Alaves'];
-					$check[]= ['squadra'=>'Digione Fco','nome'=>   'Dijon'];
-					$check[]= ['squadra'=>'Digione','nome'=>   'Dijon'];
-
-					$check[]= ['squadra'=>'Eintracht','nome'=>'Francoforte'];
-					$check[]= ['squadra'=>'Espanyol Barcellona','nome'=>    'Espanyol'];
-					$check[]= ['squadra'=>'Espanyol Barcellona','nome'=>'Espanyol'];
-					$check[]= ['squadra'=>'Everton FC','nome'=>'Everton'];
-					$check[]= ['squadra'=>'Falkenbergs Ff','nome'=>'Falkenbergs'];
-					$check[]= ['squadra'=>'Hertha Berlino','nome'=>'Hertha'];
-					$check[]= ['squadra'=>'Ik Sirius Fk','nome'=>'Sirius'];
-					$check[]= ['squadra'=>'Kalmar Ff','nome'=> 'Kalmar'];
-					$check[]= ['squadra'=>'Lipsia','nome'=>'RB Lipsia'];
-					$check[]= ['squadra'=>'Losc Lille','nome'=>'Lilla'];
-					$check[]= ['squadra'=>'Lr Vicenza','nome'=>'Vicenza'];
-					$check[]= ['squadra'=>'Mainz','nome'=>'Magonza'];
-					$check[]= ['squadra'=>'Malmo Ff' ,'nome'=> 'Malmo FF'];					
-					$check[]= ['squadra'=>'Sheffield United Fc','nome'=>'Sheffield Utd'];
-					$check[]= ['squadra'=>'Manchester United Fc','nome'=>'Manchester Utd'];
-					$check[]= ['squadra'=>'Nagoya Grampus','nome'=>' Nagoya'];
-					$check[]= ['squadra'=>'Ogc Nizza','nome'=>'Nizza '];
-					$check[]= ['squadra'=>'Olympique Marsiglia','nome'=>'Marsiglia'];
-					$check[]= ['squadra'=>'Orebro' ,'nome'=>   'Örebro'];
-					$check[]= ['squadra'=>'Ostersunds Fk','nome'=>'Östersunds'];
-					$check[]= ['squadra'=>'Paris Saint germain Fc','nome'=>'Paris SG'];
-
-					$check[]= ['squadra'=>'Paris Saint germain' ,'nome'=>'Paris SG'];
-
-					$check[]= ['squadra'=>'Paris Saint/germain' ,'nome'=>'Paris SG'];
-
-					$check[]= ['squadra'=>'Parma Calcio','nome'=>'Parma'];
-					$check[]= ['squadra'=>'Rc Strasbourg Alsace','nome'=>'Strasburgo'];
-					$check[]= ['squadra'=>'Real Betis','nome'=>'Betis'];
-					$check[]= ['squadra'=>'Real Valladolid','nome'=>'Valladolid'];
-					$check[]= ['squadra'=>'Reggina 1914','nome'=>'Reggina'];
-					$check[]= ['squadra'=>'Saint Etienne','nome'=>'St. Etienne '];
-					$check[]= ['squadra'=>'Schalke 04','nome'=>'Schalke'];
-					$check[]= ['squadra'=>'Sheffield United','nome'=>'Sheffield Utd'];
-					$check[]= ['squadra'=>'Spezia Calcio' ,'nome'=>'Spezia'];
-					$check[]= ['squadra'=>'Stade Rennes Fc','nome'=>'Rennes'];
-					$check[]= ['squadra'=>'Tottenham Hotspur Fc','nome'=>'Tottenham'];
-					$check[]= ['squadra'=>'Urawa Red Diamonds','nome'=>'Urawa'];
-					$check[]= ['squadra'=>'Vegalta Sendai','nome'=>'Vegalta Sendai'];
-					$check[]= ['squadra'=>'Vissel Kobe','nome'=>'Kobe'];
-					$check[]= ['squadra'=>'Werder Brema','nome'=>'Brema'];
-					$check[]= ['squadra'=>'Wolverhampton','nome'=>'Wolves'];
-
-					$check[]= ['squadra'=>'Yokohama Marinos','nome'=>'Yokohama M.'];
-					$check[]= ['squadra'=>'Everton Fc','nome'=>'Everton'];
-					$check[]= ['squadra'=>'Newcastle United Fc','nome'=>'Newcastle'];
-					$check[]= ['squadra'=>'Bayern Monaco','nome'=>'Bayern'];
-
-					$check[]= ['squadra'=>'Kashiwa Reysol','nome'=>'Kashiwa'];
-					$check[]= ['squadra'=>'Kashima Antlers','nome'=>'Kashima'];
-					$check[]= ['squadra'=>'Urawa Red Diamonds','nome'=>'Urawa'];
-					$check[]= ['squadra'=>'Shimizu Spulse','nome'=>'Shimizu'];
-					$check[]= ['squadra'=>'Shimizu S/pulse','nome'=>'Shimizu'];
-
-					$check[]= ['squadra'=>'Sanfrecce Hiroshima','nome'=>'Hiroshima'];						
-					$check[]= ['squadra'=>'Shonan Bellmare','nome'=>'Shonan'];			
-
-					$check[]= ['squadra'=>'Oita Trinita','nome'=>'Oita'];			
-					$check[]= ['squadra'=>'Gamba Osaka','nome'=>'G/Osaka']; // occhio al trattino è separatore
-					$check[]= ['squadra'=>'Cerezo Osaka','nome'=>'C/Osaka']; // occhio al trattino C-Osaka in chek
-
-					$check[]= ['squadra'=>'Yokohama','nome'=>'Yokohama FC'];
-
-					$check[]= ['squadra'=>'Lille','nome'=>'Lilla'];					
-					$check[]= ['squadra'=>'Aik','nome'=>'AIK Stockholm'];			
-					$check[]= ['squadra'=>'Eintracht Francoforte','nome'=>'Francoforte'];
-					$check[]= ['squadra'=>'Vicenza','nome'=>'L.R. Vicenza'];
-					$check[]= ['squadra'=>'West Ham United Fc','nome'=>'West Ham'];
-					$check[]= ['squadra'=>'Porto','nome'=>'FC Porto Portogallo'];
-					$check[]= ['squadra'=>'Tokushima Vortis','nome'=>'Tokushima'];
-
-
-
-
-
-
-
-
-					
-					  
-					$squad = "non trovato";			
-
-					foreach($check as $team ){
-
-					//echo $sqa  ;
-						if( strcmp( $team['squadra']  ,  $sqa )== 0)  {			
-								$squad =  $team['nome'];					
-						
-								echo "Modificato:" . $squad . "</br>";
-
-								return $squad ;
-
-						} 
-
-					}
-						
-					return $squad  ;
-
-		}
 
 public function GetFromPdfForm(){	
 
-	$this->load->model('Genius_model','genius');
-	$this->load->library('calendar');
-	$this->load->database();
+
+
+
+
+
 	
-	$data['calendar']= $this->calendar->generate();		
+	/* TODO 
+	
+	devi fare questo  this 10:26  10 April 2021 (Saturday)
+
+		1 ) verifica che non faccia parte dei nomi speciali
+		2 ) verifica che stia tra le squadre e campionati
+		3 ) registra eventuali erroe 
+	
+	
+	*/
+
+	$this->load->database();
+	$this->load->model('Genius_model','genius');	
+
+
+	$SquadraDacontrollare = NULL  ;          
+	// quelli che sono nelle squadre di team 
+	$sql = NULL ;
+	$this->load->database();
+
+
+	
+	/* Fix 11:10 10 April 2021 (Saturday)
+	
+	Gli elementi che vengono  registrati come PDF possono essere minori
+	di quelli creati con insert , basta mettere un uno elemento di spazio
+	in fondo , cmq verificare che i due conti tornano  è semplice .
+
+	
+	*/
+
+
+	
+	/* TODO 
+	
+	devi fare questo  Attenzione questa  è una vista sul database
+	NON è precisa sulle squadre che passano dalla serie B alla A 
+	perchè per farlo deve registare due eventi  fuori casa e in casa
+	Potrebbero mancare degli elemeenti momentaneametne	
+	
+	*/
+	$sql = " select squadra  as 'team' from schedine.SquadreECampionati";		   	
+	$query  =   $this->db->query($sql); 
+	$res =  $query->result_array();
+
+	if ( isset( $res)){
+		$SquadraDacontrollare  =    $res;
+	} else 
+	{
+		  $error = $this->db->error(); 
+		  die($error);
+	}
+
+	$cerca  = null;
+	foreach ($res as $key => $value) {
+
+		$cerca[]  = $value['team'];
+		# code...
+	}
+
+	// fine ricerca del team 				
+
+			
+	$checkSquadre = "Questi elementi NON sono stati trovati , corrgere Back o eliminarli  ";
 
 	$x 					=0;
 	$sq 				=NULL;
@@ -1568,12 +1470,14 @@ public function GetFromPdfForm(){
 
 echo $tipologiaCampionato ;
 
+
+
 	$DataAutomatica 	= null ;
 	if ( ! is_NULL($desc)   );
 	{
 			//	echo $desc  ;
 		// totale delle linee 
-		$strlinea   = explode("\n" , $desc);
+		   $strlinea   = explode("\n" , $desc);
 //echo (ENVIRONMENT === 'development')? 	print_r($strlinea):'';	
 
 		// values cioe la seconda riga (da non riportare) nel ciclo 
@@ -1615,7 +1519,6 @@ echo $tipologiaCampionato ;
 	$evento = str_replace("[Germania / Bundesliga]", "[Germany / Bunden]", $evento);
 
 
-
 	$squadre = explode("-", $evento );	
 	$string =$squadre[0];
 	$pattern = '/\[(\w*) \/ (\w*|\w*\s\w*|\w*\s\w*\s\w+)\] (\w*|\w*\s\w*)/i';
@@ -1627,14 +1530,38 @@ echo $tipologiaCampionato ;
 	$AVaString=NULL;
 	$BVaString=NULL;
 
-echo "A " .  $squadraA . "-	" . "B". $squadraB;
 
-		$AVaString =  	$this->SquadraNome(trim($squadraA));	// vengono appicciati
-		$BVaString =	$this->SquadraNome(trim($squadraB));
+    echo "A " .  $squadraA . "-	" . "B". $squadraB;
 
-		($AVaString == "non trovato")? $AVaString = $squadraA :  $AVaString  = $AVaString ;
-		($BVaString == "non trovato")? $BVaString = $squadraB :  $BVaString  = $BVaString ;
+	$AVaString =  	$this->SquadraNome(trim($squadraA));	// vengono appicciati
+	$BVaString =	$this->SquadraNome(trim($squadraB));
+
+
+
+	$AVaString = ($AVaString === "non trovato")? trim($squadraA) :   $AVaString ;  // prima in  caso di modifiche
+	$BVaString = ($BVaString === "non trovato")? trim( $squadraB) :   $BVaString ;	 // prima in caso  di modifiche
 		//$str= "[Spagna / LaLiga] Getafe - Barcellona"  ;
+
+
+		$Numeberkey = array_search($AVaString , $cerca    ); // $key = 2;
+		$Numberkey1 = array_search($BVaString , $cerca    ); // $key = 2;
+
+		$this->load->model("Config_model","cfg");
+
+
+
+	   	if (! $Numeberkey ) {
+	   		$checkSquadre  .="<div class='alert alert-danger' ><span class='evi'>".$AVaString."</span></div>";
+	   		$this->cfg->set_evento_Storico("errori importo " . $squadraA .">". $AVaString . ">" . $Numeberkey,0);	   		
+	   	    
+	   	}
+	   	if (! $Numberkey1 ) {
+	   		$checkSquadre  .="<div class='alert alert-danger' ><span class='evi'>".$BVaString."</span></div>";
+	   		$this->cfg->set_evento_Storico($squadraB .">". $BVaString . ">" .$Numberkey1 ,0);
+
+
+	   	}
+
 
 		$str = $evento;
 		$str=substr($str,0, strpos($str, "]")+1);
@@ -1667,6 +1594,8 @@ echo "A " .  $squadraA . "-	" . "B". $squadraB;
 		}
 	$data['pdfTableprima'] = $sq.$dataPrecedente  ;  // serve per memorizzare ulterirei  squadre in gionri diversi
 	$data['sqlresult'] = $sq . $dataPrecedente;
+
+	$data['CheckNominativi'] = $checkSquadre;
 	$this->load->view('/boot4/PdfinsertForm', $data );
 }
 }
@@ -1681,17 +1610,18 @@ public function ajax_add(){
 	$this->load->database();
 	$this->load->model('analisi_model','analisi');
 	$id = $_POST['idanalisi'];
+
 	if ( $id > 0 ){
 	// update
-	$this->analisi->update_analisi_ajax($id);
+		$this->analisi->update_analisi_ajax($id);
 
-	echo "updateajax";
+		echo "updateajax";
 
 	} else 
 	{
-	// insert 
-	$this->analisi->insert_analisi_ajax();
-		echo "insertajax";
+		// insert 
+		$this->analisi->insert_analisi_ajax();
+			echo "insertajax";
 
 	}
 
@@ -1718,6 +1648,154 @@ public function changeMoney(  $number ){
 return  $fmt->formatCurrency($number, "EUR")."\n";
 
 }
+
+/*
+
+	Roma      20:39/06/2020
+	TODO:		squadra  nome cambia alla fase iniziale il nome della squadra inserendola in maniera
+	corretta e definitiva dentro alle database scommesse. In questa maniera non bisogna 
+	ricorreggere tutte le volte ma lo si fa all'nizio ed e finta
+
+	unica accoretzza  
+
+	siccome ci sono due squadre in diretta   che si chiama Gamba Osaka  e Cerzo Osaka che 
+	in diretta   si chiamano  G-Osaka e C-Osaka , ma siccome  il trattino
+	è un campo di sepazazione non puo essere camibaot
+	
+
+	Commento php
+		quando tagli gli elementi con lo 0  esite una o piu squadre 
+		come lo Schale04  quindi la striga viene sbagliata
+
+
+		15:04  15 February 2021 (Monday)
+
+		FC POrto non lo trovi percheè campionato Portoghese che non segui !!!!
+*/
+public   function SquadraNome($sqa)
+				{
+
+					$check[] = ['squadra'=>'Ascoli Calcio 1898 Fc'	,	'nome'=>  'Ascoli'];    
+					$check[] = ['squadra'=>'Atalanta Bc'	,	'nome'=>     'Atalanta']; 
+					$check[] = ['squadra'=>'Bologna Fc 1909'	,	'nome'=>     'Bologna'];  
+					$check[] = ['squadra'=>'Chievo Verona'	,	'nome'=>      'Chievo'];
+					$check[] = ['squadra'=>'Delfino Pescara 1936'	,	'nome'=>'Pescara'];      
+					$check[] = ['squadra'=>'Fc Inter Milano'	,	'nome'=>     'Inter'];  
+					$check[] = ['squadra'=>'Hellas Verona'	,	'nome'=>     ' Verona'];  
+					$check[] = ['squadra'=>'Ifk Goteborg'	,	'nome'=>' Göteborg'];
+					$check[] = ['squadra'=>'Ifk Norrkoping Fk'	,	'nome'=>'Norrkoping'];
+					$check[] = ['squadra'=>'Juventus Fc'	,	'nome'=>     'Juventus'];  
+					$check[] = ['squadra'=>'Manchester City Fc'	,	'nome'=>'Manchester City'];   
+					$check[] = ['squadra'=>'Manchester United'		,'nome'=> 'Manchester Utd'];     
+					$check[] = ['squadra'=>'Parma Calcio 1913'	,	'nome'=>        'Parma'];
+					$check[] = ['squadra'=>'Perugia Calcio Spa'		,'nome'=>     'Perugia'];   
+					$check[] = ['squadra'=>'Real Valladolid'	,	'nome'=> ' Valladolid'];      
+					$check[] = ['squadra'=>'Sheffield United'	,	'nome'=> ' Sheffield Utd'];
+					$check[] = ['squadra'=>'Ss Lazio'	,	'nome'=> ' Lazio']; 
+					$check[] = ['squadra'=>'Torino Fc'	,	'nome'=>     ' Torino']; 
+					$check[] = ['squadra'=>'Tottenham Hotspur Fc'	,	'nome'=> 'Tottenham']; 
+					$check[] = ['squadra'=>'Varbergs Bois Fc'	,	'nome'=>'Varbergs'];
+					$check[] = ['squadra'=>'Virtus Entella'		,'nome'=>        ' Entella'];    
+					$check[]= ['squadra'=>'Ac Monza'	,	'nome'=>'Monza'];
+					$check[]= ['squadra'=>'Aik','nome'=>'AIK Stockholm'];			
+					$check[]= ['squadra'=>'Arminia Bielefeld'	,	'nome'=>'Bielefeld'];
+					$check[]= ['squadra'=>'As Monaco Fc'	,	'nome'=>  ' Monaco'];
+					$check[]= ['squadra'=>'Athletic Bilbao'	,	'nome'=>   ' Ath. Bilbao'];  
+					$check[]= ['squadra'=>'Atletico Madrid'	,	'nome'=>' Atl. Madrid'];
+					$check[]= ['squadra'=>'Augsburg'	,	'nome'=>'Augusta'];
+					$check[]= ['squadra'=>'Bayer Leverkusen'	,	'nome'=>'Leverkusen'];
+					$check[]= ['squadra'=>'Bayern Monaco','nome'=>'Bayern'];
+					$check[]= ['squadra'=>'Bologna Fc'	,	'nome'=>'Bologna'];
+					$check[]= ['squadra'=>'Borussia Dortmund'	,	'nome'=>'Dortmund'];
+					$check[]= ['squadra'=>'Borussia Monchengladbach'	,	'nome'=>'Monchengladbach'];
+					$check[]= ['squadra'=>'Cerezo Osaka','nome'=>'C/Osaka']; // occhio al trattino C-Osaka in chek
+					$check[]= ['squadra'=>'Consadole Sapporo'	,	'nome'=>'Sapporo'];
+					$check[]= ['squadra'=>'Deportivo Alaves','nome'=>'Alaves'];
+					$check[]= ['squadra'=>'Digione Fco','nome'=>   'Dijon'];
+					$check[]= ['squadra'=>'Digione','nome'=>   'Dijon'];
+					$check[]= ['squadra'=>'Eintracht Francoforte','nome'=>'Francoforte'];
+					$check[]= ['squadra'=>'Eintracht','nome'=>'Francoforte'];
+					$check[]= ['squadra'=>'Espanyol Barcellona','nome'=>    'Espanyol'];
+					$check[]= ['squadra'=>'Espanyol Barcellona','nome'=>'Espanyol'];
+					$check[]= ['squadra'=>'Everton FC','nome'=>'Everton'];
+					$check[]= ['squadra'=>'Falkenbergs Ff','nome'=>'Falkenbergs'];
+					$check[]= ['squadra'=>'Gamba Osaka','nome'=>'G/Osaka']; // occhio al trattino è separatore
+
+					$check[]= ['squadra'=>'Getafe Cf','nome'=>'Getafe']; // occhio al trattino è separatore
+					
+					$check[]= ['squadra'=>'Hertha Berlino','nome'=>'Hertha'];
+					$check[]= ['squadra'=>'Ik Sirius Fk','nome'=>'Sirius'];
+					$check[]= ['squadra'=>'Kalmar Ff','nome'=> 'Kalmar'];
+					$check[]= ['squadra'=>'Kashima Antlers','nome'=>'Kashima'];
+					$check[]= ['squadra'=>'Kashiwa Reysol','nome'=>'Kashiwa'];
+					$check[]= ['squadra'=>'Lille','nome'=>'Lilla'];					
+					$check[]= ['squadra'=>'Lipsia','nome'=>'RB Lipsia'];
+					$check[]= ['squadra'=>'Losc Lille','nome'=>'Lilla'];
+					$check[]= ['squadra'=>'Lr Vicenza','nome'=>'Vicenza'];
+					$check[]= ['squadra'=>'Mainz','nome'=>'Magonza'];
+					$check[]= ['squadra'=>'Malmo Ff' ,'nome'=> 'Malmo FF'];					
+					$check[]= ['squadra'=>'Manchester United Fc','nome'=>'Manchester Utd'];
+					$check[]= ['squadra'=>'Nagoya Grampus','nome'=>' Nagoya'];
+					$check[]= ['squadra'=>'Newcastle United Fc','nome'=>'Newcastle'];
+					$check[]= ['squadra'=>'Ogc Nizza','nome'=>'Nizza '];
+					$check[]= ['squadra'=>'Oita Trinita','nome'=>'Oita'];			
+					$check[]= ['squadra'=>'Olympique Marsiglia','nome'=>'Marsiglia'];
+					$check[]= ['squadra'=>'Orebro' ,'nome'=>   'Örebro'];
+					$check[]= ['squadra'=>'Ostersunds Fk','nome'=>'Östersunds'];
+					$check[]= ['squadra'=>'Paris Saint germain Fc','nome'=>'Paris SG'];
+					$check[]= ['squadra'=>'Paris Saint/Germain' ,'nome'=>'Paris SG'];
+					$check[]= ['squadra'=>'Paris Saint/germain' ,'nome'=>'Paris SG'];
+					$check[]= ['squadra'=>'Parma Calcio','nome'=>'Parma'];
+					$check[]= ['squadra'=>'Porto','nome'=>'FC Porto Portogallo'];
+					$check[]= ['squadra'=>'Rc Strasbourg Alsace','nome'=>'Strasburgo'];
+					$check[]= ['squadra'=>'Real Betis','nome'=>'Betis'];
+					$check[]= ['squadra'=>'Real Valladolid','nome'=>'Valladolid'];
+					$check[]= ['squadra'=>'Reggina 1914','nome'=>'Reggina'];
+					$check[]= ['squadra'=>'Saint Etienne','nome'=>'St. Etienne'];
+					$check[]= ['squadra'=>'Sanfrecce Hiroshima','nome'=>'Hiroshima'];						
+					$check[]= ['squadra'=>'Schalke 04','nome'=>'Schalke'];
+					$check[]= ['squadra'=>'Sheffield United Fc','nome'=>'Sheffield Utd'];
+					$check[]= ['squadra'=>'Sheffield United','nome'=>'Sheffield Utd'];
+					$check[]= ['squadra'=>'Shimizu S/pulse','nome'=>'Shimizu'];
+					$check[]= ['squadra'=>'Shimizu Spulse','nome'=>'Shimizu'];
+					$check[]= ['squadra'=>'Shonan Bellmare','nome'=>'Shonan'];			
+					$check[]= ['squadra'=>'Spezia Calcio' ,'nome'=>'Spezia'];
+					$check[]= ['squadra'=>'Stade Rennes Fc','nome'=>'Rennes'];
+					$check[]= ['squadra'=>'Tokushima Vortis','nome'=>'Tokushima'];
+					$check[]= ['squadra'=>'Tottenham Hotspur Fc','nome'=>'Tottenham'];
+					$check[]= ['squadra'=>'Urawa Red Diamonds','nome'=>'Urawa'];
+					$check[]= ['squadra'=>'Urawa Red Diamonds','nome'=>'Urawa'];
+					$check[]= ['squadra'=>'Vegalta Sendai','nome'=>'Vegalta Sendai'];
+					$check[]= ['squadra'=>'Vicenza','nome'=>'L.R. Vicenza'];
+					$check[]= ['squadra'=>'Vissel Kobe','nome'=>'Kobe'];
+					$check[]= ['squadra'=>'Werder Brema','nome'=>'Brema'];
+					$check[]= ['squadra'=>'West Ham United Fc','nome'=>'West Ham'];
+					$check[]= ['squadra'=>'Wolverhampton','nome'=>'Wolves'];
+					$check[]= ['squadra'=>'Yokohama Marinos','nome'=>'Yokohama M.'];
+					$check[]= ['squadra'=>'Yokohama','nome'=>'Yokohama FC'];
+
+
+					
+					  
+					$squad = "non trovato";			
+
+					foreach($check as $team ){
+
+					//echo $sqa  ;
+						if( strcmp( $team['squadra']  ,  $sqa )== 0)  {			
+								$squad =  $team['nome'];					
+						
+								echo "Modificato:" . $squad . "</br>";
+
+								return $squad ;
+
+						} 
+
+					}
+						
+					return $squad  ;
+
+		}
 /*
 
 	Roma  09/06/20

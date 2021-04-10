@@ -131,6 +131,9 @@ public function insert_analisi_ajax( ) {
 	$this->squadra2  		= $val[0]['SquadraFuori'];
   	$this->data     		= date('Y-m-d H:i:s') ; // ."".date('H:i:s');	
 
+  //	$this->cambiaIconaFaw( $this->calcolo , $id  );
+
+
   	$this->delete_ajax($this->note); // prima di inserire controllare che non ci sia
 
 	$this->db->insert('analisi', $this);
@@ -156,6 +159,49 @@ public function insert_Risutalti_ajax( $sq1 ,$sq2 , $id ) {
 }
 
 
+
+
+public function  cambiaIconaFaw($valore = 0 , $id  ){
+
+$a ="";
+switch ($valore ) {
+		case "0":
+		# code...
+		$a = 	" <i class='fas fa-bookmark'>0</i>   " ;
+
+		break;
+
+		case "10":
+		# code...
+		$a = 	" <i class='fas fa-bookmark'>10</i>   " ;
+
+		break;
+
+		case "100":
+
+		$a = 	" <i class='fas fa-bookmark'>100</i>   " ;
+		break;
+
+
+		case "1000":
+		# code...
+		$a = 	" <i class='fas fa-bookmark'>1000</i>   " ;
+
+		break;
+	
+	default:
+		$a = 	" <i class='fas fa-bookmark'>null</i>   " ;
+		break;
+}
+
+	$a = htmlentities($a);
+
+$query = $this->db->query(" update   Genius  set icon = '{$a}'   where evento = '{$id}' " );	
+
+
+
+}
+
 /*
 
 	Roma      25 June 2020 (Thursday) 19:19
@@ -177,6 +223,8 @@ public function update_analisi_ajax( $id ) {
 	$query = $this->db->query("select `pronostici`.`SquadraHome`  ,  `pronostici`.`SquadraFuori`  from pronostici where note = {$id}" );	
 	$val =    $query->result_array();
 
+	// <i class="fas fa-bookmark"></i>  nuova icone bookmark
+
 
 //   $this->idanalisi,  = $_POST[''];
 	$this->calcolo  	= $_POST['valore'];
@@ -190,6 +238,8 @@ public function update_analisi_ajax( $id ) {
 
 	$this->db->update('analisi', $this, array('idanalisi' => $id));
 
+//	$this->cambiaIconaFaw( $this->calcolo , $id  );
+
 
 }
 
@@ -201,6 +251,9 @@ public function update_entry( $index)
 //       $this->id = $_POST['id']
 	$this->date     = time();
 	$this->db->update('analisi', $this, array('id' => $index));
+
+
+
 }
 
 

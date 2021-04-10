@@ -201,6 +201,9 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 <div id="datepicker"></div>
 
+<?php  echo $CheckNominativi ;  ?>
+
+
 <main role="main">     
 	
 			<h1>Inserimento dati dal Pdf </h1>
@@ -281,7 +284,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 			</div>
 
 
-
+      
 
 		</body>
 

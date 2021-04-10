@@ -609,7 +609,7 @@ if ($test){
 
 					 /* continua e squadre con tanti pareggi  */
 	if ( $this->segnox < 3 ) { 	$ret[]= array(  "segno"=>$this->segnox,	 "scelta" => "xfactor"  ); }
-						//sort($ret); // lascia la doppia sort 
+						sort($ret); // lascia la doppia sort 
 						arsort($ret);
 					//	echo"<br>";
 					//    echo $this->sqA_nomeSquadra;

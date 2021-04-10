@@ -345,19 +345,19 @@ Pagina creata il <?php  echo date("d/M/Y  G-i-s") ;  ?>
 Data <input  type=text  name="dataEvento" value="2020-10-14">
 
 
-<span id="draggable1" mk="[Austria / Bundesliga]">  [Austria / Bundesliga]</span>
+<span id="draggable1" mk="[Austria / Bundesliga]"> [Austria / Bundesliga]</span>
 <span id="draggable2" mk="[Francia / Ligue 1]">  [Francia / Ligue 1]</span>
 <span id="draggable4" mk="[Germany / Bunden]">  [Germania / Bundesliga]</span>
-<span id="draggable5" mk="[Inghilterra / Premier League ]">  [Inghilterra / Premier League]</span>
+<span id="draggable5" mk="[Inghilterra / Premier League]"> [Inghilterra / Premier League]</span>
 <span id="draggable6" mk="[Italy / Serie A]">[Italy / Serie A]</span>
-<span id="draggable7" mk="[Italy / Serie B]">  [Italy / Serie B]</span>
+<span id="draggable7" mk="[Italy / Serie B]">[Italy / Serie B]</span>
 <span id="draggable8" mk="[Japan / J1]">  [Japan / J1]</span>
 <span id="draggable9" mk="[Spagna / Liga]">  [Spagna / Liga]</span>
 <span id="draggable11" mk="[Svezia / AllSveskan]"> [AllSveskan]</span>
 
-<input type="text" class="btn btn-info" name="" id="query" maxlength="25">query  </input>
+<input type="text" class="btn btn-info" name="" id="query" maxlength="25"> </input>
 
-<a id="QueryCreata" href="" > query : 20</a> 
+<a id="QueryCreata" href="" > Lancia Query</a> 
 
   </div> <!-- /container -->
 
@@ -454,7 +454,7 @@ Data <input  type=text  name="dataEvento" value="2020-10-14">
         
         <?php echo $Scommesse; ?>   
 
-        <!-- Dialog Forti debogli -->
+  <!-- Dialog Forti debogli -->
         <div id="commento"  title="Tuo commento personale">
           <form  id="FormCommenti" >
             <input type="hidden" id="idanalisi" name="idanalisi" value="" >
@@ -468,7 +468,9 @@ Data <input  type=text  name="dataEvento" value="2020-10-14">
             </div>
             <div class="form-group row">      
               <label for="commentoTesto" class="col-sm-2 col-form-label">Commento <i class="fas fa-pen"></i> </label>
-              <div class="col-sm-10"> <input type="text" id="commentoTesto" value="" name="commento" class="form-control"></div>
+              <div class="col-sm-10"> 
+                <input type="text" id="commentoTesto" value="" name="commento" class="form-control">
+              </div>
 
             </div>
             
@@ -476,15 +478,12 @@ Data <input  type=text  name="dataEvento" value="2020-10-14">
               <label for="inputEmail3" class="col-sm-2 col-form-label">Valore <i class="fas fa-info-circle"></i></label>
               <div class="col-sm-10">
 
-<!--                 <input type="number" placeholder="cod 100 buoni cod 1000 pari " id="commentovaloreTesto" name="valore" class="form-control"></div>
- -->
-
 
 
                  <select id="commentovaloreTesto" name="valore" class="custom-select custom-select-sm" >
-                   <option value="1000">1000 sicuro</option>
-                   <option value="-1" selected>NO Good </option>
-                   <option value="100">Da analizare</option>
+                   <option value="1000">Molto probabile</option>
+                   <option value="-1" selected>Sscartare </option>
+                   <option value="100">poco probabile</option>
                  </select></div>
             
             </div>
@@ -510,8 +509,7 @@ Data <input  type=text  name="dataEvento" value="2020-10-14">
               <strong>Aggiorna!</strong> <span id="divAlertTxt">comment xxx cancellato</span> .
             </div>
           </form>
-        </div> <!--fine commenti -->
-      
+        </div> <!--fine commenti -->     
 
 
         <input type="text"   id="UltimiScontri1">
@@ -634,11 +632,6 @@ Data <input  type=text  name="dataEvento" value="2020-10-14">
       $( "#draggable10" ).draggable({revert:"valid"});// specifica cosa deve essere draggabile
       $( "#draggable11" ).draggable({revert:"valid"});// specifica cosa deve essere draggabile
 
-
-
-
-
-
       function DropQuery( event, ui ) {
         var draggable = ui.draggable;
         console.log( 'The square with ID "' + draggable.attr('mk') + '" was dropped onto me!' );
@@ -686,19 +679,19 @@ Data <input  type=text  name="dataEvento" value="2020-10-14">
 
          if ( ( result % 2) > 1  ){
            console.log("No Goal");
-           dimmi = "NO Goal ";
+           dimmi = "NO Goal / Dispari";
 
          } else 
 
           {
 
             console.log("Goal");
-            dimmi = "Goal ";
+            dimmi = "Goal / Pari";
           }
         
-          $("#consigliami").html("");
+          $("#UltimiScontri1").html("");
 
-          $("#consigliami").val(dimmi);
+          $("#UltimiScontri1").val(dimmi);
        // console.log(result );   
 
     });
