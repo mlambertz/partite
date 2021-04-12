@@ -1,6 +1,16 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 class Neurone extends CI_Controller {
+
+
+
+	
+	/* TODO 
+	
+	devi fare questo  io lo cancellerei   senza problemi14:22   14:22  14:22 10 April 2021 (Saturday)
+	
+	
+	*/
 	
 	public function index()
 	{

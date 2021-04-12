@@ -93,8 +93,8 @@ foreach ($query as  $value) {
 
 	$ShortEvento = str_replace("[Francia / Ligue 1]", "[L1] ", $ShortEvento);
 	$ShortEvento = str_replace("[Inghilterra / Premier League]", "[PL] ", $ShortEvento);
-	$ShortEvento = str_replace("[Italia / Serie A]", "[SA] ", $ShortEvento);
-	$ShortEvento = str_replace("[Italia / Serie B]", "[SB] ", $ShortEvento);
+	$ShortEvento = str_replace("[Italy / Serie A]", "[SA] ", $ShortEvento);
+	$ShortEvento = str_replace("[Italy / Serie B]", "[SB] ", $ShortEvento);
 	$ShortEvento = str_replace("[Spagna / Liga]", "[Liga]", $ShortEvento);
 	$ShortEvento = str_replace("[Svezia / AllSveskan]", "[AllSveskan]", $ShortEvento);
 	$ShortEvento = str_replace("[Germany / Bunden]", "[Bunden] ", $ShortEvento);
@@ -110,15 +110,16 @@ foreach ($query as  $value) {
 			$squadraA = preg_replace($pattern, $replacement, $string);
 			 
 
-	if ( strlen($squadraA)>25  ) {
+if ( strlen($squadraA)>25  ) {
 
-			echo "preg match da rifare attivazione nel caso ci siano dei return nel database (caratteri errati nel database)";
+	echo "preg match da rifare attivazione nel caso ci siano dei return nel database (caratteri errati nel database)";
+	echo $squadraA ."<br>";
 
-			echo $squadraA ."<br>";
-			die("caratteri spuri nel database");
-		}
+	die("caratteri spuri nel database");
+		
+	}
+	
 	$squadraB = trim($squadre[1]);
-
 	$AValobj =  	$this->AggiornaSquadra($squadraA);	
 	$BValobj =		$this->AggiornaSquadra($squadraB);		
 
@@ -135,7 +136,9 @@ foreach ($query as  $value) {
 
 		foreach ( $SquadraPower as $nome) {	
 
-			if(  trim($nome->sq_nome) === trim($squadraA)) {
+	
+			// Se non viene machata fra li squadre di Giornate
+	if(  trim($nome->sq_nome) === trim($squadraA)) {
 				$squadraAValo = "<img width=30 height=30 src='".$nome->pic. "'></img><b>".$squadraAValo."</b> ";
 				$AValobj->Potenza = $nome->sq_forza;
 			} 
@@ -436,9 +439,9 @@ public  function logica(){
 	/*
 	
 		Roma      03 April 2021 (Saturday)
-		TODO:		
-		this
-		la Squadra fa parte di un gruppo di squadre che si chiama TOP Team  che vengono dati in automatico???? 100 punti
+		TODO:		TOPTEAM
+		la Squadra fa
+		 parte di un gruppo di squadre che si chiama TOP Team  che vengono dati in automatico???? 100 punti
 		in base i punti positivi che hanno ottenuto nella topteam. 
 
 		update set valore =100   inner join 
@@ -660,7 +663,7 @@ private function converti($st){
 		break;	
 
 		case "PWinAAABBB":
-		$StrValore = "<span class='eviAi'>Auto A3/B3 Ov25</span>";
+		$StrValore = "<span class='eviAi'>A3/B3 Ov25</span>";
 		break;	
 		
 	

@@ -1550,7 +1550,7 @@ echo $tipologiaCampionato ;
 
 
 
-	   	if (! $Numeberkey ) {
+	 if (! $Numeberkey ) {
 	   		$checkSquadre  .="<div class='alert alert-danger' ><span class='evi'>".$AVaString."</span></div>";
 	   		$this->cfg->set_evento_Storico("errori importo " . $squadraA .">". $AVaString . ">" . $Numeberkey,0);	   		
 	   	    
@@ -1681,7 +1681,7 @@ public   function SquadraNome($sqa)
 					$check[] = ['squadra'=>'Chievo Verona'	,	'nome'=>      'Chievo'];
 					$check[] = ['squadra'=>'Delfino Pescara 1936'	,	'nome'=>'Pescara'];      
 					$check[] = ['squadra'=>'Fc Inter Milano'	,	'nome'=>     'Inter'];  
-					$check[] = ['squadra'=>'Hellas Verona'	,	'nome'=>     ' Verona'];  
+					$check[] = ['squadra'=>'Hellas Verona'	,	'nome'=>     'Verona'];  
 					$check[] = ['squadra'=>'Ifk Goteborg'	,	'nome'=>' Göteborg'];
 					$check[] = ['squadra'=>'Ifk Norrkoping Fk'	,	'nome'=>'Norrkoping'];
 					$check[] = ['squadra'=>'Juventus Fc'	,	'nome'=>     'Juventus'];  
@@ -1689,19 +1689,19 @@ public   function SquadraNome($sqa)
 					$check[] = ['squadra'=>'Manchester United'		,'nome'=> 'Manchester Utd'];     
 					$check[] = ['squadra'=>'Parma Calcio 1913'	,	'nome'=>        'Parma'];
 					$check[] = ['squadra'=>'Perugia Calcio Spa'		,'nome'=>     'Perugia'];   
-					$check[] = ['squadra'=>'Real Valladolid'	,	'nome'=> ' Valladolid'];      
-					$check[] = ['squadra'=>'Sheffield United'	,	'nome'=> ' Sheffield Utd'];
+					$check[] = ['squadra'=>'Real Valladolid'	,	'nome'=> 'Valladolid'];      
+					$check[] = ['squadra'=>'Sheffield United'	,	'nome'=> 'Sheffield Utd'];
 					$check[] = ['squadra'=>'Ss Lazio'	,	'nome'=> ' Lazio']; 
 					$check[] = ['squadra'=>'Torino Fc'	,	'nome'=>     ' Torino']; 
 					$check[] = ['squadra'=>'Tottenham Hotspur Fc'	,	'nome'=> 'Tottenham']; 
 					$check[] = ['squadra'=>'Varbergs Bois Fc'	,	'nome'=>'Varbergs'];
-					$check[] = ['squadra'=>'Virtus Entella'		,'nome'=>        ' Entella'];    
+					$check[] = ['squadra'=>'Virtus Entella'		,'nome'=>        'Entella'];    
 					$check[]= ['squadra'=>'Ac Monza'	,	'nome'=>'Monza'];
 					$check[]= ['squadra'=>'Aik','nome'=>'AIK Stockholm'];			
 					$check[]= ['squadra'=>'Arminia Bielefeld'	,	'nome'=>'Bielefeld'];
 					$check[]= ['squadra'=>'As Monaco Fc'	,	'nome'=>  ' Monaco'];
 					$check[]= ['squadra'=>'Athletic Bilbao'	,	'nome'=>   ' Ath. Bilbao'];  
-					$check[]= ['squadra'=>'Atletico Madrid'	,	'nome'=>' Atl. Madrid'];
+					$check[]= ['squadra'=>'Atletico Madrid'	,	'nome'=>'Atl. Madrid'];
 					$check[]= ['squadra'=>'Augsburg'	,	'nome'=>'Augusta'];
 					$check[]= ['squadra'=>'Bayer Leverkusen'	,	'nome'=>'Leverkusen'];
 					$check[]= ['squadra'=>'Bayern Monaco','nome'=>'Bayern'];
@@ -1773,6 +1773,7 @@ public   function SquadraNome($sqa)
 					$check[]= ['squadra'=>'Wolverhampton','nome'=>'Wolves'];
 					$check[]= ['squadra'=>'Yokohama Marinos','nome'=>'Yokohama M.'];
 					$check[]= ['squadra'=>'Yokohama','nome'=>'Yokohama FC'];
+					$check[]= ['squadra'=>'FC Porto Portogallo','nome'=>'Porto'];				
 
 
 					
@@ -1782,7 +1783,7 @@ public   function SquadraNome($sqa)
 					foreach($check as $team ){
 
 					//echo $sqa  ;
-						if( strcmp( $team['squadra']  ,  $sqa )== 0)  {			
+						if( strcmp( $team['squadra']  ,  $sqa  )== 0)  {			
 								$squad =  $team['nome'];					
 						
 								echo "Modificato:" . $squad . "</br>";
@@ -1806,12 +1807,41 @@ public   function SquadraNome($sqa)
 
 	Commento php
 
+
+	'Genius'
+	'Grafico'
+	'Main'
+	'Matrice'
+	'Partite Paregiate'
+	'PowerSquadra'
+	'RisDiretta'
+	'Risutalti'
+	'Scommesse'
+	'ScommessebAK2'
+	'Scommessebak'
+	'SerieA'
+	'SquadreECampionati'
+	'Storico'
+	'TopOver25'
+	'TopTeam'
+	'Tornei'
+	'analisi'
+	'commenti'
+	'config'
+	'conversione'
+	'giocatori'
+	'good'
+	'pronostici'
+	'squadre'
+	'squadreOption'
+
+
 */
 public	function saveDatabase()
 			{
 
 				$prefs = array(
-        'tables'        => array('Genius','analisi','commenti','config','conversione','PowerSquadra','pronostici','RisDiretta','Risutalti','Scommesse','squadre','Storico'),   // Array of tables to backup.
+        'tables'        => array('Grafico','Main','Matrice','Genius','analisi','commenti','config','conversione','PowerSquadra','pronostici','RisDiretta','Risutalti','Scommesse','squadre','Storico'),   // Array of tables to backup.
         'ignore'        => array(),                     // List of tables to omit from the backup
         'format'        => 'txt',                       // gzip, zip, txt
         'filename'      => 'bkp_SchedineDb.sql',              // File name - NEEDED ONLY WITH ZIP FILES

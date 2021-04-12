@@ -11,9 +11,7 @@ class Grafico extends CI_Controller {
 /*
 
 	Roma      22 February 2021 (Monday)/06/2020
-	TODO:		this
-
-	questo  è un esempio di highchart con un file 
+	TODO:		questo  è un esempio di highchart con un file 
 	in formvato csv  virgolamobile  e i dati possono essere scritti
 	sul file e poiproposti ad highchrat
 

@@ -342,10 +342,8 @@ Pagina creata il <?php  echo date("d/M/Y  G-i-s") ;  ?>
 
    
 <br>
-Data <input  type=text  name="dataEvento" value="2020-10-14">
 
 
-<span id="draggable1" mk="[Austria / Bundesliga]"> [Austria / Bundesliga]</span>
 <span id="draggable2" mk="[Francia / Ligue 1]">  [Francia / Ligue 1]</span>
 <span id="draggable4" mk="[Germany / Bunden]">  [Germania / Bundesliga]</span>
 <span id="draggable5" mk="[Inghilterra / Premier League]"> [Inghilterra / Premier League]</span>

@@ -696,9 +696,10 @@ foreach ($ar as $key => $value) {
 	# code...
 }
 
+
 	
 
-$key = array_search('Lecce', $cerca   ); // $key = 2;
+$key = array_search('Atl. Madrid', $cerca   ); // $key = 2;
 //$key = array_search('Levante', $ar);   // $key = 1;
 
 var_export( $key );
@@ -708,11 +709,3 @@ if (!$key ) {
 	echo "mikkkkk" ;
 }
 
-$mio = "Roma";
-$nio = "Roma";
-
-	
-	if ( strcmp($mio, $nio) ){
-
-		echo "sis";
-	}
