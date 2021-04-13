@@ -11,6 +11,57 @@ const DATA_ANALISI_PARTITE = '2020-09-01';  // variabile settaggio campionato
 
 
 
+
+
+public function matchPromettenti(){
+
+	$ret = NULL  ;          
+	$sql = NULL ;
+
+	$this->load->database();
+
+$sql  ="DROP TABLE IF EXISTS mk " ;
+
+  $this->db->query($sql); 
+
+
+$sql = "CREATE TEMPORARY TABLE  mk as select * from TopTeam as t   inner  join  pronostici as p on t.Squadra = p.SquadraHome where  p.data >= curdate()  and t.last5 > 8 
+union
+select * from TopTeam as t   inner  join  pronostici as p on t.Squadra = p.SquadraFuori where  p.data >= curdate()  and t.last5 > 8 ; ";
+
+$this->db->query($sql); 
+
+$sql = "select Squadra, Campionato, Last5 , Last10, mk.evento  , data ,time, SquadraHome ,SquadraFuori , concat('<span class=\'edit\'   mk=',  note,'></span> &nbsp;')   ,            
+concat('<evento mk=id=', idnew_table ,'&seg=1>',segno1,'</evento>' ) , 
+concat('<evento mk=id=', idnew_table ,'&seg=x>',segnox,'</evento>' ) , 
+concat('<evento mk=id=', idnew_table ,'&seg=2>',segno2,'</evento>' ),
+concat('<evento mk=id=',idnew_table ,'&seg=segnoGG>',segnoGG,'</evento>' ) , 
+concat('<evento mk=id=',idnew_table ,'&seg=segnoNoGol>',segnoNoGol,'</evento>' ) , 
+concat('<evento mk=id=',idnew_table ,'&seg=over25>',segnoUO2,'</evento>' ) , 
+concat('<evento mk=id=',idnew_table ,'&seg=under25>',segnoUnder25,'</evento>' ) , 
+concat('<evento mk=id=',idnew_table ,'&seg=dc1x>',dc1x,'</evento>' ) , 
+concat('<evento mk=id=',idnew_table ,'&seg=dc2x>',dc2x,'</evento>' ) , 
+concat('<evento mk=id=',idnew_table ,'&seg=dc12>',dc12,'</evento>' ) ,Genius.icon  from mk 
+left JOIN
+schedine.Genius ON mk.note = Genius.evento
+  order by data asc ;" ;
+
+$risultatoObj  =   $this->db->query($sql); // $data included 3 param and binding & query to db
+
+if ( isset($risultatoObj) ){
+		$ret  =  $risultatoObj->result_array(); 
+
+
+	}
+
+return $ret ;
+
+}
+
+
+
+
+
 /* TODO 
 
 funzione per la visualizzazione degli scontri che sono 

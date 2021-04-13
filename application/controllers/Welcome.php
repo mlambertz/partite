@@ -203,66 +203,65 @@ class Welcome extends CI_Controller {
 	 $data['MassiMoVantaggio'] =  $this->table->generate($MaxAdvange[0]);	
 	 $data['MassiMoVantaggioTesto']= "Sono le migliori 4 piu alte top (4) giocate della giornata: ". $MaxAdvange[1] ;
 	// squadre forti
-	 $c4 =  array('note4', ' evento ',' Data evento ' ,'cod Stanley ',  '1','X','2' , 'GG','NoGol',  'Over25','Under25', 'DC1X','DC2X', 'DC12' , 'Scelta'	);
+	 $c4 =  array('note', ' evento ',' Data evento ' ,'cod Stanley ',  '1','X','2' , 'GG','NoGol',  'Over25','Under25', 'DC1X','DC2X', 'DC12' , 'Scelta'	);
 	
 	 $StrongTeam =	$this->genius->StrongTeam('TopTeam');	
 	 $this->table->set_heading($c4 );
 	 
 	 $data['SqudreForti'] =  $this->table->generate($StrongTeam[0]);	
-	 $data['SqudreFortiTesto']= "Sono le squadre piu forti, elementi trovati: ". $StrongTeam[1] ;
-
-	 
+	 $data['SqudreFortiTesto']= "Sono le squadre piu forti, elementi trovati: ". $StrongTeam[1] ;	 
 	 $StrongTeam =	$this->genius->StrongTeam('TopOver25');	
+	
 	 $this->table->set_heading($c4 );
 	 
 	 $data['SquadreOver25'] =  $this->table->generate($StrongTeam[0]);	
 	 $data['SquadreOver25Numero']= "num: ". $StrongTeam[1] ;
 
-	  
-	 $weakTeam =	$this->genius->WeakTeam();	
-	 $this->table->set_heading($c4);
+	  $c4 =  array('Squadra TT ', ' Campionato ',' L5 ' ,'L10 ',  'Match','Data','Ore',' Home' , 'Out', 	'Edit','1','X','2' , 'GG','NoGol',  'Over25','Under25', 'DC1X','DC2X', 'DC12' , 'Scelta');
+	  $this->table->set_heading($c4 );
+
+	 $weakTeam =	$this->genius->matchPromettenti();	
 	 $data['SquadreDeboli'] =  $this->table->generate($weakTeam);	
-	 $data['SquadreDeboliTesto']= "Sono le squadre piu deboli dei campionati: " ;
+	 $data['SquadreDeboliTesto']= "Sono le squadre piu forte  dei campionati: " ;
 	 $this->load->model('Squadre_model','squadre');
 	 $data['SelectVincente']=	 $this->squadre->select_squadre('TopPlayer');
 	 $data['SelectPerdente']  =  $this->squadre->select_squadre('perdente');
 	 
-	 /*
-			best segno 1  quelle che hanno segno 1 basso 
-	 */
-			/* Dal model ottento le scquadre scelte */
-			$squadre_scelte = $this->genius->bestSegno1();
-			$c10 =  array('Edit','date evento', 'evento',' 1 ' ,' X ',  ' 2 ','Scelta'	);
-			$this->table->set_heading($c10 );
-			$data['BestSegno1'] =  $this->table->generate($squadre_scelte);
-			
-	 // Mi sparo le informazini delle squadri vincenti / perdenti detnro una dialog nascosta
-	 // la classe squadra l avevo gia definita prima  		
-			
-			$data['squadreForti'] =  $this->DialogSquadreDeboli();
-			$data['squadregol'] = 	$this->filterGol();
-			$data['squadreNogol'] = $this->filterNOGol();
-			$data['VinciteGG'] = $this->VinciteGG();
+/*
+	best segno 1  quelle che hanno segno 1 basso 
+*/
+	/* Dal model ottento le scquadre scelte */
+	$squadre_scelte = $this->genius->bestSegno1();
+	$c10 =  array('Edit','date evento', 'evento',' 1 ' ,' X ',  ' 2 ','Scelta'	);
+	$this->table->set_heading($c10 );
+	$data['BestSegno1'] =  $this->table->generate($squadre_scelte);
+	
+// Mi sparo le informazini delle squadri vincenti / perdenti detnro una dialog nascosta
+// la classe squadra l avevo gia definita prima  		
+	
+	$data['squadreForti'] =  $this->DialogSquadreDeboli();
+	$data['squadregol'] = 	$this->filterGol();
+	$data['squadreNogol'] = $this->filterNOGol();
+	$data['VinciteGG'] = $this->VinciteGG();
+	
+	
+	/***/
+	$Eventi = null ;
+	$c11 =  array('Descrizione', ' evento ',' Data evento ' ,'cod Stanley ',  'segno1','segnox','segno2' , 'segnoGG','NoGol', 'Under25', 'Over25', '1x','2x', '12' , 'Scelta'	);
+	$this->load->model('Genius_model','genius');	
+	
+	$Eventi =	$this->genius->superVittoria(1.75);	
+	$this->table->set_heading($c11 );
+	$data['superVittoria'] =  $this->table->generate($Eventi);
+	$data['superVittoriaTesto'] = " numeri: " . count($Eventi)	;
+	
+	$data['totelementi'] =  $this->db->count_all('pronostici');
+	$data['Scommessetesto'] ="scommesse ..........modificate";
+    $this->load->model('Config_model','cfg');
+	 $data['tot_futuri'] = $this->cfg->get_config_value('eventi_futuri');
 
-			
-			
-			/***/
-			$Eventi = null ;
-			$c11 =  array('Descrizione', ' evento ',' Data evento ' ,'cod Stanley ',  'segno1','segnox','segno2' , 'segnoGG','NoGol', 'Under25', 'Over25', '1x','2x', '12' , 'Scelta'	);
-			$this->load->model('Genius_model','genius');	
-			
-			$Eventi =	$this->genius->superVittoria(1.75);	
-			$this->table->set_heading($c11 );
-			$data['superVittoria'] =  $this->table->generate($Eventi);
-			$data['superVittoriaTesto'] = " numeri: " . count($Eventi)	;
-			
-			$data['totelementi'] =  $this->db->count_all('pronostici');
-			$data['Scommessetesto'] ="scommesse ..........modificate";
-		    $this->load->model('Config_model','cfg');
-			 $data['tot_futuri'] = $this->cfg->get_config_value('eventi_futuri');
-
-			//$this->load->view('welcome_message' ,  $data  );
-			$this->load->view('/boot4/welcomeView' ,  $data  );
+	//$this->load->view('welcome_message' ,  $data  );
+	$this->load->view('/boot4/welcomeView' ,  $data  );
 
 		}
 

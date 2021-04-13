@@ -213,10 +213,12 @@ defined('BASEPATH') OR exit('No direct script access allowed');
   <a class="btn btn-primary" href="index.php?/welcome/?filtraData=ieri">Eventi di ieri</a>/
   <div class="col-auto">
     <div class="form-check mb-2">
+      <div class="alert alert-info" > 
       <input class="form-check-input" type="checkbox" id="autoSizingCheck">
       <label class="form-check-label" for="autoSizingCheck">
         Abilita la modifica dei dati.
       </label>
+      </div>
     </div>
     <span>
       <miki>Ogni giorno vengono giocate decine e centinaia di partite, concentrati sull'oggi, ma domani ce ne sono anche di  pi&uacuto  , non giocare dopo che sei stanco perchè non riesci a valutare corretamente le partite
@@ -225,7 +227,9 @@ defined('BASEPATH') OR exit('No direct script access allowed');
       </miki>
     </span>
     <br>
-    <h6  > <font color="red">Squadre che hai scelto :</font> <button class="btn btn-info" id="abilitaBottone">abilita</button> </h6>
+    <h6  > <font color="red">Squadre che hai scelto :</font></h6>
+
+    <button class="btn btn-info" id="abilitaBottone">abilita</button>
     <?php echo $SquadreScelte; ?>
 
   </div>
@@ -273,14 +277,14 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 <br>
 <div id="tabs">
   <ul>
-    <li><a href="#tabs-1">Punti per 5 </a></li>
+    <li><a href="#tabs-1"><i class="fas fa-coins"></i>Punti per 5 </a></li>
     <li><a href="#tabs-2"><i class="fa fa-heart " aria-hidden="true"></i> &nbsp;SuperVittoria</a></li>
-    <li><a href="#tabs-3">Quote 1.75</a></li>
-    <li><a href="#tabs-5">Squadre Top Over 2.5</a></li>
-    <li><a href="#tabs-6">Squadre Forti</a></li>
-    <li><a href="#tabs-7">Squadre Deboli </a></li>
-    <li><a href="#tabs-8">Squadre Gol</a></li>
-    <li><a href="#tabs-9">Squadre Minority</a></li>
+    <li><a href="#tabs-3"><i class="fas fa-bullhorn"></i>&nbsp;Quote 1.75</a></li>
+    <li><a href="#tabs-5"><i class="far fa-hand-point-up"></i>&nbsp;Squadre Top Over 2.5</a></li>
+    <li><a href="#tabs-6"><i class="fas fa-hand-holding-heart"></i>&nbsp;Squadre Forti</a></li>
+    <li><a href="#tabs-7"><i class="fas fa-award"></i>&nbsp;Squadre Top Team </a></li>
+    <li><a href="#tabs-8"><i class="fas fa-filter"></i>&nbsp;Squadre Gol</a></li>
+    <li><a href="#tabs-9"><i class="fab fa-pied-piper-square"></i>&nbsp;Squadre Minority</a></li>
   </ul>
 
 

@@ -635,20 +635,10 @@ Pagina creata il <?php  echo date("d/M/Y  G-i-s") ;  ?>
         console.log( 'The square with ID "' + draggable.attr('mk') + '" was dropped onto me!' );
 
         var c = draggable.attr('mk');
-
         $("#query").val(c);
-
         var url ="./index.php?/scommesse/?like=" + c+ "&limit=15";
-
           $("#QueryCreata").attr("href"  ,url );
-
-
-
-
-      }
-
-
-    
+      }    
 
 
       $( "#query" ).droppable({
