@@ -198,7 +198,8 @@ defined('BASEPATH') OR exit('No direct script access allowed');
         <div class="row">
           <div class="col-md-8">
             <h2>Inserimento:  </h2>
-            <form    method="post"  action="index.php?/Welcome/GetFromPdfForm">
+
+            <form    method="post"  action="index.php?/Welcome/GetFromPdfForm">aa
               
               <p>Date: yyyymmdd per il Db     <input type="text"  id="EventoData" name="EventoData" value="" ></input>
               </p>
@@ -241,7 +242,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
       </tr>
     </thead>
   </table>
-  <select name="tipologiaCampionato"  >  
+  <select name="tipologiaCampionato" id="tipologiaCampionato" >  
 
    <option  value="[Austria / Bundesliga]">  [Austria / Bundesliga]</option>
    <option  value="[Francia / Ligue 1]">  [Francia / Ligue 1]</option>
@@ -254,14 +255,19 @@ defined('BASEPATH') OR exit('No direct script access allowed');
    <option  value="[Svezia / AllSveskan]">  [Svezia / AllSveskan]</option>
 
   </select>
-              <TEXTAREA NAME='pdftable' ROWS='20' COLS='120' WRAP='OFF'></TEXTAREA><br>
-              <TEXTAREA hidden=true NAME='pdfTableprima' ROWS='20' COLS='100' WRAP='OFF'><?php echo $pdfTableprima; ?></TEXTAREA>
+
+
+  <button class="btn btn-info"   id="ModificaCampionato"><span class="fas fa-floppy-o"></span> Modifica</button>              
+
+    <TEXTAREA NAME='pdftable' ROWS='20' COLS='120' WRAP='OFF'></TEXTAREA><br>
+    
+    <TEXTAREA  hidden=true id="pdfTableprima" NAME="pdfTableprima" ROWS='20' COLS='100' WRAP='OFF'><?php echo $pdfTableprima; ?></TEXTAREA>
               <input type='reset' class="btn btn-default">
               <button type="submit"  class="btn btn-primary" aria-hidden="true"><span  class="fa fa-floppy-o fa-1x"></span>Prepara</button>
               <br>
               
             </form>
-            <form    method="post"  action="index.php?/Welcome/SendToDb">
+          <form    method="post"  action="index.php?/Welcome/SendToDb">
               
               <TEXTAREA NAME='sql_paramPDF' ROWS='20' COLS='120' WRAP='ON'><?php echo $sqlresult; ?></TEXTAREA><br>
               
@@ -355,6 +361,39 @@ defined('BASEPATH') OR exit('No direct script access allowed');
     $( "#HistoryTeam" ).dialog( "open" );
     
     } );
+
+
+    // new 
+
+    $("#ModificaCampionato").on( "click", function(e) {
+
+     
+      //  ="staiamo qui a [ Rom ]  Shimizu S-pulse che cazzo ";
+      var k =       $("textarea[name=pdftable]").val();
+      var tipo =  $("select[name=tipologiaCampionato]").val();
+
+      var Paris = k.replace("Paris Saint-germain", "Paris Saint/Germain");
+      var shi         = Paris.replace("Shimizu S-pulse", "Shimizu S/pulse");
+
+      // var bold = k.replace(/\[(.*)\]/g,  tipo );
+      var   bold = shi.replace(/\[(.*\/.*)\]/g,  tipo );
+
+      console.info(shi );
+
+      $("textarea[name=pdftable]").val(bold);
+
+
+    });
+
+
+
+
+
+
+
+
+
+
     // tasto f1
     evidenzia();
     function evidenzia(){
