@@ -30,7 +30,8 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 
 
-	<body> 
+	<body> 					<h1>Vecchia versione </h1>
+
 
 	<div id="container">
 	 <!-- Barra di navigazione  -->
