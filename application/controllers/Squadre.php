@@ -74,7 +74,18 @@ class Squadre extends CI_Controller {
 		$data['squadreSerieJ1'] =   $this->table->generate($weakTeam[0]);
 		$data['numeroSquadreJ1'] = ":  " . $weakTeam[1];
 
+		$this->table->set_heading($c100 );
+		$weakTeam =$this->squadre->ViewOtherTeam('[Germania / Bundesliga]');	
+		$data['squadreSerieDE'] =   $this->table->generate($weakTeam[0]);
+		$data['numeroSquadreDE'] = ":  " . $weakTeam[1];
 
+
+		$this->table->set_heading($c100 );
+		$weakTeam =$this->squadre->ViewOtherTeam('[Francia / Ligue 1]');	
+		$data['squadreSerieFR'] =   $this->table->generate($weakTeam[0]);
+		$data['numeroSquadreFR'] = ":  " . $weakTeam[1];
+
+		
 
 		$this->table->set_heading($top);
 		$tb = 	$this->squadre->ViewTopTeam();
