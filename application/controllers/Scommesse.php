@@ -126,11 +126,15 @@ if ( strlen($squadraA)>25  ) {
 	$id  = $value['note'];				
 	if ( $test ){
 
-			 var_export($AValobj);
+		var_export($AValobj);
+
+		var_export($BValobj);
+
 		}
 
-			$StrValore=null;
+		$StrValore=null;
 		$StrValoreDati= null;
+
 			$squadraAValo = "G:". $AValobj->Giocate. "/V:". $AValobj->Vittorie ."/Sc:" .$AValobj->Perse."" ;
 			$squadraBValo = "G:". $BValobj->Giocate . "/V:". $BValobj->Vittorie."/Sc:" .$BValobj->Perse."" ;
 
@@ -140,15 +144,25 @@ if ( strlen($squadraA)>25  ) {
 			// Se non viene machata fra li squadre di Giornate
 	if(  trim($nome->sq_nome) === trim($squadraA)) {
 				$squadraAValo = "<img width=30 height=30 src='".$nome->pic. "'></img><b>".$squadraAValo."</b> ";
-				$AValobj->Potenza = $nome->sq_forza;
-			} 
-			if(  trim($nome->sq_nome)=== trim($squadraB) ) {
-				$squadraBValo = "<b>".$squadraBValo."</b><img width=30 height=30 src='".$nome->pic. "'></img>";
-				$BValobj->Potenza = $nome->sq_forza ;
+			//	$AValobj->Potenza = $nome->sq_forza;
+
+				if (  -50 >=$AValobj->Potenza  ){
+					// per le squadre giapponese dalla serie b senza STorico
+					$squadraAValo ="<strike>".$squadraAValo."</strike>";					
 				}
+			} 
+	
+	if(  trim($nome->sq_nome)=== trim($squadraB) ) {
+		$squadraBValo = "<b>".$squadraBValo."</b><img width=30 height=30 src='".$nome->pic. "'></img>";
+		
+		if (  -50 >=$BValobj->Potenza    ){
+			// per le squadre giapponese dalla serie b senza STorico
+			$squadraBValo ="<strike>".$squadraBValo."</strike>";		
+		}
+		}
 			}
 
-			$retAIanalisi = NULL ;			
+		$retAIanalisi = NULL ;			
 
 			if ($AValobj->Giocate > 0 && $BValobj->Giocate > 0 ){
 				$Ai = new ArtificialIntelligence();
@@ -241,7 +255,7 @@ if (!strcasecmp($squadra,"Real Betis")){	$squadra ="Betis";	}
 	$dati->StatMediaGol =0; // $sq1[0]['StatMediaGol'];
 	$dati->PuntiTotali	=0; //	$sq1[0]['PuntiTotali'];
 	$dati->Nomesquadra 	="test"; // $squadra ;
-	$dati->Potenza		=0; //	$sq1[0]['PuntiTotali'];	
+	$dati->Potenza		=0 ; //	$sq1[0]['PuntiTotali'];	
 	$dati->stat_over25  = 0;   // occhio il numero va da 1 a 10
 	$dati->stat_golgol = 0;	// occhio il numero va da 1 a 10
 	$dati->GolFatti =20;
@@ -266,6 +280,7 @@ if (!strcasecmp($squadra,"Real Betis")){	$squadra ="Betis";	}
 			$dati->stat_golgol 	= $sq1[0]['stat10gg'];	// occhio il numero va da 1 a 10
 			$dati->GolFatti 	= $sq1[0]['Gol_Fatti'];
 			$dati->GolSubiti 	= $sq1[0]['GolSubiti'];
+			$dati->Potenza  	= (int) $sq1[0]['powerSquadra'];  // occhio in select NON in instert power
 		}
 
 
