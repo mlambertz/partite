@@ -1084,9 +1084,12 @@ public function BilanciamentoRiscio($parameter=0){
 //	$newArraySh = 	shuffle($squadre_scelte);
 // var_export($newArraySh);
 	
+
+
 	
-	
-	$money  = 10 ;
+	$money  = 1 ;
+	$money1 =1 ;
+	$money2 = 1;
 	
 	$table  = "";
 	$table1  = "";
@@ -1104,9 +1107,14 @@ public function BilanciamentoRiscio($parameter=0){
 			if ($key & 1) {
 				$pari[] = $value ;
  					//$this->table->add_row($value);
+				$money = $money  * $value['quota'];
+
+
 			} else {
  					//echo $key ;
 				$dispari[] = $value; 
+				$money1 = $money1  * $value['quota'];
+
 			}
 		}
 		$table  =	$this->createTabella($pari);
@@ -1128,14 +1136,20 @@ public function BilanciamentoRiscio($parameter=0){
  					}
  					if ($c === 0 ) {
  						$pari[] = $value ;
+ 						$money = $money  * $value['quota'];
+
  						$c = 1 ;
 
  					//$this->table->add_row($value);
  					} elseif ($c ===1  ) {
  						$dispari[] = $value; 
+ 						$money1 = $money1  * $value['quota'];
+
  						$c = 2 ; 
  					} elseif ($c === 2) {
  						$altri[] = $value; 
+ 						$money2 = $money2  * $value['quota'];
+
  						$c = 0 ;
  					}
 
@@ -1158,15 +1172,18 @@ public function BilanciamentoRiscio($parameter=0){
  				# code...
  					if ($key & 1) {
  						$pari[] = $value ;
+ 						$money = $money  * $value['quota'];
+
  					//$this->table->add_row($value);
  					} else {
  						echo $key ;
+ 						$money1 = $money1  * $value['quota'];
+
  						$dispari[] = $value; 
  					}
  				}
  				$a =	$this->createTabella($pari);
 
- 				$aValue = 
  				$b = 	$this->createTabella($dispari);
  				$c = 	$this->createTabella($dispari);
  				$table = $a ;
@@ -1176,8 +1193,15 @@ public function BilanciamentoRiscio($parameter=0){
  		 	//	$a =	$this->table->generate($newArraySh);
  	//	var_dump($table);
  			$data['Rischio']   = $table   ;
+ 			$data['MoneyRischio']   =   $money    ;
+
  			$data['Rischio1']   = $table1   ;
+ 			$data['MoneyRischio1']   = $money1   ;
+
  			$data['Rischio2']   = $table2   ;
+ 			$data['MoneyRischio2']   =  $money2 ;
+
+
  			$data['RischioTesto'] = "Riordinamento per  minor rischio";
  			$this->load->view('/boot4/BilanciamentoRischioView',  $data  );
  		}
@@ -1253,6 +1277,10 @@ private function createTabella( $arr )
 		$c0 =  array('Action','Note', 'Evento ',' Data ','time' ,'scegli','Stanley ',  ' 1 ',' X ' ,' 2 ' , ' GG ',' NG ', 'UN25', 'OV25', '1X','2X', '12' , 'Scelta'	);
 		$this->table->set_heading($c0 );
 		$this->table->set_template($SquadreScelteTemplate);
+
+
+
+
 		$table  = 	$this->table->generate($arr);
 		return  $table  ;
 	}
@@ -1772,9 +1800,12 @@ public   function SquadraNome($sqa)
 					$check[]= ['squadra'=>'Wolverhampton','nome'=>'Wolves'];
 					$check[]= ['squadra'=>'Yokohama Marinos','nome'=>'Yokohama M.'];
 					$check[]= ['squadra'=>'Yokohama','nome'=>'Yokohama FC'];
-					$check[]= ['squadra'=>'FC Porto Portogallo','nome'=>'Porto'];				
+					$check[]= ['squadra'=>'FC Porto Portogallo','nome'=>'Porto'];			
 
+					$check[]= ['squadra'=>'Degerfors If','nome'=>'Degerfors'];	
+	
 
+					
 					
 					  
 					$squad = "non trovato";			

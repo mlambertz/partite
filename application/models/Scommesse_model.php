@@ -16,7 +16,7 @@ public $id ;
 
 public function obj_squadreForti() {
 
-    $sql = "SELECT squadre.squadra_nome as sq_nome , squadre.squadra_valore as sq_forza ,squadraImmagine as pic FROM schedine.squadre where squadra_valore > 10 ;";
+    $sql = "SELECT squadre.squadra_nome as sq_nome , squadraImmagine as pic FROM schedine.squadre  ;";
     $result = $this->db->query($sql); // $data included 3 param and binding & query to db
     $ret =   $result->result_object();  
 

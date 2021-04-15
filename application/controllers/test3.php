@@ -138,5 +138,8 @@
 
 		}
 
-		echo SquadraNome("Porto");
-		
+	//	echo SquadraNome("Porto");
+
+
+		$num = (double) "23" ;
+echo $num ;

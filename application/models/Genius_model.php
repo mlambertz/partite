@@ -731,7 +731,7 @@ switch ($filter) {
 	concat('<evento mk=\'id=',idnew_table ,'&seg=dc1x\'>',dc1x,'</evento>' ) , 
 	concat('<evento mk=\'id=',idnew_table ,'&seg=dc2x\'>',dc2x,'</evento>' ) , 
 	concat('<evento mk=\'id=',idnew_table ,'&seg=dc12\'>',dc12,'</evento>' ) ,
-	schedine.Genius.segno as Scelta 
+	schedine.Genius.segno as Scelta  , Genius.add as quota 
 
 	from 
 	schedine.Genius  
