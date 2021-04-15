@@ -71,16 +71,20 @@ defined('BASEPATH') OR exit('No direct script access allowed');
       <div class="collapse navbar-collapse" id="navbarsExampleDefault">
         <ul class="navbar-nav mr-auto">
           
+          
+
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="dropdown01" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="fa fa-home">Eventi</a>
+            <a class="nav-link dropdown-toggle " href="#" id="dropdown01" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="fa fa-home"></span> Eventi</a>
             <div class="dropdown-menu" aria-labelledby="dropdown01">
-              <a class="dropdown-item" href="./index.php?/welcome/?filtraData=oggi">Oggi</a>
-              <a class="dropdown-item" href="./index.php?/welcome/?filtraData=domani" >Domani</a>
-              <a class="dropdown-item" href="./index.php?/welcome/?filtraData=all" >Tutti</a>
+              <a class="dropdown-item" href="./index.php?/welcome/?filtraData=oggi"><i class="fas fa-calendar-day"></i> Oggi</a>
+              <a class="dropdown-item" href="./index.php?/welcome/?filtraData=domani" ><i class="fas fa-birthday-cake"></i> Domani</a>
+              <a class="dropdown-item" href="./index.php?/welcome/?filtraData=all" ><i class="fas fa-calendar-week"></i> Tutti/ All </a>
             </div>
           </li>
+
+
          <li class="nav-item dropdown">
-           <a class="nav-link dropdown-toggle" href="#" id="dropdown02" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Squadre</a>
+           <a class="nav-link dropdown-toggle" href="#" id="dropdown02" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fas fa-spinner"></i>Squadre</a>
            <div class="dropdown-menu" aria-labelledby="dropdown02">
 
              <a class="dropdown-item" href="https://www.asianodds.com/en">Analis Extra</a>
@@ -89,7 +93,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
              <a class="dropdown-item" href="./index.php?/Commenti">Commenti</a>
              <a class="dropdown-item" href="./index.php?/Analisi" >Analisi</a>
              <a class="dropdown-item" href="./index.php?/Squadre" >Squadre</a>
-             <a class="dropdown-item" href="./index.php?/Risultati" aria-hidden="true" > <span class="fa fa-table"></span> Risultati</a>
+             <a class="dropdown-item" href="./index.php?/Risultati" aria-hidden="true" ><i class="fas fa-spinner"></i> Risultati</a>
 
 
              <a class="dropdown-item" href="https://www.sofascore.com/it/" aria-hidden="true" target="_blank" > <span class="fa fa-table"></span> Ris. Sofascore.</a>
@@ -184,7 +188,10 @@ defined('BASEPATH') OR exit('No direct script access allowed');
       <!-- Example row of columns -->
       <div class="row">
         <div class="col-md-12">
-          <h2>Bilanciamento: 1 </h2>
+          <h2>Bilanciamento: 1 </h2>    Quota calcolata per il sistema   <?php echo $MoneyRischio; ?><br>
+
+
+
           <?php echo $RischioTesto; ?><br>
           <?php echo $Rischio; ?>
         </div>
@@ -195,7 +202,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
         <!-- Example row of columns -->
         <div class="row">
           <div class="col-md-12">
-            <h2>Bilanciamento: 2 </h2>
+            <h2>Bilanciamento: 2 </h2> Quota calcolata per il sistema <?php echo $MoneyRischio1; ?><br>
             <?php echo $RischioTesto; ?><br>
             <?php echo $Rischio1; ?>
           </div>
@@ -206,7 +213,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
           <!-- Example row of columns -->
           <div class="row">
             <div class="col-md-12">
-              <h2>Bilanciamento: 3 </h2>
+              <h2>Bilanciamento: 3 </h2>Quota calcolata per il sistema  <?php echo $MoneyRischio2; ?><br>
               <?php echo $RischioTesto; ?><br>
               <?php echo $Rischio2; ?>
             </div>

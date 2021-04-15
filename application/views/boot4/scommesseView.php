@@ -90,14 +90,13 @@ font-size: 3.5rem;
 
 
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" id="dropdown01" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="fa fa-home"></span>Eventi</a>
+          <a class="nav-link dropdown-toggle " href="#" id="dropdown01" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="fa fa-home"></span> Eventi</a>
           <div class="dropdown-menu" aria-labelledby="dropdown01">
-            <a class="dropdown-item" href="./index.php?/welcome/?filtraData=oggi">Oggi</a>
-            <a class="dropdown-item" href="./index.php?/welcome/?filtraData=domani" >Domani</a>
-            <a class="dropdown-item" href="./index.php?/welcome/?filtraData=all" >Tutti</a>
+            <a class="dropdown-item" href="./index.php?/welcome/?filtraData=oggi"><i class="fas fa-calendar-day"></i> Oggi</a>
+            <a class="dropdown-item" href="./index.php?/welcome/?filtraData=domani" ><i class="fas fa-birthday-cake"></i> Domani</a>
+            <a class="dropdown-item" href="./index.php?/welcome/?filtraData=all" ><i class="fas fa-calendar-week"></i> Tutti/ All </a>
           </div>
         </li>
-
 
         <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle" href="#" id="dropdown02" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> Squadre</a>
@@ -343,6 +342,7 @@ Pagina creata il <?php  echo date("d/M/Y  G-i-s") ;  ?>
    
 <br>
 
+<span id="draggable1" mk="&test=true"> Usa il test </span>
 
 <span id="draggable2" mk="[Francia / Ligue 1]">  [Francia / Ligue 1]</span>
 <span id="draggable4" mk="[Germany / Bunden]">  [Germania / Bundesliga]</span>
@@ -355,7 +355,9 @@ Pagina creata il <?php  echo date("d/M/Y  G-i-s") ;  ?>
 
 <input type="text" class="btn btn-info" name="" id="query" maxlength="25"> </input>
 
-<a id="QueryCreata" href="" > Lancia Query</a> 
+<i class="fas fa-file-export"></i>
+
+<a id="QueryCreata" href="" > <i class="fas fa-filter"></i> Lancia Query</a> 
 
   </div> <!-- /container -->
 

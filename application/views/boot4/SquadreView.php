@@ -80,16 +80,22 @@ defined('BASEPATH') OR exit('No direct script access allowed');
       <div class="collapse navbar-collapse" id="navbarsExampleDefault">
         <ul class="navbar-nav mr-auto">
           
+          
+
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="dropdown01" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="fa fa-home">Eventi</a>
+            <a class="nav-link dropdown-toggle active" href="#" id="dropdown01" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="fa fa-home"></span> Eventi</a>
             <div class="dropdown-menu" aria-labelledby="dropdown01">
-              <a class="dropdown-item" href="./index.php?/welcome/?filtraData=oggi">Oggi</a>
-              <a class="dropdown-item" href="./index.php?/welcome/?filtraData=domani" >Domani</a>
-              <a class="dropdown-item" href="./index.php?/welcome/?filtraData=all" >Tutti</a>
+              <a class="dropdown-item" href="./index.php?/welcome/?filtraData=oggi"><i class="fas fa-calendar-day"></i> Oggi</a>
+              <a class="dropdown-item" href="./index.php?/welcome/?filtraData=domani" ><i class="fas fa-birthday-cake"></i> Domani</a>
+              <a class="dropdown-item" href="./index.php?/welcome/?filtraData=all" ><i class="fas fa-calendar-week"></i> Tutti/ All </a>
             </div>
           </li>
+
+
+
+          
          <li class="nav-item dropdown">
-           <a class="nav-link dropdown-toggle" href="#" id="dropdown02" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Squadre</a>
+           <a class="nav-link dropdown-toggle" href="#" id="dropdown02" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fas fa-spinner"></i>Squadre</a>
            <div class="dropdown-menu" aria-labelledby="dropdown02">
 
              <a class="dropdown-item" href="https://www.asianodds.com/en">Analis Extra</a>
@@ -97,8 +103,8 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
              <a class="dropdown-item" href="./index.php?/Commenti">Commenti</a>
              <a class="dropdown-item" href="./index.php?/Analisi" >Analisi</a>
-             <a class="dropdown-item" href="./index.php?/Squadre" >Squadre</a>
-             <a class="dropdown-item" href="./index.php?/Risultati" aria-hidden="true" > <span class="fa fa-table"></span> Risultati</a>
+             <a class="dropdown-item" href="./index.php?/Squadre" ><i class="fas fa-spinner"></i>Squadre</a>
+             <a class="dropdown-item" href="./index.php?/Risultati" aria-hidden="true" >  Risultati</a>
 
 
              <a class="dropdown-item" href="https://www.sofascore.com/it/" aria-hidden="true" target="_blank" > <span class="fa fa-table"></span> Ris. Sofascore.</a>
@@ -186,18 +192,21 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 <div id="tabs" role="tablist">
   <ul>
-    <li><a class="nav-item nav-link " href="#tabs-1">Squadre</a></li>
-    <li><a class="nav-item nav-link " href="#tabs-2">Inserisci Squadra</a></li>  
+    <li><a class="nav-item nav-link " href="#tabs-1"><i class="fas fa-spinner"></i> Squadre</a></li>
+    <li><a class="nav-item nav-link " href="#tabs-2"><i class="fas fa-plus"></i> Inserisci Squadra</a></li>  
 
-    <li><a class="nav-item nav-link " href="#tabs-3">Sq SeriaA</a></li>
-    <li><a class="nav-item nav-link " href="#tabs-4">Sq SerieB</a></li>
-    <li><a class="nav-item nav-link " href="#tabs-5">Svezia</a></li>
-    <li><a class="nav-item nav-link " href="#tabs-8">Japan1</a></li>
+    <li><a class="nav-item nav-link " href="#tabs-3"><i class="fas fa-list"></i> Serie A</a></li>
+    <li><a class="nav-item nav-link " href="#tabs-4"><i class="fas fa-list"></i> Serie B</a></li>
+    <li><a class="nav-item nav-link " href="#tabs-5"><i class="fas fa-list"></i> Svezia</a></li>
+    <li><a class="nav-item nav-link " href="#tabs-8"><i class="fas fa-list"></i> Japan1</a></li>
+    <li><a class="nav-item nav-link " href="#tabs-9"><i class="fas fa-list"></i> Bunden</a></li>
+    <li><a class="nav-item nav-link " href="#tabs-10"><i class="fas fa-list"></i> Francia</a></li>
 
 
-    <li><a class="nav-item nav-link " href="#tabs-6">Top Team</a></li>  
-    <li><a class="nav-item nav-link " href="#tabs-7">Top over 25 </a></li>  
 
+    <li><a class="nav-item nav-link " href="#tabs-6"><i class="far fa-gem"></i> Top Team</a></li>  
+    <li><a class="nav-item nav-link " href="#tabs-7"><i class="fas fa-gem"></i> Top over 25 </a></li>  
+  
 
   </ul>
 
@@ -322,16 +331,12 @@ defined('BASEPATH') OR exit('No direct script access allowed');
       </div>
   </div><!--Fine del  tab 2 -->
 
-
-
-
-
   
   <div id="tabs-3">
       <div>   
         
           <!-- fine   invio tutti i dati  -->
-         <div >       Squadre gia inserite      <?php echo $numeroSquadreA; ?><br>
+         <div >       Squadre gia inserite    <i class="fab fa-deezer"></i>  <?php echo $numeroSquadreA; ?><br>
         <?php echo $squadreA; ?>
           
         </div>
@@ -344,24 +349,19 @@ defined('BASEPATH') OR exit('No direct script access allowed');
   <div id="tabs-4">
       <div>           
           <!-- fine   invio tutti i dati  -->
-         <div >       Squadre gia inserite      Serie B : <?php echo $numeroSquadreB; ?>       <br>
+         <div >       Squadre gia inserite     <i class="fab fa-deezer"></i> Serie B : <?php echo $numeroSquadreB; ?>       <br>
 
-                   <?php echo $squadreSerieB; ?>
-                     
+                   <?php echo $squadreSerieB; ?>                     
         </div>
-
       </div>
-  </div>
-
-  
+  </div>  
   
   <div id="tabs-5">
-      <div>   
+      <div>  
         
           <!-- fine   invio tutti i dati  -->
-         <div >       Squadre gia inserite      <?php echo $numeroSvezia; ?>
+         <div >       Squadre gia inserite   <i class="fab fa-deezer"></i>   <?php echo $numeroSvezia; ?>
         <?php echo $squadreSvezia; ?></div>
-
 
       </div>
   </div>
@@ -378,7 +378,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
            abbiamo il massimo  5vitttore per 3 punti = 15 punti, quindi il Massimo per 10 competizioni 3 * 10 partite=30 punti.
           <!-- fine   invio tutti i dati  -->       
 
-        </p> <div >       Squadre gia inserite      Top Team
+        </p> <div >       Squadre gia inserite      Top Team <i class="fab fa-deezer"></i>
         <?php echo $TopTeam; ?></div>
 
 
@@ -411,8 +411,44 @@ defined('BASEPATH') OR exit('No direct script access allowed');
       <div>   
         
           <!-- fine   invio tutti i dati  -->
-         <div >       Squadre gia inserite      <?php echo $squadreSerieJ1; ?>
-        <?php echo $numeroSquadreJ1; ?></div>
+         <div >       Squadre gia inserite     <i class="fab fa-deezer"></i> <?php echo $numeroSquadreJ1; ?>
+<br>
+
+          <?php echo $squadreSerieJ1; ?>
+       </div>
+
+
+      </div>
+  </div>
+
+
+  
+  <div id="tabs-9">
+      <div>   
+        
+          <!-- fine   invio tutti i dati  -->
+         <div >       Squadre gia inserite   <i class="fab fa-deezer"></i> <?php echo $numeroSquadreDE; ?> 
+         <br>
+
+            <?php echo $squadreSerieDE; ?>
+       </div>
+
+
+      </div>
+  </div>
+
+
+  
+  <div id="tabs-10">
+      <div>   
+        
+          <!-- fine   invio tutti i dati  -->
+         <div >       Squadre gia inserite    <i class="fab fa-deezer"><?php echo $numeroSquadreFR; ?>
+           
+<br>
+           <?php echo $squadreSerieFR; ?>
+         </div>  
+        
 
 
       </div>
@@ -422,13 +458,6 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 
 </div> <!-- fine della tab   per i  -->
-
-
-
-
-
-
-
 
 
 
@@ -481,13 +510,12 @@ defined('BASEPATH') OR exit('No direct script access allowed');
     });
   
     $(".cancella").html("<i class='fa fa-trash' aria-hidden='true'></i>");
-$(".edit").html("<i class='fa fa-pencil-square-o' aria-hidden='true'></i>");
+$(".edit").html("<i class='far fa-edit' aria-hidden='true'></i>");
 // init datatable  do si
 $('#tableSquadre').DataTable( { "pageLength": 25});
 
 
-         
- 
+       
 
 
 $( "#SearchTeamData" ).on( "click", function(e) {

@@ -88,23 +88,23 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 
        <li class="nav-item dropdown">
-         <a class="nav-link dropdown-toggle active" href="#" id="dropdown01" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="fa fa-home"></span>Eventi</a>
+         <a class="nav-link dropdown-toggle active" href="#" id="dropdown01" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="fa fa-home"></span> Eventi</a>
          <div class="dropdown-menu" aria-labelledby="dropdown01">
-           <a class="dropdown-item" href="./index.php?/welcome/?filtraData=oggi">Oggi</a>
-           <a class="dropdown-item" href="./index.php?/welcome/?filtraData=domani" >Domani</a>
-           <a class="dropdown-item" href="./index.php?/welcome/?filtraData=all" >Tutti</a>
+           <a class="dropdown-item" href="./index.php?/welcome/?filtraData=oggi"><i class="fas fa-calendar-day"></i> Oggi</a>
+           <a class="dropdown-item" href="./index.php?/welcome/?filtraData=domani" ><i class="fas fa-birthday-cake"></i> Domani</a>
+           <a class="dropdown-item" href="./index.php?/welcome/?filtraData=all" ><i class="fas fa-calendar-week"></i> Tutti/ All </a>
          </div>
        </li>
 
 
        <li class="nav-item dropdown">
-         <a class="nav-link dropdown-toggle" href="#" id="dropdown02" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> Squadre</a>
+         <a class="nav-link dropdown-toggle" href="#" id="dropdown02" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fas fa-spinner"></i> Squadre</a>
          <div class="dropdown-menu" aria-labelledby="dropdown02">
 
            <a target="_blank" class="dropdown-item" href="https://www.asianodds.com/en"><i class="fas fa-newspaper"></i> Analisi Extra</a>
            <a target="_blank" class="dropdown-item" href="./index.php?/Commenti"><i class="fas fa-newspaper"></i> Commenti</a>
            <a target="_blank" class="dropdown-item" href="./index.php?/Analisi" ><i class="fas fa-newspaper"></i> Analisi</a>
-           <a target="_blank" class="dropdown-item" href="./index.php?/Squadre" ><i class="fas fa-newspaper"></i> Squadre</a>
+           <a target="_blank" class="dropdown-item" href="./index.php?/Squadre" ><i class="fas fa-spinner"></i> Squadre</a>
            <a target="_blank" class="dropdown-item" href="./index.php?/Risultati" aria-hidden="true" > <span class="fa fa-table"></span> Risultati</a>
 
 
@@ -281,8 +281,8 @@ defined('BASEPATH') OR exit('No direct script access allowed');
     <li><a href="#tabs-2"><i class="fa fa-heart " aria-hidden="true"></i> &nbsp;SuperVittoria</a></li>
     <li><a href="#tabs-3"><i class="fas fa-bullhorn"></i>&nbsp;Quote 1.75</a></li>
     <li><a href="#tabs-5"><i class="far fa-hand-point-up"></i>&nbsp;Squadre Top Over 2.5</a></li>
-    <li><a href="#tabs-6"><i class="fas fa-hand-holding-heart"></i>&nbsp;Squadre Forti</a></li>
-    <li><a href="#tabs-7"><i class="fas fa-award"></i>&nbsp;Squadre Top Team </a></li>
+    <li><a href="#tabs-6"><i class="far fa-gem"></i>&nbsp;Squadre Forti</a></li>
+    <li><a href="#tabs-7"><i class="fas fa-gem"></i>&nbsp;Squadre Top Team </a></li>
     <li><a href="#tabs-8"><i class="fas fa-filter"></i>&nbsp;Squadre Gol</a></li>
     <li><a href="#tabs-9"><i class="fab fa-pied-piper-square"></i>&nbsp;Squadre Minority</a></li>
   </ul>
