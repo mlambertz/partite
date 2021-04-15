@@ -98,7 +98,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
   
         <div class="form-group"><label>Squadra:</label><input type="text" class="form-control"  name="squadra" value="<?php echo $squadra; ?>"></div>
   
-        <div class="form-group"><label>Valore squadra</label><input type="number" min=0 max=100 class="form-control"  name="squadra_valore" value="<?php echo $squadra_valore; ?>"> </div>
+        <div class="form-group"><label>Valore squadra</label><input type="number" min=-100 max=100 step=10 class="form-control"  name="squadra_valore" value="<?php echo $squadra_valore; ?>"> </div>
   
         <div class="form-group">
         	<label>Codice diretta it </label><input type="text" class="form-control"  name="SquadraCodDiretta" value="<?php echo $cod_diretta_it; ?>"> </div>
