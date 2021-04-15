@@ -89,7 +89,8 @@ defined('BASEPATH') OR exit('No direct script access allowed');
     <!-- Custom styles for this template -->
   <link href="./libs/bootstrap/jumbotron.css" rel="stylesheet">
   </head>
-    <body>
+    <body>					<h1>Vecchia versione </h1>
+
 <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
         <a class="navbar-brand" href="#">Scommesse</a>
 
@@ -112,13 +113,13 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 
           <li class="nav-item dropdown">
-              <a class="nav-link dropdown-toggle" href="#" id="dropdown02" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Squadre</a>
+              <a class="nav-link dropdown-toggle" href="#" id="dropdown02" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fas fa-spinner"></i>Squadre</a>
               <div class="dropdown-menu" aria-labelledby="dropdown02">
                 <a class="dropdown-item" href="./index.php?/Commenti">Commenti</a>
                 <a class="dropdown-item" href="./index.php?/Analisi" >Analisi</a>
                 <a class="dropdown-item" href="./index.php?/Squadre" >Squadre</a>
 
-              <a  class="dropdown-item" href="./index.php?/Risultati" aria-hidden="true" > <span class="fa fa-table"></span> Risultati</a>
+              <a  class="dropdown-item" href="./index.php?/Risultati" aria-hidden="true" ><i class="fas fa-spinner"></i>Risultati</a>
 
           <a target="_blank" href="https://www.diretta.it/calcio/germania/bundesliga/"  class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span> Risultati BudenLiga</a> 
               <a target="_blank" href="https://www.diretta.it/calcio/spagna/laliga/risultati/"  class="dropdown-item " aria-hidden="true" ><span class="fa fa-table"></span> Risultati Liga Spagnola</a>   
