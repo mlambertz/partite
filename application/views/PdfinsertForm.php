@@ -5,7 +5,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 <!doctype html>
 <html lang="en">
   <head>
-  <title>SGS - Inserimento Pronostici</title>
+  <title>Inserimento Pronostici</title>
 
     <!-- Required meta tags -->
     <meta charset="utf-8">
@@ -251,7 +251,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 							</thead>
 						</table>
 						<TEXTAREA NAME='pdftable' ROWS='20' COLS='100' WRAP='OFF'></TEXTAREA><br>							
-						<TEXTAREA hidden=true NAME='pdfTableprima' ROWS='20' COLS='100' WRAP='OFF'><?php echo $pdfTableprima; ?></TEXTAREA>
+						<TEXTAREA  NAME='pdfTableprima' ROWS='20' COLS='100' WRAP='OFF'><?php echo $pdfTableprima; ?></TEXTAREA>
 						<input type='reset'>  
 						<button type="submit">  <span class="fa fa-floppy-o fa-1x btn btn-default" aria-hidden="true">Prepara</span></button> </code>
 						<br>

@@ -23,14 +23,15 @@ defined('BASEPATH') OR exit('No direct script access allowed');
     <script src="./libs/bootstrap/4.1.3/js/bootstrap.min.js"  crossorigin="anonymous"></script>
     <link href="./awesome5/css/all.css" rel="stylesheet"> <!--load all styles -->
     <!-- Favicons -->
-   <link rel="apple-touch-icon" href="./image/favicon.ico" sizes="180x180">
-   <link rel="icon" href="./image/favicon.ico" sizes="32x32" type="image/png">
-   <link rel="icon" href="./image/favicon.ico" sizes="16x16" type="image/png">
-   <link rel="manifest" href="./assets/img/favicons/manifest.json">
-   <link rel="mask-icon" href="./assets/img/favicons/safari-pinned-tab.svg" color="#563d7c">
-   <link rel="icon" href="./image/favicon.ico">
-   <meta name="msapplication-config" content="./assets/img/favicons/browserconfig.xml">
-   <meta name="theme-color" content="#563d7c">
+  <!-- Favicons -->
+  <link rel="apple-touch-icon" href="./image/favicon.ico" sizes="180x180">
+  <link rel="icon" href="./image/favicon.ico" sizes="32x32" type="image/png">
+  <link rel="icon" href="./image/favicon.ico" sizes="16x16" type="image/png">
+  <link rel="manifest" href="./assets/img/favicons/manifest.json">
+  <link rel="mask-icon" href="./assets/img/favicons/safari-pinned-tab.svg" color="#563d7c">
+  <link rel="icon" href="./image/favicon.ico">
+  <meta name="msapplication-config" content="./assets/img/favicons/browserconfig.xml">
+  <meta name="theme-color" content="#563d7c">
     <style>
     .bd-placeholder-img {
     font-size: 1.125rem;
@@ -260,9 +261,9 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
   <button class="btn btn-info"   id="ModificaCampionato"><span class="fas fa-floppy-o"></span> Modifica</button>              
 
-    <TEXTAREA NAME='pdftable' ROWS='20' COLS='120' WRAP='OFF'></TEXTAREA><br>
+    <TEXTAREA NAME='pdftable' ROWS='20' COLS='150' WRAP='OFF'></TEXTAREA><br>
     
-    <TEXTAREA  hidden=true id="pdfTableprima" NAME="pdfTableprima" ROWS='20' COLS='100' WRAP='OFF'><?php echo $pdfTableprima; ?></TEXTAREA>
+    <TEXTAREA   id="pdfTableprima" NAME="pdfTableprima" ROWS='20' COLS='150' WRAP='OFF '><?php echo $pdfTableprima; ?></TEXTAREA>
               <input type='reset' class="btn btn-default">
               <button type="submit"  class="btn btn-primary" aria-hidden="true"><span  class="fa fa-floppy-o fa-1x"></span>Prepara</button>
               <br>
@@ -270,7 +271,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
             </form>
           <form    method="post"  action="index.php?/Welcome/SendToDb">
               
-              <TEXTAREA NAME='sql_paramPDF' ROWS='20' COLS='120' WRAP='ON'><?php echo $sqlresult; ?></TEXTAREA><br>
+              <TEXTAREA NAME='sql_paramPDF' ROWS='20' COLS='150' WRAP='OFF'><?php echo $sqlresult; ?></TEXTAREA><br>
               
               
               <input type='reset'>
@@ -374,14 +375,16 @@ defined('BASEPATH') OR exit('No direct script access allowed');
       var tipo =  $("select[name=tipologiaCampionato]").val();
 
       var Paris = k.replace("Paris Saint-germain", "Paris Saint/Germain");
-      var shi         = Paris.replace("Shimizu S-pulse", "Shimizu S/pulse");
+      var verona   = Paris.replace("Shimizu S-pulse", "Shimizu S/pulse");
+      var shi   = verona.replace("Hellas Verona", "Verona");
+
 
       // var bold = k.replace(/\[(.*)\]/g,  tipo );
       var   bold = shi.replace(/\[(.*\/.*)\]/g,  tipo );
 
-      console.info(shi );
+    //  console.info(ret );
 
-      $("textarea[name=pdftable]").val(bold);
+      $("textarea[name=pdftable]").val(bold + "\n");
 
 
     });

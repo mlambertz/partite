@@ -340,12 +340,18 @@ pronostici.evento as  valore
 
 //
 
-if ($like=="ieri"){
+if ($like=="ieri" ){
 
+  $days = (isset($_GET['days']))  ? $_GET['days'] : "1" ;
+
+
+ //  $days="1";
 
 $s= date_create(date('Y-m-d'));
 
- date_modify($s,"-1 days");
+$meno = "-". $days . " days" ;// occhio al meno 
+
+ date_modify($s,$meno );
 $time= date_format($s,"Y-m-d");
 
 

@@ -209,10 +209,8 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 		<!-- Dialog history team -->
 		
 		<div id="HistoryTeam" title="Lista Storico "> 
-	
 
-			<table id="TableRisutatiTeam" ></table>
-		
+			<table id="TableRisutatiTeam" ></table>		
 				
 		</div>
 

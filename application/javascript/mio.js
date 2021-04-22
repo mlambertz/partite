@@ -539,7 +539,7 @@ $('evento' ).on( "dblclick", function() {
 	Questa funzione carica tutti i span che hanno attributo 
 	mk e legge il loro valore , chiama il db e prende le info riguardanti le squadre
 	*/
-$('span.edit').on( "click", function() {
+$('span.edit').on( "dblclick", function() {
 		var va = $(this).attr("mk"); 
 		console.log(  "valore> " +  va     );
 	// prendi i dati dai commenti e mettili nella dialog

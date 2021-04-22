@@ -224,6 +224,12 @@ defined('BASEPATH') OR exit('No direct script access allowed');
       <miki>Ogni giorno vengono giocate decine e centinaia di partite, concentrati sull'oggi, ma domani ce ne sono anche di  pi&uacuto  , non giocare dopo che sei stanco perchè non riesci a valutare corretamente le partite
         , questo mitico sofwre ti da una mano in questo senso       Il sistema è contro di te rubagli vincendo 2 euro (rosica rosica) che una mega vincita. 20 euro tutti i giorni dono 30 x 20 600 euro al mese .
         Il software è creato anzi di da indicazioni senza sbagliare   sulle partite, più indicate togliendo di mezzo quello che non lo sono e indicando anche delle mix per poter vincere. Ricorda che un 1.90   è troppo rischioso .
+
+        <br> canale  1 :<a  href="https://tiny.one/matvf1ua" target="_blank"> https://tiny.one/matvf1ua</a>
+
+        <br> canale 2 : <a href="https://tiny.one/matvf2ua" target="_blank"> https://tiny.one/matvf2ua</a>
+
+       <br> canale 3:
       </miki>
     </span>
     <br>

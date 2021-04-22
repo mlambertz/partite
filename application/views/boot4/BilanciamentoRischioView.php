@@ -21,6 +21,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
     <script src="./libs/bootstrap/4.1.3/js/bootstrap.min.js" ></script>
     <link href="./awesome5/css/all.css" rel="stylesheet"> <!--load all styles -->
     <!-- Favicons -->
+  <!-- Favicons -->
   <link rel="apple-touch-icon" href="./image/favicon.ico" sizes="180x180">
   <link rel="icon" href="./image/favicon.ico" sizes="32x32" type="image/png">
   <link rel="icon" href="./image/favicon.ico" sizes="16x16" type="image/png">

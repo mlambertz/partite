@@ -409,6 +409,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
   
   <div id="tabs-8">
       <div>   
+        <img src="https://www.diretta.it/res/image/data/Wl7emOgU-M7T8eC1n.png" width="100px" height="100px">
         
           <!-- fine   invio tutti i dati  -->
          <div >       Squadre gia inserite     <i class="fab fa-deezer"></i> <?php echo $numeroSquadreJ1; ?>
@@ -427,6 +428,8 @@ defined('BASEPATH') OR exit('No direct script access allowed');
       <div>   
         
           <!-- fine   invio tutti i dati  -->
+
+          <img src="https://www.diretta.it/res/image/data/Q1BvWoB7-KfVhu7bI.png" width="100px" height="100px">
          <div >       Squadre gia inserite   <i class="fab fa-deezer"></i> <?php echo $numeroSquadreDE; ?> 
          <br>
 

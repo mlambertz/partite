@@ -25,15 +25,15 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
     <link href="./awesome5/css/all.css" rel="stylesheet"> <!--load all styles -->
 
-    <!-- Favicons -->
-    <link rel="apple-touch-icon" href="./image/favicon.ico" sizes="180x180">
-    <link rel="icon" href="./image/favicon.ico" sizes="32x32" type="image/png">
-    <link rel="icon" href="./image/favicon.ico" sizes="16x16" type="image/png">
-    <link rel="manifest" href="./assets/img/favicons/manifest.json">
-    <link rel="mask-icon" href="./assets/img/favicons/safari-pinned-tab.svg" color="#563d7c">
-    <link rel="icon" href="./image/favicon.ico">
-    <meta name="msapplication-config" content="./assets/img/favicons/browserconfig.xml">
-    <meta name="theme-color" content="#563d7c">
+   <!-- Favicons -->
+   <link rel="apple-touch-icon" href="./image/favicon.ico" sizes="180x180">
+   <link rel="icon" href="./image/favicon.ico" sizes="32x32" type="image/png">
+   <link rel="icon" href="./image/favicon.ico" sizes="16x16" type="image/png">
+   <link rel="manifest" href="./assets/img/favicons/manifest.json">
+   <link rel="mask-icon" href="./assets/img/favicons/safari-pinned-tab.svg" color="#563d7c">
+   <link rel="icon" href="./image/favicon.ico">
+   <meta name="msapplication-config" content="./assets/img/favicons/browserconfig.xml">
+   <meta name="theme-color" content="#563d7c">
     <style>
       .bd-placeholder-img {
         font-size: 1.125rem;

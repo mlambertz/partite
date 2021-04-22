@@ -141,5 +141,10 @@
 	//	echo SquadraNome("Porto");
 
 
-		$num = (double) "23" ;
-echo $num ;
+		
+
+$sqA_future_GG =	( 4 > 1.5 )? 5 : 0 ;  /// 1.89
+$sqA_future_GG =	( 4  > 1.5 )? 1 : 2 ;  /// 1.89
+
+echo $sqA_future_GG ;
+

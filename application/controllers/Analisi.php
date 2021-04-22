@@ -96,19 +96,14 @@ public function index()
 		$this->table->set_heading($c100 );
 		$this->table->set_template($template);
 		$Commenti=	$this->table->generate($query);
-		$data['Commenti'] = $Commenti  ;	
-
-
-
-		
+		$data['Commenti'] = $Commenti  ;		
 		
 		/* TODO 
 		
 		devi fare questo  metti la query  
 		
 		
-		*/	
-		
+		*/		
 		
 		
 		

@@ -1000,6 +1000,10 @@ echo $val;
 		$desc 		= NULL ;
 		$sql  		= $_POST['sql_paramPDF'];	
 		$arr = explode("xxx", $sql );
+
+
+
+
 		$this->load->database();
 		$this->load->model('Genius_model','genius');		
 		$count =0 ;
@@ -1527,7 +1531,7 @@ echo $tipologiaCampionato ;
 		$str1 = NULL ;		
 
 		$col1 = explode ("\t", $strlinea[$x]);	
-//		var_dump($col1);
+		var_dump($col1);
 
 		$col1[12]=trim($col1[12]);	
 		
@@ -1744,7 +1748,7 @@ public   function SquadraNome($sqa)
 					$check[]= ['squadra'=>'Eintracht','nome'=>'Francoforte'];
 					$check[]= ['squadra'=>'Espanyol Barcellona','nome'=>    'Espanyol'];
 					$check[]= ['squadra'=>'Espanyol Barcellona','nome'=>'Espanyol'];
-					$check[]= ['squadra'=>'Everton FC','nome'=>'Everton'];
+					$check[]= ['squadra'=>'Everton Fc','nome'=>'Everton'];  // modificato il 11:46 19 April 2021 (Monday)
 					$check[]= ['squadra'=>'Falkenbergs Ff','nome'=>'Falkenbergs'];
 					$check[]= ['squadra'=>'Gamba Osaka','nome'=>'G/Osaka']; // occhio al trattino è separatore
 
