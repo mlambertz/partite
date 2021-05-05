@@ -112,16 +112,7 @@ class Neurone extends CI_Controller {
 
 		$this->load->view('neuroneView' ,  $data  );
 	}
-	public function insert_risultati(){
-		$this->load->database();
-		$this->load->model('neurone_model','analisi');
-		$sq1  = $_POST['sq1'];
-		$sq2  = $_POST['sq2'];
-		$id  = $_POST['id'];
-		
-		$this->analisi->insert_Risutalti_ajax($sq1, $sq2, $id );
-	// 	$this->index();
-	}
+
 	public function delete(){
 		$this->load->database();
 		$this->load->model('neurone_model','analisi');

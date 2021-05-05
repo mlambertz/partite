@@ -144,6 +144,11 @@ if ( strlen($squadraA)>25  ) {
 
 	
 			// Se non viene machata fra li squadre di Giornate
+
+			// fix  G-Osaka  invece di G/Osaka
+			// fix  C-Osaka  invece di c/Osaka
+
+			//  TODO fix me 
 	if(  trim($nome->sq_nome) === trim($squadraA)) {
 				$squadraAValo = "<img width=30 height=30 src='".$nome->pic. "'></img><b>".$squadraAValo."</b> ";
 			//	$AValobj->Potenza = $nome->sq_forza;
@@ -152,10 +157,23 @@ if ( strlen($squadraA)>25  ) {
 					// per le squadre giapponese dalla serie b senza STorico
 					$squadraAValo ="<strike>".$squadraAValo."</strike>";					
 				}
+
+
 			} 
+
+			// fix  G-Osaka  invece di G/Osaka
+			// fix  C-Osaka  invece di c/Osaka
+
+			//  TODO fix me 
 	
 	if(  trim($nome->sq_nome)=== trim($squadraB) ) {
+
 		$squadraBValo = "<b>".$squadraBValo."</b><img width=30 height=30 src='".$nome->pic. "'></img>";
+
+		// fix  G-Osaka  invece di G/Osaka
+		// fix  C-Osaka  invece di c/Osaka
+
+		//  TODO fix me 
 		
 		if (  -50 >=$BValobj->Potenza    ){
 			// per le squadre giapponese dalla serie b senza STorico
@@ -198,13 +216,13 @@ if ( strlen($squadraA)>25  ) {
 	}
 
 	//var_dump($value );	
-	$c100 =  array('Evento',' Data',' - ',' 1 '	,' X '	,' 2 '	,' GG '	,' NG ',' UN25 ',' OV25 '	,' 1X '	,' 12 '	,' X2 '	,' Valore '	,'S',' Giocate-Vinte-Sconfitte'	);
+	$c100 =  array('Evento',' Data',' 2Click ',' 1 '	,' X '	,' 2 '	,' GG '	,' NG ',' UN25 ',' OV25 '	,' 1X '	,' 12 '	,' X2 '	,' Valore '	,'S',' Giocate-Vinte-Sconfitte'	);
 
 
 
 	if ( $l =="scommesse30") { 
 
-		$c100 =  array('Evento',' Data',' - ',' 1 '	,' X '	,' 2 '	,' GG '	,' NG ',' UN25 ',' OV25 '	,' 1X '	,' 12 '	,' X2 '	,' Valore '	,'S','val'	,' Giocate-Vinte-Sconfitte');
+		$c100 =  array('Evento',' Data','Ore',' 2Click ',' 1 '	,' X '	,' 2 '	,' GG '	,' NG ',' UN25 ',' OV25 '	,' 1X '	,' 12 '	,' X2 '	,' Valore '	,'S','val'	,' Giocate-Vinte-Sconfitte');
 		$l= "Pronostici Scelti con valore superiore a 10 !";
 	}
 
@@ -241,8 +259,8 @@ public function html_save_scommesse(){
 private function AggiornaSquadra($squadra){
 	
 	if (!strcasecmp($squadra,"Paris Saint" >= 0 )){ 	$squadra ="Paris SG"; 		}
-	if (!strcasecmp(trim($squadra),"G/Osaka"))	  { 	$squadra ="G-Osaka"; 	}
-	if (!strcasecmp(trim($squadra),"C/Osaka"))    { 	$squadra ="C-Osaka";	}
+	if (!strcasecmp(trim($squadra),"G/Osaka"))	  { 	$squadra ="G-Osaka"; $squadra1 ="G/Osaka";	}
+	if (!strcasecmp(trim($squadra),"C/Osaka"))    { 	$squadra ="C-Osaka";	$squadra1 ="C/Osaka"; }
 	if (!strcasecmp($squadra,"Yokohama"))       { 		$squadra ="Yokohama FC";	}
 	if (!strcasecmp($squadra,"Lille"))      { 		$squadra ="Lilla";	}
 	if (!strcasecmp($squadra,"Manchester United Fc")){	$squadra ="Manchester Utd";	}	
@@ -251,9 +269,15 @@ private function AggiornaSquadra($squadra){
 
 	$dati = new stdClass;	  
 
+
+
 	$dati->Giocate 		=0; // $sq1[0]['giocate'];
 	$dati->Vittorie 	=0; // $sq1[0]['VittorieTotali'];
 	$dati->Perse 		=0; // $sq1[0]['PerseTotali'];
+	$dati->Perse 		=0; // $sq1[0]['PerseTotali'];
+	$dati->Pareggiate	=0; // $sq1[0]['PerseTotali'];
+
+
 	$dati->StatMediaGol =0; // $sq1[0]['StatMediaGol'];
 	$dati->PuntiTotali	=0; //	$sq1[0]['PuntiTotali'];
 	$dati->Nomesquadra 	="test"; // $squadra ;
@@ -278,11 +302,20 @@ private function AggiornaSquadra($squadra){
 			$dati->Nomesquadra 	= $squadra ;
 			$dati->Last5  		= (double) $sq1[0]['Last5'];
 			$dati->Last10 		= (double) $sq1[0]['Last10'];
-			$dati->stat_over25  = (double) $sq1[0]['stat10over'];   // occhio il numero va da 1 a 10
-			$dati->stat_golgol 	= (double) $sq1[0]['stat10gg'];	// occhio il numero va da 1 a 10
+			$dati->stat_over25  = round((double) $sq1[0]['stat10over']);   // occhio il numero va da 1 a 10
+			$dati->stat_golgol 	= round((double) $sq1[0]['stat10gg']);	// occhio il numero va da 1 a 10
 			$dati->GolFatti 	= (double) $sq1[0]['Gol_Fatti'];
 			$dati->GolSubiti 	= (double) $sq1[0]['GolSubiti'];
 			$dati->Potenza  	= (double) $sq1[0]['powerSquadra'];  // occhio in select NON in instert power
+
+			$dati->Pareggiate  = $dati->Giocate - $dati->Vittorie - $dati->Perse ;
+		}
+
+		if (isset($squadra1)){
+
+			$dati->Nomesquadra 	= $squadra1 ;
+
+
 		}
 
 
@@ -498,10 +531,11 @@ if ($test){
 
         $l =  (isset($_GET['like']) )? 	$_GET['like']: "scommesse" ;				# code...
 
-
+$region = null ;
 
         switch ($l) {
-    		case '[Japan/ J1]':
+    		case '[Japan / J1]':
+    			$region ="J1";
     			$indexItalia = 1.8 ; // Giappone , Germania, Italia 
     			$IndexGolFatti = 1.3 ; // Italia 
     			echo ">>Giappone ";
@@ -509,6 +543,9 @@ if ($test){
     			break;
 
     		case '[Italy / Serie A]':
+
+    			$region ="SA";
+
     			$indexItalia = 1.4 ; // Giappone , Germania, Italia 
     			$IndexGolFatti = 1.3 ; // Italia 
     			echo "><Italia stat";
@@ -516,17 +553,28 @@ if ($test){
     			break;
 
     	   case '[Germany / Bunden]':
+    	   		$region ="BU";
     				$indexItalia = 1.4 ; // Giappone , Germania, Italia 
     				$IndexGolFatti = 1.3 ; // Italia 
-    				echo "><Italia stat";
+    				echo "><Germania statistic";
     				# code...
     				break;
 
+    		case '[Italy / Serie B]':
+
+    			$region ="SB";
+
+    			$indexItalia = 1.4 ; // Giappone , Germania, Italia 
+    			$IndexGolFatti = 1.3 ; // Italia 
+    			echo "><Italia statB";
+    			# code...
+    			break;
 
     			
 
     		default:
-    			$indexItalia = 1.4 ; // Giappone , Germania, Italia 
+    			$region = "default"; 
+    			$indexItalia = 1.4 ; // Giappone , Germania, Italia
     			$IndexGolFatti = 1.3 ; // Italia 
 
     			# code...
@@ -545,7 +593,7 @@ if ($test){
     
     devi fare questo  14:30 16 April 2021 (Friday) 
     Indice  indexGol fatti,   
-    
+    	
     
     */  
 
@@ -584,6 +632,10 @@ if ($test){
 	$sqA_check5 =	( ($this->sqA_PuntiTotali / $this->sqB_PuntiTotali) > 2  )?  "A_PuntiDOPPi" :"xxx" ; 
 	$sqB_check5 =	( ($this->sqB_PuntiTotali / $this->sqA_PuntiTotali) > 2  )?  "B_puntiDoppi" :"xxx1";  
 
+
+
+	$sqA_check6 =	( ($this->sqA_Pareggi  - $this->sqB_Pareggi) < 2  )?  "Pareggi" :"xxx" ; 
+	$sqB_check6 =	( ($this->sqB_Pareggi - $this->sqA_Pareggi) < 2  )?   "Pareggi" :"xxx1";  
 
 
 
@@ -635,43 +687,56 @@ if ($test){
 
 	 if ($sqA_future==="AAA" or $sqA_future==="AA"){
 
-	 		$ret[]= array(  "segno"=>$this->segno1,	 "scelta" => "WinAAA");
-	 	}else if ( $sqA_future==="A") {
+	 			$ret[]= array(  "segno"=>$this->segno1,	 "scelta" => "WinAAA");
+		 	}else if ( $sqA_future==="A") {
 
 	 		$ret[]= array(  "segno"=>$this->segno1,	 "scelta" => "WinA");
-	 	} else if ( $sqA_future ==="PowerA"){
-
-	 		$ret[]= array(  "segno"=>$this->segno1,	 "scelta" => "PowerA");
-
-	 	}else if (  $sqB_future==="BBB" or $sqB_future ==="BB" )
-	 	{
-
-	 		$ret[]= array(  "segno"=>$this->segnoGG,	 "scelta" => "GolGol");
-	 		$ret[]= array(  "segno"=>$this->segnox,	 "scelta" => "X");
-	 	}
-
-	 //	$ret[]= array(  "segno"=>10,	 "scelta" => "nulla");
-
+	 	} 
 
 	 
 
+	 //	$ret[]= array(  "segno"=>10,	 "scelta" => "nulla");
+
+	 
 
 	 if ($sqB_future==="BBB" or $sqB_future==="BB"){	 
 	 	$ret[]= array(  "segno"=>$this->segno2,	 "scelta" => "WinBBB");
+	 	$squadrea = "0-2";
+
 	 } else  if ($sqB_future==="B" ){
 	 	$ret[]= array(  "segno"=>$this->segno2,	 "scelta" => "WinB");
+
+	 	$squadrea = "0-1";
+
 	  }else if ( $sqB_future ==="PowerB"){
 	 	$ret[]= array(  "segno"=>$this->segno2,	 "scelta" => "PowerB");
 	 } 
 	 	
 	
 		
-if ($sqA_future==="AAA" and $sqB_future==="BBB"){
-	
+if ($sqA_future==="AAA" and $sqB_future==="BBB"){ 
+
+	$ret = null ;	
 	$ret[]= array(  "segno"=>$this->segnoOver25,	 "scelta" => "WinAAABBB");
 	$skip =false  ;  // non eseguire il calcolo gol gol
 
 } 	
+
+	if ($sqA_future==="PowerA" && $sqB_future==="PowerB"){
+		$ret =null ; // caso specilael
+		if ( $region==="J1"){ 
+			$ret[]= array(  "segno"=>$this->dc12,	 "scelta" => "WinP3P3BJ1");
+
+		} else 
+		{
+			$ret[]= array(  "segno"=>$this->segnoOver25,	 "scelta" => "WinP3P3B");
+
+
+		}
+
+	}
+
+
 
 	if (  $sqA_check4  ==="H_AOver25"  &&  $sqB_check4==="H_BOver25" )	{
 
@@ -716,9 +781,24 @@ if ( $skip ) {
 
 
 	}
+	if ( $squadrea==="1-1"){
+		$ret[]= array(  "segno"=>$this->segnoGG,	 "scelta" => "GolGol");
+
+
+
+	}
 }
 
 
+
+	
+	if ( $sqA_check6 === "Pareggi" && $sqB_check6 === "Pareggi" )
+	{
+
+		$ret[]= array(  "segno"=>$this->segnox,  "scelta" => "WinX");
+
+
+	}    
 
 		//	var_export($ret); 19:1707 February 2021 (Sunday)
 			 
@@ -755,7 +835,20 @@ if ( $skip ) {
 
 
 private function converti($st){
+
 	switch ($st) {
+
+
+		
+		
+		case "WinP3P3BJ1":
+		$StrValore = "<span class='evi1'>DC12/A3/B3</span>";
+		break ;
+
+
+		case "WinP3P3B":
+		$StrValore = "<span class='evi1'>Over25/A3/B3</span>";
+		break ;
 
 
 		case "Over25":
@@ -791,6 +884,9 @@ private function converti($st){
 		break;	
 		case "WinBBB":
 		$StrValore = "<span class='evi3'>BBB</span>";
+		break;	
+		case "WinB":
+		$StrValore = "<span class='evi3'>B</span>";
 		break;	
 		
 				
@@ -829,7 +925,7 @@ private function converti($st){
 
 		
 		case "***":
-		$StrValore = "<span class='eviAi'> AI nulla </span>";
+		$StrValore = "<span class='evi6'> AI nulla </span>";
 		break ;
 		default:
 		$StrValore = " non trovato" . $st ;
@@ -851,7 +947,7 @@ public  function Set_Analisi_A($sqa) {
 	$this->sqA_GolFatti 		= $sqa->GolFatti ;
 	$this->sqA_GolSubiti 		= $sqa->GolSubiti ;
 	$this->sqA_nomeSquadra 		= $sqa->Nomesquadra;
-	$this->sqA_pareggi 			=$sqa->Giocate - $sqa->Vittorie  - $sqa->Perse;
+	$this->sqA_Pareggi 			=$sqa->Giocate - $sqa->Vittorie  - $sqa->Perse;
 	$this->sqA_Potenza 			= $sqa->Potenza ;
 	$this->sqA_Punti10 			= $sqa->Last10 ;
 	$this->sqA_Punti5 			=$sqa->Last5 ;
@@ -872,7 +968,7 @@ public  function Set_Analisi_B($sqb) {
 	$this->sqB_GolFatti 			= $sqb->GolFatti ;
 	$this->sqB_GolSubiti 			= $sqb->GolSubiti ;
 	$this->sqB_nomeSquadra 			= $sqb->Nomesquadra;
-	$this->sqB_pareggi				=$sqb->Giocate -( $sqb->Vittorie + $sqb->Perse);
+	$this->sqB_Pareggi				=$sqb->Giocate -( $sqb->Vittorie + $sqb->Perse);
 	$this->sqB_Potenza 				= $sqb->Potenza ;
 	$this->sqB_Punti10				= $sqb->Last10 ;
 	$this->sqB_Punti5 				=$sqb->Last5 ;

@@ -35,68 +35,25 @@ public function index()
 		
 		$this->load->database();
 		$this->load->model('analisi_model','analisi');
-		
-	//	$this->commenti->testi = $this->input->post('testi');
-	//	$this->commenti->commenti = $this->input->post('commenti'); 
-	//	$this->commenti->id = 10 ;
-		if (isset($_POST['like'])) {
-			$l =$_POST['like'] ;
-			# code...
-		}else 
-		{
-			$l = null ;
-		}
-		
-		var_dump( $l)  ;
-		switch ($l) {
-			case 'assenti':
-			$t = "Risultati delle partite (ancora) mancanti" ;
-			break;
-			
-			
-			
-			case "ITALIA 0 I DIVISIONE":
-			$t = "ITALIA 0 I DIVISIONE / Serie A " ;
-			break ;
-			case "ITALIA 0 II DIVISIONE":
-			$t = "ITALIA 0 II DIVISIONE" ;
-			break ;
-			case "GERMANIA 0 I DIVISIONE":
-			$t = "GERMANIA 0 I DIVISIONE" ;
-			break ;
-			case "SPAGNA 0 I DIVISIONE":
-			$t = "SPAGNA 0 I DIVISIONE" ;
-			break ;
-			case "FRANCIA 0 I DIVISIONE":
-			$t = "FRANCIA 0 I DIVISIONE" ;
-			break ;
-			case "EUROPA 0 CHAMPIONS LEAGUE":
-			$t = "EUROPA 0 CHAMPIONS LEAGUE" ;
-			break ;
-			case "EUROPA 0 EUROPA LEAGUE":
-			$t = "EUROPA 0 EUROPA LEAGUE" ;
-			break ;
-			case "AUSTRIA 0 I DIVISIONE":
-			$t = "AUSTRIA 0 I DIVISIONE" ;
-			break ;
-			case "MONDO 0QUALIFICAZIONI MONDIAL":
-			$t = "MONDO 0QUALIFICAZIONI MONDIAL" ;
-			break ;
-			default:
-			$t = "tutti";
-			break;
-			
-		}
 
-		$this->load->model('squadre_model','squadre');	
 
-		$query = $this->analisi->get_last_ten_entries($l);	
-		//var_dump($query );	
-		$c100 =  array('evento'	, 'data evento ',' Squadra A' , 'Squadra B ' , 'Scelta'		);
-		$this->table->set_heading($c100 );
 		$this->table->set_template($template);
-		$Commenti=	$this->table->generate($query);
-		$data['Commenti'] = $Commenti  ;		
+
+
+		$c100 =  array('id' , 'commenti'	, 'segno scelto',' Squadra A ', 'Squadra B' , 'Scelta'	, 'sec scelta'	, 'Quota');
+	//	$this->table->set_heading($c100 );
+
+
+
+		$query =  $this->analisi->get_ajax_allanalsi();
+
+		$data['analisi'] =     $this->table->generate($query);
+
+
+
+
+				
+	
 		
 		/* TODO 
 		
@@ -107,25 +64,14 @@ public function index()
 		
 		
 		
-		$data['select'] =$this->squadre->select_drop_menu_squadre();
 	
-		$data['Commentitesto'] =   $t   ;
 		$this->load->view('./boot4/analisiView' ,  $data  );
 		//		$this->load->view('analisiView' ,  $data  );
 
 	}
 
 	
-	public function insert_risultati(){
-		$this->load->database();
-		$this->load->model('analisi_model','analisi');
-		$sq1  = $_POST['sq1'];
-		$sq2  = $_POST['sq2'];
-		$id  = $_POST['id'];
-		
-		$this->analisi->insert_Risutalti_ajax($sq1, $sq2, $id );
-	// 	$this->index();
-	}
+	
 
 	public function delete(){
 		$this->load->database();
