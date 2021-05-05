@@ -241,7 +241,7 @@ if ($like =="scommesse30"){
 
 $sql =" select distinct pronostici.note,
  pronostici.evento as evento  ,
- pronostici.data ,
+ pronostici.data , pronostici.time , 
  CONCAT('<span class=\'edit\'   mk=',  pronostici.note,'></span> &nbsp;') as edit   
  , segno1 , segno2, segnox  ,pronostici.note , segnoGG as segnoG , segnoNoGol as segnoN ,
  concat('<evento mk=\'id=',idnew_table ,'&seg=1\'>',segno1,'</evento>' ) as segno11 , 
@@ -254,7 +254,7 @@ $sql =" select distinct pronostici.note,
  concat('<evento mk=\'id=',idnew_table ,'&seg=dc12\'>',dc12,'</evento>' ) as dc12  ,  pronostici.evento as  valore  , icon  , segnoUnder25,segnoUO2 , analisi.calcolo as 'calc'  from   schedine.pronostici  
  left  JOIN  schedine.Genius ON pronostici.note = Genius.evento  
  right  join  schedine.analisi on  pronostici.note = analisi.note 
- where analisi.calcolo > 10 and         pronostici.data > curdate()    AND  pronostici.data < DATE_ADD(CURDATE(), INTERVAL 10 DAY )  order by  pronostici.data asc   ";
+ where analisi.calcolo > 10 and         pronostici.data >= curdate()    AND  pronostici.data < DATE_ADD(CURDATE(), INTERVAL 10 DAY )  order by  pronostici.data asc   ";
 
 
 

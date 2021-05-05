@@ -226,7 +226,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
   
   <div id="tabs-3">
       <div>   
-        
+        <img 
           <!-- fine   invio tutti i dati  -->
          <div >       Squadre gia inserite      <?php echo $numeroSquadreA; ?><br>
         <?php echo $squadreA; ?>

@@ -369,18 +369,21 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
     $("#ModificaCampionato").on( "click", function(e) {
 
+
+      // TODO     bisogna indicare che sono modificate in automatico
+
      
       //  ="staiamo qui a [ Rom ]  Shimizu S-pulse che cazzo ";
-      var k =       $("textarea[name=pdftable]").val();
-      var tipo =  $("select[name=tipologiaCampionato]").val();
+      var k     =       $("textarea[name=pdftable]").val();
+      var tipo  =  $("select[name=tipologiaCampionato]").val();
 
       var Paris = k.replace("Paris Saint-germain", "Paris Saint/Germain");
-      var verona   = Paris.replace("Shimizu S-pulse", "Shimizu S/pulse");
-      var shi   = verona.replace("Hellas Verona", "Verona");
-
+      var shi   = Paris.replace("Shimizu S-pulse", "Shimizu S/pulse");
+      var verona   = shi.replace("Hellas Verona", "Verona");
+      var halm   = verona.replace("Halmstads", "Halmstad"); // squadra Svedese  cambia un s
 
       // var bold = k.replace(/\[(.*)\]/g,  tipo );
-      var   bold = shi.replace(/\[(.*\/.*)\]/g,  tipo );
+      var   bold = halm.replace(/\[(.*\/.*)\]/g,  tipo );
 
     //  console.info(ret );
 
@@ -388,13 +391,6 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 
     });
-
-
-
-
-
-
-
 
 
 
