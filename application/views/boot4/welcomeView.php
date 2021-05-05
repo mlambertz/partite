@@ -225,11 +225,17 @@ defined('BASEPATH') OR exit('No direct script access allowed');
         , questo mitico sofwre ti da una mano in questo senso       Il sistema è contro di te rubagli vincendo 2 euro (rosica rosica) che una mega vincita. 20 euro tutti i giorni dono 30 x 20 600 euro al mese .
         Il software è creato anzi di da indicazioni senza sbagliare   sulle partite, più indicate togliendo di mezzo quello che non lo sono e indicando anche delle mix per poter vincere. Ricorda che un 1.90   è troppo rischioso .
 
-        <br> canale  1 :<a  href="https://tiny.one/matvf1ua" target="_blank"> https://tiny.one/matvf1ua</a>
+        <br> canale  1 : <a  href="https://tiny.one/matvf1ua" target="_blank"> https://tiny.one/matvf1ua</a>
 
         <br> canale 2 : <a href="https://tiny.one/matvf2ua" target="_blank"> https://tiny.one/matvf2ua</a>
 
-       <br> canale 3:
+       <br> canale 3 : <a href="https://tiny.one/matvf3ua" target="_blank"> https://tiny.one/matvf3ua</a>
+
+       <br> canale mata : <a href="https://tiny.one/matvmtv" target="_blank"> https://tiny.one/matvmtv</a>//acestream://493cdbeb9463e19bb2ec72e60357d60072e3f908
+       
+
+
+
       </miki>
     </span>
     <br>
@@ -396,11 +402,18 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 
 
+                
+
                  <select id="commentovaloreTesto" name="valore" class="custom-select custom-select-sm" >
-                   <option value="1000">1000 sicuro</option>
-                   <option value="-1" selected>NO Good </option>
-                   <option value="100">Da analizare</option>
-                 </select></div>
+                   <option value="1000">Prima Scelta</option>
+                   <option value="100">Seconda SCelta</option>
+                   <option value="10">Da Analizzare</option>
+                   <option value="-1" selected>Scartare !! </option>
+                 </select>
+
+
+
+               </div>
             
             </div>
             <div class="form-group row">

@@ -194,9 +194,10 @@ defined('BASEPATH') OR exit('No direct script access allowed');
     
       <div class="row">
         <div class="col-md-12">
-          <h2>Bilanciamento: 1 </h2>
-          <?php echo "testo"; ?><br>
-          <?php echo $Commenti; ?>
+          <h2>Analisi :  </h2>
+          <?php  echo $analisi ;  ?>
+
+       
         </div>
       </div>
       <hr>
@@ -206,8 +207,9 @@ defined('BASEPATH') OR exit('No direct script access allowed');
         <div class="row">
           <div class="col-md-12">
             <h2>Bilanciamento: 2 </h2>
-            <?php echo $RischioTesto; ?><br>
-            <?php echo $Rischio1; ?>
+
+            
+            
           </div>
         </div>
         <hr>
@@ -217,8 +219,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
           <div class="row">
             <div class="col-md-12">
               <h2>Bilanciamento: 3 </h2>
-              <?php echo $RischioTesto; ?><br>
-              <?php echo $Rischio2; ?>
+            
             </div>
           </div>
           

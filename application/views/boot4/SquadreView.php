@@ -334,7 +334,9 @@ defined('BASEPATH') OR exit('No direct script access allowed');
   
   <div id="tabs-3">
       <div>   
-        
+
+        <img src="./image/Altre/SerieA.png" width="5%" height="5%">
+
           <!-- fine   invio tutti i dati  -->
          <div >       Squadre gia inserite    <i class="fab fa-deezer"></i>  <?php echo $numeroSquadreA; ?><br>
         <?php echo $squadreA; ?>
@@ -348,6 +350,8 @@ defined('BASEPATH') OR exit('No direct script access allowed');
   
   <div id="tabs-4">
       <div>           
+        <img src="./image/Altre/SerieB.png" width="6%" height="6%">
+
           <!-- fine   invio tutti i dati  -->
          <div >       Squadre gia inserite     <i class="fab fa-deezer"></i> Serie B : <?php echo $numeroSquadreB; ?>       <br>
 

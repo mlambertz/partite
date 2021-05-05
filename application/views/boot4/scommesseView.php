@@ -479,10 +479,13 @@ Pagina creata il <?php  echo date("d/M/Y  G-i-s") ;  ?>
 
 
                  <select id="commentovaloreTesto" name="valore" class="custom-select custom-select-sm" >
-                   <option value="1000">Molto probabile</option>
-                   <option value="-1" selected>Sscartare </option>
-                   <option value="100">poco probabile</option>
-                 </select></div>
+                   <option value="1000">Prima Scelta</option>
+                   <option value="100">Seconda SCelta</option>
+                   <option value="10">Da Analizzare</option>
+                   <option value="-1" selected>Scartare !! </option>
+                 </select>
+
+               </div>
             
             </div>
             <div class="form-group row">

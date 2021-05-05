@@ -1,3 +1,10 @@
+14:23 26 April 2021 (Monday)
+
+TO FIX
+Dentro alla procuedura START  ci sono le date del Campionato Giapponese e Svedese che iniziano a  Febbraio e Marzo
+queste cambieranno negli anni
+
+
 20 March 2021 (Saturday)17:29
 
 https://www.highcharts.com/demo/error-bar
@@ -6,9 +13,6 @@ error bar da implementare
 
 
 01 February 2021 (Monday) 10:03
-
-
-
 
 scommesse vinte
 https://onedrive.live.com/redir?resid=EF01CA831A273FF0%213423&page=Edit&wd=target%28muro%20del%20pianto.one%7C67b92acf-98e8-4d4d-94b0-4bb0bc3a4a54%2F%29&wdorigin=717
