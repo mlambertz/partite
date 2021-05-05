@@ -6,83 +6,23 @@ class Analisi_model  extends CI_Model {
 //   public $id ;
 public function get_ajax_allanalsi()	{
 
+	$start = new DateTime();
+	date_add($start,date_interval_create_from_date_string("-3 days"));
+	$dt =   date_format($start,"Y/m/d");
+
+
 //   $query = $this->db->get('commenti',100 );
 		
-		$query = $this->db->query("SELECT * FROM schedine.analisi where data > curdate()-interval 25 day");                
-		$val =         $query->result_array();
-		$num =      $query->num_rows(); // numero di eventi
-		echo       json_encode($val );
+		$query = $this->db->query("   SELECT * FROM schedine.Genius as g  right join analisi as a on  a.note = g.idGenius having data >='{$dt}' ");                
+		return      $query->result_array();
 	
 	}
 
-public function get_last_ten_entries($like = null ) {
-
-//   $query = $this->db->get('commenti',100 );
 
 
-	if (!is_null($like) ) {
-
-		$sql ="select
-
-				pronostici.evento , 
-				CONCAT('evento del: ',pronostici.data) , 
-				CONCAT('<input id=',pronostici.idnew_table, 'sq1  type=number   placeholder=', IFNULL(Risutalti.SquadraA, 'x'),'   maxlength=3 ></input>'),
-				CONCAT('<input id=',pronostici.idnew_table, 'sq2  type=number   placeholder=',IFNULL(Risutalti.SquadraB, 'x')  ,'     maxlength=3 ></input>' ),
-				CONCAT('<input id=save mk=',pronostici.idnew_table, '     type=button      value=save></input>' )
-
-				from 
-				schedine.pronostici left join schedine.Risutalti 
-				on pronostici.idnew_table = Risutalti.idnew_table 
-
-				where pronostici.data <= now()    and pronostici.evento like '%" . $like ."%'     order by pronostici.data";
-
-	} else {
-
-		$sql ="select
-
-		pronostici.evento , 
-		CONCAT('evento del: ',pronostici.data) ,
-		CONCAT('<input id=',pronostici.idnew_table, 'sq1  type=number   placeholder=', IFNULL(Risutalti.SquadraA, 'x'),'   maxlength=3 ></input>'),
-		CONCAT('<input id=',pronostici.idnew_table, 'sq2  type=number   placeholder=',IFNULL(Risutalti.SquadraB, 'x')  ,'     maxlength=3 ></input>' ),
-		CONCAT('<input id=save mk=',pronostici.idnew_table, '     type=button      value=save></input>' )
-
-		from 
-		schedine.pronostici left join schedine.Risutalti 
-		on pronostici.idnew_table = Risutalti.idnew_table 
-
-		where pronostici.data < now() +1 
-		order by pronostici.data ";
-
-	}
 
 
-	if ($like == 'assenti')  {
 
-		$sql ="select
-
-		pronostici.evento , 
-
-		CONCAT('evento del: ',pronostici.data) , 
-
-		CONCAT('<input id=',pronostici.idnew_table, 'sq1  type=number   placeholder=', IFNULL(Risutalti.SquadraA, 'x') ,'   maxlength=3 ></input>') as A,
-		CONCAT('<input id=',pronostici.idnew_table, 'sq2  type=number   placeholder=',IFNULL(Risutalti.SquadraB, 'x')  ,'     maxlength=3 ></input>' ) as B ,
-		CONCAT('<input id=save mk=',pronostici.idnew_table, '     type=button      value=save></input>' )
-
-		from 
-		schedine.pronostici left  join schedine.Risutalti 
-		on pronostici.idnew_table = Risutalti.idnew_table 
-
-		where pronostici.data < now() +1  and Risutalti.SquadraA is null 
-		order by pronostici.data ";
-
-	}
-
-// echo $sql;
-
-	$query = $this->db->query($sql);
-//console.log(a ); 
-	return $query->result_array();
-}
 public function delete(){
 
 	$this->db->delete('analisi',  array('idanalisi' =>  $_GET['id']));
@@ -145,18 +85,6 @@ public function insert_analisi_ajax( ) {
 
 
 
-public function insert_Risutalti_ajax( $sq1 ,$sq2 , $id ) {
-
-	$this->SquadraA  	= $sq1;
-	$this->SquadraB  	= $sq2;
-	$this->idnew_table  = $id ;
-	$this->data  		= date('Y-m-d H:i:s') ; 
-
-	$this->db->insert('Risutalti', $this);
-
-	echo " inseriti  "  . $id ;
-
-}
 
 
 

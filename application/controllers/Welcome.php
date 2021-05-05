@@ -3,6 +3,9 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 error_reporting(E_ERROR | E_WARNING );
 
 class Welcome extends CI_Controller {
+
+
+	
 	public $squadre ;
 	
 	public function index()
@@ -1875,7 +1878,7 @@ public	function saveDatabase()
 			{
 
 				$prefs = array(
-        'tables'        => array('Grafico','Main','Matrice','Genius','analisi','commenti','config','conversione','PowerSquadra','pronostici','RisDiretta','Risutalti','Scommesse','squadre','Storico'),   // Array of tables to backup.
+        'tables'        => array('Grafico','Main','Matrice','Genius','analisi','commenti','config','conversione','PowerSquadra','pronostici','RisDiretta','Scommesse','squadre','Storico'),   // Array of tables to backup.
         'ignore'        => array(),                     // List of tables to omit from the backup
         'format'        => 'txt',                       // gzip, zip, txt
         'filename'      => 'bkp_SchedineDb.sql',              // File name - NEEDED ONLY WITH ZIP FILES

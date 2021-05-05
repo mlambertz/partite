@@ -84,8 +84,6 @@ public function get_config_value($value=''){
 
 public function set_config_squadre($sq , $squadra1, $squadra2){
 
-
-
   $this->db->trans_start(); 
    $this->db->query(" insert into `schedine`.`config` (`parametro`,`squadraDiretta`,`squadraStanley`) values('{$sq}','{$squadra1}','{$squadra2}') ;  ");   
   $this->db->trans_complete();

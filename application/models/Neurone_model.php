@@ -51,28 +51,7 @@ if (!is_null($like) ) {
 	}
 
 
-	if ($like == 'assenti')  {
-
-		$sql ="select
-
-		pronostici.evento , 
-
-		CONCAT('evento del: ',pronostici.data) , 
-
-		CONCAT('<input id=',pronostici.idnew_table, 'sq1  type=number   placeholder=', IFNULL(Risutalti.SquadraA, 'x') ,'   maxlength=3 ></input>') as A,
-		CONCAT('<input id=',pronostici.idnew_table, 'sq2  type=number   placeholder=',IFNULL(Risutalti.SquadraB, 'x')  ,'     maxlength=3 ></input>' ) as B ,
-		CONCAT('<input id=save mk=',pronostici.idnew_table, '     type=button      value=save></input>' )
-
-		from 
-		schedine.pronostici left  join schedine.Risutalti 
-		on pronostici.idnew_table = Risutalti.idnew_table 
-
-		where pronostici.data < now() +1  and Risutalti.SquadraA is null 
-		order by pronostici.data ";
-
-	}
-
-
+	
 
 	$query = $this->db->query($sql);
 //console.log(a ); 
