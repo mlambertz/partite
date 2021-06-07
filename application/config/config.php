@@ -422,7 +422,7 @@ $config['cookie_httponly'] 	= FALSE;
 |          for backwards compatibility purposes!
 |
 */
-$config['standardize_newlines'] = FALSE;
+$config['standardize_newlines'] = true;
 
 /*
 |--------------------------------------------------------------------------
