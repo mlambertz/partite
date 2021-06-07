@@ -46,7 +46,8 @@ class Squadre extends CI_Controller {
 		$top =  array('Squadra'	, 'Campionato',' Giocate ' , '- Last5 / max(15) - ' , '- Last10 / max(30)-'		);
 		$this->table->set_heading($c100 );
 		$this->load->database();
-		$this->load->model('Squadre_model','squadre');		
+		$this->load->model('Squadre_model','squadre');	
+			
 		$weakTeam =$this->squadre->ViewSquadre();	
 
 		$data['squadre'] 			=  $this->table->generate($weakTeam[0]);

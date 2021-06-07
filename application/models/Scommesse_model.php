@@ -290,7 +290,7 @@ if (     preg_match($pattern, $like   )   ){
    left  JOIN
     schedine.analisi ON pronostici.note = analisi.note
     where   
-    pronostici.data >=curdate()  and pronostici.evento like '%{$like}%'  order by pronostici.data  asc limit {$limit}  ;  ";
+    pronostici.data >=curdate()  and pronostici.evento like '%{$like}%'  order by pronostici.evento  asc , data asc  limit {$limit}  ;  ";
 
 }
 //

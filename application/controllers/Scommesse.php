@@ -265,12 +265,16 @@ private function AggiornaSquadra($squadra){
 	if (!strcasecmp($squadra,"Lille"))      { 		$squadra ="Lilla";	}
 	if (!strcasecmp($squadra,"Manchester United Fc")){	$squadra ="Manchester Utd";	}	
 	if (!strcasecmp($squadra,"Real Betis")){	$squadra ="Betis";	} 
+	if (!strcasecmp($squadra,"Varbergs Bois")){	$squadra ="Varbergs";	} 
+
+
+	
 		
 
 	$dati = new stdClass;	  
 
 
-
+	$dati->Nomesquadra ="xx";
 	$dati->Giocate 		=0; // $sq1[0]['giocate'];
 	$dati->Vittorie 	=0; // $sq1[0]['VittorieTotali'];
 	$dati->Perse 		=0; // $sq1[0]['PerseTotali'];
@@ -722,10 +726,45 @@ if ($sqA_future==="AAA" and $sqB_future==="BBB"){
 
 } 	
 
+if ($sqA_future==="PowerA"   ){
+	$ret =null ; // caso specilael
+	if ( $region==="J1"){ 
+
+		$ret[]= array(  "segno"=>$this->segno1,	 "scelta" => "PowerA");
+
+	} else 
+	{
+		$ret[]= array(  "segno"=>$this->segno1,	 "scelta" => "PowerA");
+
+
+	}
+
+}
+
+
+if (  $sqB_future==="PowerB"){
+	$ret =null ; // caso specilael
+	if ( $region==="J1"){ 
+
+		$ret[]= array(  "segno"=>$this->segno2,	 "scelta" => "PowerB");
+
+	} else 
+	{
+		$ret[]= array(  "segno"=>$this->segno2,	 "scelta" => "PowerB");
+
+
+	}
+
+}
+
+
+
+	// powerA e powerB
+
 	if ($sqA_future==="PowerA" && $sqB_future==="PowerB"){
 		$ret =null ; // caso specilael
 		if ( $region==="J1"){ 
-			$ret[]= array(  "segno"=>$this->dc12,	 "scelta" => "WinP3P3BJ1");
+			$ret[]= array(  "segno"=>$this->segnoGG,	 "scelta" => "WinGGP3P3B");
 
 		} else 
 		{
@@ -736,6 +775,7 @@ if ($sqA_future==="AAA" and $sqB_future==="BBB"){
 
 	}
 
+	
 
 
 	if (  $sqA_check4  ==="H_AOver25"  &&  $sqB_check4==="H_BOver25" )	{
@@ -754,6 +794,14 @@ if ($sqA_future==="AAA" and $sqB_future==="BBB"){
 	}
 
 
+	
+
+	if (  $sqA_check3  ==="HMediaGG_A"  &&  $sqB_check3==="HMediaGG_B" )	{
+
+		$ret[]= array(  "segno"=>$this->segnoGG,	 "scelta" => "GolGolGol");
+
+
+	}
 	
 
 
@@ -840,6 +888,16 @@ private function converti($st){
 
 
 		
+
+
+		case "GolGolGol":
+		$StrValore = "<span class='eviAi'>GGA/GGB/Ov25</span>";
+		break ;
+
+		case "WinGGP3P3B":
+		$StrValore = "<span class='eviAi'>GG/A3/B3</span>";
+		break ;
+
 		
 		case "WinP3P3BJ1":
 		$StrValore = "<span class='evi1'>DC12/A3/B3</span>";
@@ -864,11 +922,11 @@ private function converti($st){
 		break;
 		
 		case "PowerA":
-		$StrValore = "<span class='evi2'>Auto A</span>";
+		$StrValore = "<span class='evi2'>Power A</span>";
 		break;
 
 		case "PowerB":
-		$StrValore = "<span class='evi3'>Auto B</span>";
+		$StrValore = "<span class='evi3'>Power B</span>";
 		break;
 
 		case "xfactor":

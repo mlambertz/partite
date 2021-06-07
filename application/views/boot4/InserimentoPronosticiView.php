@@ -253,7 +253,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
    <option  value="[Italy / Serie A]">[Italy / Serie A]</option>
    <option  value="[Italy / Serie B]">  [Italy / Serie B]</option>
    <option  value="[Japan / J1]">  [Japan / J1]</option>
-   <option  value="[Spagna / Liga]">  [Spagna / LaLiga]</option>
+        <option value='[Spagna / LaLiga]'>[Spagna / LaLiga]</option>
    <option  value="[Svezia / AllSveskan]">  [Svezia / AllSveskan]</option>
 
   </select>
@@ -381,6 +381,12 @@ defined('BASEPATH') OR exit('No direct script access allowed');
       var shi   = Paris.replace("Shimizu S-pulse", "Shimizu S/pulse");
       var verona   = shi.replace("Hellas Verona", "Verona");
       var halm   = verona.replace("Halmstads", "Halmstad"); // squadra Svedese  cambia un s
+
+    //  var halm   = halm.replace("Vicenza", "L.R. Vicenza"); // squadra Svedese  cambia un s
+
+
+      
+
 
       // var bold = k.replace(/\[(.*)\]/g,  tipo );
       var   bold = halm.replace(/\[(.*\/.*)\]/g,  tipo );

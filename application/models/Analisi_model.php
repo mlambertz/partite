@@ -9,11 +9,8 @@ public function get_ajax_allanalsi()	{
 	$start = new DateTime();
 	date_add($start,date_interval_create_from_date_string("-3 days"));
 	$dt =   date_format($start,"Y/m/d");
-
-
-//   $query = $this->db->get('commenti',100 );
 		
-		$query = $this->db->query("   SELECT * FROM schedine.Genius as g  right join analisi as a on  a.note = g.idGenius having data >='{$dt}' ");                
+	$query = $this->db->query("   SELECT * FROM schedine.Genius as g  right join analisi as a on  a.note = g.idGenius having data >='{$dt}' ");                
 		return      $query->result_array();
 	
 	}

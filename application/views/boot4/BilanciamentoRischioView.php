@@ -183,7 +183,10 @@ defined('BASEPATH') OR exit('No direct script access allowed');
               <p><a href="./index.php?/welcome/BilanciamentoRiscio/10">Analisi in base</a> Sono solo e soltanto le squadre che hai dato nelle voce commento un voto da 0 a 100 , il codice 10 significa che prende in considerazione quelle <b>al di sopra del valore 10 </b> ed esclude quelle al di sotto che ritiene poco probabili.       </p>
             </div>
       </div>
-      <div class="container">       <p><a href="./index.php?/welcome/BilanciamentoRiscio/10">Analisi in base 100 </a> <a href="./index.php?/welcome/BilanciamentoRiscio/1000">Analisi in base 1000 </a>Sono solo e soltanto le squadre che hai dato nelle voce commento un voto da 0 a 100 , il codice 10 significa che prende in considerazione quelle <b>al di sopra del valore 10 </b> ed esclude quelle al di sotto che ritiene poco probabili.       </p>
+      <div class="container">       <p>
+
+        <a href="./index.php?/welcome/BilanciamentoRiscio/data">Analisi in base 1000  per <a href="./index.php?/welcome/BilanciamentoRiscio/data">data e con i Migliori quote</a>
+        <a href="./index.php?/welcome/BilanciamentoRiscio/10">Analisi in base 100 </a> <a href="./index.php?/welcome/BilanciamentoRiscio/1000">Analisi in base 1000 </a>Sono solo e soltanto le squadre che hai dato nelle voce commento un voto da 0 a 100 , il codice 10 significa che prende in considerazione quelle <b>al di sopra del valore 10 </b> ed esclude quelle al di sotto che ritiene poco probabili.       </p>
       <br>
       Cliccando su refresh si mescolano i vari elementi shuffle()
       <!-- Example row of columns -->

@@ -156,4 +156,25 @@ public function  set_evento_Storico( $evento , $livello ){
 	
 }
 
+
+
+
+    /*
+      Roma      03/06/2020
+      TODO:   this
+      Commento  questa funzione cancella eventuali righe bianche doppie 
+      problema tra firefox e chrome
+    */
+    public function cancellaLineeBianche($x){
+      $k  = explode("\n", $x);
+      $z  =null ;
+      foreach ($k as  $value) {
+        # code...
+      if (strlen( $value) > 0){
+        $z .=  $value . "\n";
+      }
+      }
+      return  $z; //stringa
+    }
 }
+
