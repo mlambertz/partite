@@ -421,7 +421,7 @@ function getBrowserName() {
         return browserNames[i];
       }
   var ret =   getBrowserName();
-  if (ret =="Chrome"){
+  if (ret =="Chromexx"){
 
     $("#pdftable").html("ATTENZIONE \n********************* \n Questo Browser non puo essere utilizzato per inserire i risultati vengono caricati molti spazi bianchi \n ************************* \n ATTENZIONE"); 
 
