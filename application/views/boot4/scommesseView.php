@@ -45,6 +45,29 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 <style>
 
 
+  #draggable1,#draggable2 ,#draggable3 ,#draggable4 ,#draggable5,#draggable6 ,#draggable7,#draggable8,#draggable9,#draggable11  {
+
+  
+    background: #2DC307;
+    box-shadow: 2px,2px,2px,aliceblue;
+    background-color: #03a415c7;
+    color: #fff;
+    /* background-color: black; */
+    border-color: #f40909;
+    border-width: auto;
+    border-radius: 4px;
+    padding: 4px;
+    align-content: ;
+    border-width: medium;
+    box-shadow: 5px 5px 5px hsla(143.5, 100%, 50%, 0.8);
+    width: 193px;
+    border-width: 24px;
+    text-align: center;
+  
+
+  }
+
+
   edit { width: 100px; height: 100px; padding: 0.5em; float: left; margin: 10px 10px 10px 0; }
   #droppable { width: 150px; height: 50px; padding: 0.5em; float: left; margin: 10px; }
 
@@ -340,7 +363,7 @@ Pagina creata il <?php  echo date("d/M/Y  G-i-s") ;  ?>
    
 <br>
 
-<span id="draggable1" mk="&test=true"> Usa il test </span>
+
 
 <span id="draggable2" mk="[Francia / Ligue 1]">  [Francia / Ligue 1]</span>
 <span id="draggable4" mk="[Germany / Bunden]">  [Germania / Bundesliga]</span>
@@ -355,7 +378,7 @@ Pagina creata il <?php  echo date("d/M/Y  G-i-s") ;  ?>
 
 <i class="fas fa-file-export"></i>
 
-<a id="QueryCreata" href="" > <i class="fas fa-filter"></i> Lancia Query</a> 
+<a id="QueryCreata" class="btn btn-info" > <i class="fas fa-filter"></i>Esegui filtro </a> 
 
   </div> <!-- /container -->
 
@@ -392,7 +415,7 @@ Pagina creata il <?php  echo date("d/M/Y  G-i-s") ;  ?>
 
        <p>doppio click per lo storico  delle partite </p>
      <button class="btn btn-primary"  value="pulisci" id="pulisciUltimiScontri"> 
-      <span class="fa fa-eraser"></span>Pulisci
+      <span class="fa fa-eraser"></span> Pulisci
 
     </button>
 
@@ -404,7 +427,7 @@ Pagina creata il <?php  echo date("d/M/Y  G-i-s") ;  ?>
      <input type="text"   id="UltimiScontri"></input><button id="UtimiScontri" class="btn btn-primary"><span class="fas fa-history"></span> Storico</button>
 
 
-     <button id="UltimiUguali" class="btn btn-primary"><i class="fas fa-equals"></i>Macth Uguali</button>
+     <button id="UltimiUguali" class="btn btn-primary"><i class="fas fa-equals"></i> Match Uguali</button>
       </div>
     </div>
 

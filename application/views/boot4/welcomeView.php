@@ -142,6 +142,11 @@ defined('BASEPATH') OR exit('No direct script access allowed');
          <a target="_risultati" class="nav-link" href="./index.php?/welcome/risInsert"><i class="fas fa-plus"></i> In.to Risultati</a>
        </li>
 
+       <li class="nav-item">
+         <a target="_risultati" class="nav-link" href="./index.php?/calendario"><i class="fas fa-plus"></i> Calendario </a>
+       </li>
+
+
 
 
 
@@ -207,24 +212,26 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
   <h5>I  dati riguardano una vincita per  <?php echo $TotaleVincita; ?></h5>
   <br>
-  <a class="btn btn-primary" href="index.php?/welcome/?filtraData=oggi">Eventi di oggi</a>/
-  <a class="btn btn-primary" href="index.php?/welcome/?filtraData=domani">Eventi di  domani</a>/
-  <a class="btn btn-primary" href="index.php?/welcome/?filtraData=all">Tutti gli eventi</a>/
-  <a class="btn btn-primary" href="index.php?/welcome/?filtraData=ieri">Eventi di ieri</a>/
+  <a class="btn btn-primary" href="index.php?/welcome/?filtraData=oggi">Eventi di oggi</a>
+  <a class="btn btn-primary" href="index.php?/welcome/?filtraData=domani">Eventi di  domani</a>
+  <a class="btn btn-primary" href="index.php?/welcome/?filtraData=all">Tutti gli eventi</a>
+  <a class="btn btn-primary" href="index.php?/welcome/?filtraData=ieri">Eventi di ieri</a>
   <div class="col-auto">
     <div class="form-check mb-2">
-      <div class="alert alert-info" > 
+      <div class="alert alert-danger" > 
       <input class="form-check-input" type="checkbox" id="autoSizingCheck">
       <label class="form-check-label" for="autoSizingCheck">
-        Abilita la modifica dei dati.
+        Abilita la modifica dei dati. Per impedire che vengano cliccati erronmente alcuni valori.
       </label>
       </div>
     </div>
     <span>
-      <miki>Ogni giorno vengono giocate decine e centinaia di partite, concentrati sull'oggi, ma domani ce ne sono anche di  pi&uacuto  , non giocare dopo che sei stanco perchè non riesci a valutare corretamente le partite
+      <miki>Ogni giorno vengono giocate decine e centinaia di partite, concentrati sull'oggi, ma domani ce ne sono anche di  più  , non giocare dopo che sei stanco perchè non riesci a valutare corretamente le partite
         , questo mitico sofwre ti da una mano in questo senso       Il sistema è contro di te rubagli vincendo 2 euro (rosica rosica) che una mega vincita. 20 euro tutti i giorni dono 30 x 20 600 euro al mese .
         Il software è creato anzi di da indicazioni senza sbagliare   sulle partite, più indicate togliendo di mezzo quello che non lo sono e indicando anche delle mix per poter vincere. Ricorda che un 1.90   è troppo rischioso .
 
+
+    <br> <br>  <u>  Canali Televisivi in ligua Ucraina con diretta su partite serie A e Champions. Devi attivare Acestream</u>
         <br> canale  1 : <a  href="https://tiny.one/matvf1ua" target="_blank"> https://tiny.one/matvf1ua</a>
 
         <br> canale 2 : <a href="https://tiny.one/matvf2ua" target="_blank"> https://tiny.one/matvf2ua</a>

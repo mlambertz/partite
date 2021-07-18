@@ -742,7 +742,9 @@ $("#UltimiScontri" ).bind("copy", function(e){
 
 $("#pulisciUltimiScontri").click( "click", function(e) {
 
-	$("#UltimiScontri").val("");
+	$("#UltimiScontri").val(""); // sopra e sotto
+
+	$("#UltimiScontri1").val("");
 
 });
 
@@ -863,8 +865,14 @@ console.info(x );
 				stati inseriti i dati nel field attributo 
 				*/
 				$.post("./index.php?/analisi/ajaxanalisi", {id: va}, function(result){
-				//mk console.log(" coomento >" + result  );
+				console.log(" coomento >" + result  );
 							// converte da jason a ogetto jquery
+
+							if (result != ""){
+
+								
+
+							
 							var data = jQuery.parseJSON(result);
 							//mk console.log ( "elementi " + data.length);
 							numero  = data.length;
@@ -875,7 +883,7 @@ console.info(x );
 
 			//            $(content).appendTo("#commentoTesto");
 					   // updateListing(data[x]);
-					}  
+					}  }
 					
 
 
