@@ -139,6 +139,11 @@ defined('BASEPATH') OR exit('No direct script access allowed');
             <a class="nav-link" href="./index.php?/welcome/risInsert" > <span class="fa fa-bars"></span> In.to Risultati</a>
           </li>
 
+          <li class="nav-item">
+                <a target="_risultati" class="nav-link" href="./index.php?/calendario"><i class="fas fa-plus"></i> Calendario </a>
+              </li>
+
+
 
           <li class="nav-item dropdown">
                   <a class="nav-link dropdown-toggle" href="#" id="dropdown02" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="fa fa-credit-card"></span> Scommesse</a>

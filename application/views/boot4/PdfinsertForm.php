@@ -156,6 +156,9 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
         <a target="_risultati" class="nav-link" href="./index.php?/welcome/risInsert">&nbsp;In.to Risultati</a>
           </li>
+ <li class="nav-item">
+                <a target="_risultati" class="nav-link" href="./index.php?/calendario"><i class="fas fa-plus"></i> Calendario </a>
+              </li>
 
 
 
