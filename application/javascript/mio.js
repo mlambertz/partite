@@ -39,8 +39,8 @@ $( function() {
 		});
 		$( "#Eventi" ).dialog({
 			autoOpen: false,
-			width: 1200,
-			height: 700,
+			width: 720,
+			height: 500,
 			modal: true ,
 			 buttons: [
 			  {

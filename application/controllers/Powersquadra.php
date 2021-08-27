@@ -37,14 +37,21 @@ class Powersquadra extends CI_Controller {
 	}
 
 
+
 	public function getAjaxMach( ){
+		/*
+
+			Devi fare aggiorna DAti altrimenti non funziona 
+		*/
 
 
 		$idMatch = 		$_POST['idMatch'];
 		$idMatch = (isset($_POST['idMatch']))?$_POST['idMatch'] : "Nada";
 
 		$this->load->database();
+
 		$query = $this->db->query(" SELECT  `pronostici`.`SquadraHome` as 'Home'  , `SquadraFuori` as 'Out'   FROM `schedine`.`pronostici` where note ='".$idMatch. "';"); 
+
 		$row = $query->row();
 
 

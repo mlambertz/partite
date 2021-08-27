@@ -164,11 +164,15 @@ class Welcome extends  CI_Controller {
 	 			// resetto 
 	 $this->table->set_template($template2);
 	 /*eventi di oggi */
-	 $c1 =  array('note1', ' evento ',' Data evento ' ,'cod Stanley ',  'segno1','segnox','segno2' , 'segnoGG','NoGol', 'Under25', 'Over25', '1x','2x', '12' , 'Scelta'	);
+	 $c1 =  array('index',' Data ','match' ,'Squadra H ',  'Squadra Out' ,'Campionato'	);
+
 	 $day=0 ;
-	 //$day= 	$_POST['days'];
-	 $Eventi =	$this->genius->Eventi($day);	
+	// $day= 	$_POST['days'];
+	 $Eventi =	$this->genius->ProssimiPartite(10);	
 	 $this->table->set_heading($c1 );
+
+
+
 	 $data['eventiOggi'] =  $this->table->generate($Eventi[0]);
 	 $data['eventiNumero'] = " - " . $Eventi[1]	;
 	 $data['eventiGiorni'] = " - " . $Eventi[2]	;
@@ -189,7 +193,9 @@ class Welcome extends  CI_Controller {
 	 $data['SquadreOver25Numero']= "num: ". $StrongTeam[1] ;
 	  $c4 =  array('Squadra TT ', ' Campionato ',' L5 ' ,'L10 ',  'Match','Data','Ore',' Home' , 'Out', 	'Edit','1','X','2' , 'GG','NoGol',  'Over25','Under25', 'DC1X','DC2X', 'DC12' , 'Scelta');
 	  $this->table->set_heading($c4 );
+
 	 $weakTeam =	$this->genius->matchPromettenti();	
+
 	 $data['SquadreDeboli'] =  $this->table->generate($weakTeam);	
 	 $data['SquadreDeboliTesto']= "Sono le squadre piu forte  dei campionati: " ;
 	 $this->load->model('Squadre_model','squadre');
@@ -1284,6 +1290,8 @@ public function ajax_nomesquadra(){
 	 $this->cfg->set_config_value("squadraMax",$x,"numero incrementale squadra");	
 }
 public function changeMoney(  $number ){ 
+
+	return $number ;
 // Italian national format with 2 decimals`
 	$fmt = new NumberFormatter( 'de_DE', NumberFormatter::CURRENCY );
 return  $fmt->formatCurrency($number, "EUR")."\n";

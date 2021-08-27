@@ -108,6 +108,11 @@ defined('BASEPATH') OR exit('No direct script access allowed');
            <a target="_blank" class="dropdown-item" href="./index.php?/Risultati" aria-hidden="true" > <span class="fa fa-table"></span> Risultati</a>
 
 
+        
+
+           <a target="_blank" class="dropdown-item" href=" https://www.diretta.it/calcio/norvegia/eliteserien/risultati/" aria-hidden="true" target="_blank" > <span class="fa fa-table"></span>Norvegia Elite Serien.</a>
+
+
            <a target="_blank" class="dropdown-item" href="https://www.sofascore.com/it/" aria-hidden="true" target="_blank" > <span class="fa fa-table"></span> Ris. Sofascore.</a>
 
 
@@ -465,6 +470,8 @@ defined('BASEPATH') OR exit('No direct script access allowed');
     <?php echo $eventiOggi; ?>
   </div>
 </div>
+
+
 <!-- Dialog Forti debogli -->
 <div id="FortiDeboli"  title="Lista Squadri Forti e deboli">
   <a href="index.php?/Squadre"> <button><i class="fa fa-plus-circle" aria-hidden="true"></i> Aggiungi</button></a>

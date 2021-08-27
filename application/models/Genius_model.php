@@ -2,16 +2,54 @@
 defined('BASEPATH') OR exit('No direct script access allowed');
 class Genius_model  extends CI_Model {
 	const DATA_ANALISI_PARTITE = '2020-09-01';  // variabile settaggio campionato 
+
+
+
+
+	public function ProssimiPartite( $day = 4 ){
+
+	$res=NULL ;
+	$sql = NULL ;
+	$this->load->database();
+	
+
+	$sql  =" SELECT * FROM schedine.Calendario where data >= curdate() and  data  < DATE_ADD(curdate(),INTERVAL '{$day}' DAY)   order by data asc limit 15 ; " ;		
+
+	$risultatoObj  =   $this->db->query($sql); // $data included 3 param and binding & query to db
+	if ( isset($risultatoObj) ){		
+
+			$res[0] =  $risultatoObj->result_array();
+			$res[1] = $risultatoObj->num_rows();
+			$res[2] =  $day ." giorni fa ";
+			return $res ;
+		}
+	
+	return $res ;
+
+
+
+
+	}
+
+
+
 	public function matchPromettenti(){
 		$ret = NULL  ;          
 		$sql = NULL ;
 		$this->load->database();
-		$sql  ="DROP TABLE IF EXISTS mk " ;
-		$this->db->query($sql); 
-		$sql = "CREATE TEMPORARY TABLE  mk as select * from TopTeam as t   inner  join  pronostici as p on t.Squadra = p.SquadraHome where  p.data >= curdate()  and t.last5 > 8 
+
+		$this->db->query("drop table if exists mk ");
+
+		
+
+		$sql = " CREATE TEMPORARY TABLE  mk as select * from TopTeam as t   inner  join  pronostici as p on t.Squadra = p.SquadraHome where  p.data >= curdate()  and t.last5 > 8 
 		union
 		select * from TopTeam as t   inner  join  pronostici as p on t.Squadra = p.SquadraFuori where  p.data >= curdate()  and t.last5 > 8 ; ";
+
+
 		$this->db->query($sql); 
+
+		
 		$sql = "select Squadra, Campionato, Last5 , Last10, mk.evento  , data ,time, SquadraHome ,SquadraFuori , concat('<span class=\'edit\'   mk=',  note,'></span> &nbsp;')   ,            
 		concat('<evento mk=id=', idnew_table ,'&seg=1>',segno1,'</evento>' ) , 
 		concat('<evento mk=id=', idnew_table ,'&seg=x>',segnox,'</evento>' ) , 
@@ -564,6 +602,7 @@ class Genius_model  extends CI_Model {
 		where pronostici.data = '".$dt . "'
 		order by schedine.pronostici.data asc ";
 		break;
+
 		case 'domani':
 		$start = new DateTime();
 		date_add($start,date_interval_create_from_date_string("+1 days"));
@@ -591,6 +630,7 @@ class Genius_model  extends CI_Model {
 		where pronostici.data = '".$dt . "'
 		order by schedine.pronostici.data asc ";
 		break;
+
 		case 'scegli':
 	# code...
 		$sql ="Select 
@@ -617,6 +657,7 @@ class Genius_model  extends CI_Model {
 		ON pronostici.note= Genius.evento where pronostici.data >= now()
 		order by schedine.pronostici.data asc";
 		break;
+
 		case 'bilanciamentoRischio100':
 		$sql ="Select 
 				CONCAT('<a class=\'cancella\'  href=\'index.php?/welcome/deleteScelte?id=', pronostici.note,'\' ></a>&nbsp; '),
@@ -637,6 +678,7 @@ class Genius_model  extends CI_Model {
 				inner join 				Genius      				ON pronostici.note= Genius.evento       
 				where pronostici.data >= curdate() and analisi.calcolo > 50";
 		break;
+
 		case 'bilanciamentoRischio1000':
 		$sql ="Select 
 		CONCAT('<a class=\'cancella\'  href=\'index.php?/welcome/deleteScelte?id=', pronostici.note,'\' ></a>&nbsp; '),
@@ -657,6 +699,7 @@ class Genius_model  extends CI_Model {
 		inner join 				Genius      				ON pronostici.note= Genius.evento       
 		where pronostici.data >= curdate() and analisi.calcolo =1000 limit 10";
 		break;
+
 		 case 'bilanciamentoRischioXdata':
 		$sql ="Select 
 		CONCAT('<a class=\'cancella\'  href=\'index.php?/welcome/deleteScelte?id=', pronostici.note,'\' ></a>&nbsp; '),
@@ -677,6 +720,7 @@ class Genius_model  extends CI_Model {
 		inner join 				Genius      				ON pronostici.note= Genius.evento       
 		where pronostici.data >= curdate() and analisi.calcolo =1000    order by Genius.add  desc  limit 8 ";
 		break ;
+
 		case 'all':
 		$start = new DateTime();
 		date_add($start,date_interval_create_from_date_string("14 days"));
@@ -704,6 +748,7 @@ class Genius_model  extends CI_Model {
 		where pronostici.data >= now()
 		order by schedine.pronostici.data asc ";	
 		break;
+
 		default:
 	# code...
 		$sql ="Select 
@@ -788,6 +833,7 @@ class Genius_model  extends CI_Model {
 	}
 	return $ret  ;
 	}
+
 	public function listaEventi( $days= null ){
 	/*
 	nb miki  prodotto non somma
@@ -803,52 +849,19 @@ class Genius_model  extends CI_Model {
 	$res =  $query->result_array();
 	return $res  ;
 	}
-	public function Eventi( $days = null    ){
-	/*
-	nb miki  prodotto non somma
-	*/
-	if ($days== null ){
-		$oggi = date ('Y-m-d')  ;
-	} else  {
-		$oggi = $days;
-	}
-	//print_r( $days)  ;
-	$sql ="Select    
-	CONCAT('<span class=edit mk=',  note,'></span> &nbsp;')
-	,data,
-	pronostici.evento ,
-	note as Stanley,
-	concat('<evento mk=id=', idnew_table ,'&seg=1>',segno1,'</evento>' ) , 
-	concat('<evento mk=id=', idnew_table ,'&seg=x>',segnox,'</evento>' ) , 
-	concat('<evento mk=id=', idnew_table ,'&seg=2>',segno2,'</evento>' ) ,
-	concat('<evento mk=id=',idnew_table ,'&seg=segnoGG>',segnoGG,'</evento>' ) , 
-	concat('<evento mk=id=',idnew_table ,'&seg=segnoNoGol>',segnoNoGol,'</evento>' ) , 
-	concat('<evento mk=id=',idnew_table ,'&seg=segnoUO2>',segnoUO2,'</evento>' ) , 
-	concat('<evento mk=id=',idnew_table ,'&seg=segnoUnder25>',segnoUnder25,'</evento>' ) , 
-	concat('<evento mk=id=',idnew_table ,'&seg=dc1x>',dc1x,'</evento>' ) , 
-	concat('<evento mk=id=',idnew_table ,'&seg=dc2x>',dc2x,'</evento>' ) , 
-	concat('<evento mk=id=',idnew_table ,'&seg=dc12>',dc12,'</evento>' ) , 
-	icon 
-	from    
-	schedine.pronostici
-	left JOIN
-	schedine.Genius ON pronostici.note = Genius.evento
-	where data= '" . $oggi . "'"  ;
-	// ottengo il valore che cercavo 
-	$query = $this->db->query( $sql );
-	$res[0] =  $query->result_array();
-	$res[1] = $query->num_rows();
-	$res[2] =  $days  ."giorni fa ";
-	return $res  ;  
-	}
-	/*
-	scelto un evento mi calcoloca la somma 
-	valore e aggiunge le quote 
-	se clicco su  segnox1  mi fa la somma di quel valore piu
-	e mi fa una tabbela sommatoria 
-	*/
-	public function add_elementi( )
-	{
+
+
+	
+
+
+/*
+scelto un evento mi calcoloca la somma 
+valore e aggiunge le quote 
+se clicco su  segnox1  mi fa la somma di quel valore piu
+e mi fa una tabbela sommatoria 
+*/
+public function add_elementi( )
+{
 		$id =       $_GET['id'];
 		$segno =    $_GET['seg']; 
 		switch ($segno) {

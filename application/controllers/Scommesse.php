@@ -91,15 +91,15 @@ foreach ($query as  $value) {
 	$ShortEvento = str_replace("[Champion / Champ]", "[Champ] ", $ShortEvento);
 
 
-	$ShortEvento = str_replace("[Francia / Ligue 1]", "[L1] ", $ShortEvento);
-	$ShortEvento = str_replace("[Inghilterra / Premier League]", "[PL] ", $ShortEvento);
-	$ShortEvento = str_replace("[Italy / Serie A]", "[SA] ", $ShortEvento);
-	$ShortEvento = str_replace("[Italy / Serie B]", "[SB] ", $ShortEvento);
-	$ShortEvento = str_replace("[Spagna / Liga]", "[Liga]", $ShortEvento);
-	$ShortEvento = str_replace("[Svezia / AllSveskan]", "[AllSveskan]", $ShortEvento);
-	$ShortEvento = str_replace("[Germany / Bunden]", "[Bunden] ", $ShortEvento);
-	$ShortEvento = str_replace("[Giappone / Giappone 1]", "[J1] ", $ShortEvento);	
-	$ShortEvento = str_replace("[Japan / J1]", "[J1] ", $ShortEvento);		
+	$ShortEvento = str_replace("[Francia / Ligue 1]", "<a href='https://www.diretta.it/calcio/francia/ligue-1/'>[L1]</a> ", $ShortEvento);
+	$ShortEvento = str_replace("[Inghilterra / Premier League]", "<a href='https://www.diretta.it/calcio/inghilterra/premier-league/'>[PL]</a> ", $ShortEvento);
+	$ShortEvento = str_replace("[Italy / Serie A]", "<a target='a' href='https://www.diretta.it/serie-a/'> [SA]</a> ", $ShortEvento);
+	$ShortEvento = str_replace("[Italy / Serie B]", " <a target='_blank' hre='https://www.diretta.it/serie-b/ ' >[SB] </a>", $ShortEvento);
+	$ShortEvento = str_replace("[Spagna / Liga]", "<a target='_blank' hre=' https://www.diretta.it/calcio/spagna/laliga/' >[Liga]</a>", $ShortEvento);
+	$ShortEvento = str_replace("[Svezia / AllSveskan]", "<a target='_blank' hre='https://www.diretta.it/calcio/svezia/allsvenskan/ ' >[AllSveskan]</a>", $ShortEvento);
+	$ShortEvento = str_replace("[Germany / Bunden]", "<a target='_blank' hre='https://www.diretta.it/calcio/germania/bundesliga/ ' >[Bunden] </a>", $ShortEvento);
+	$ShortEvento = str_replace("[Giappone / Giappone 1]", "<a target='_blank' hre='https://www.diretta.it/calcio/giappone/j1-league/' >[J1]</a> ", $ShortEvento);	
+	$ShortEvento = str_replace("[Japan / J1]", "<a target='_blank' hre='https://www.diretta.it/calcio/giappone/j1-league/' >[J1] </a>", $ShortEvento);		
 	
 	$value['evento'] = $ShortEvento;
 	         

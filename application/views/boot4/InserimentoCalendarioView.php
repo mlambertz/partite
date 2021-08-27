@@ -71,7 +71,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
   </head>
     <body>
 
-      <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+    <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
           <a class="navbar-brand" href="#">Scommesse</a>
 
           <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarsExampleDefault" aria-controls="navbarsExampleDefault" aria-expanded="false" aria-label="Toggle navigation">
@@ -177,7 +177,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
           <button id="SearchTeamData"   class="btn btn-outline-success my-2 my-sm-0" type="submit">Search</button>
           </form>
           </div>
-      </nav>
+    </nav>
  <ol class="breadcrumb">
       <li class="breadcrumb-item"><a href="#">Home</a></li>
       <li class="breadcrumb-item"><a href="#">Dati</a></li>
@@ -200,15 +200,15 @@ defined('BASEPATH') OR exit('No direct script access allowed');
     <!-- Example row of columns -->
         <div class="row">
            <div class="col-md-3">
-                  <h5>Foto 1</h5>
+                  <h5></h5>
                  
-                <img src=""  alt="foto 2018/2019"class="img-thumbnail" > 
-                
+                <img src="./image/Calendario1.png"  alt="foto 2018/2019" class="img-thumbnail" > 
           </div>
           <div class="col-md-9">
-            <h5>Calendario </h5>
+            <h5>Squadre Italiane  </h5>
          
-             Vengono aggiunti i calendari, cercandodi massimizzare il numero di eventi da inserire , quindi +"add" li aggiunge e "insert" li mette in blocco. 
+             Vengono aggiunti i calendari, cercandodi massimizzare il numero di eventi da inserire , quindi +"add" li aggiunge e "insert" li mette in blocco.                 <a href="./image/Calendario1.png">dettaglio</a>
+
               
                       </div>
         </div>
@@ -219,12 +219,46 @@ defined('BASEPATH') OR exit('No direct script access allowed');
     <div class="row">
        <div class="col-md-3">
               <h5></h5>
-        <img  src="" class="img-thumbnail" alt="foto 2020" >  
-            
+        <img src="./image/Calendario2.png"  alt="foto 2018/2019" class="img-thumbnail" >             
       </div>
       <div class="col-md-9">
-        <h5></h5>     
-  
+        <h5>Squadre Giapponesi</h5>     
+  le squadre Giapponesi hanno un nome G-Osaka che viene cambiato in auto 
+
+  <a href="./image/Calendario2.png">GOsaka.</a>
+        </div>
+    </div>  
+  </div> <!-- /container -->
+
+  <div class="container">
+    <!-- Example row of columns -->
+    <div class="row">
+       <div class="col-md-3">
+              <h5></h5>
+        <img src="./image/Calendario3.png"  alt="foto 2018/2019" class="img-thumbnail" >             
+      </div>
+      <div class="col-md-9">
+        <h5>Passaggio 1</h5>     
+
+  le squadre Giapponesi hanno un nome G-Osaka che viene cambiato in auto 
+
+  <a href="./image/Calendario3.png">Dettaglio.</a>
+        </div>
+    </div>  
+  </div> <!-- /container -->
+
+  <div class="container">
+    <!-- Example row of columns -->
+    <div class="row">
+       <div class="col-md-3">
+        <img src="./image/Calendario4.png"  alt="foto 2018/2019" class="img-thumbnail" >             
+      </div>
+      <div class="col-md-9">
+        <h5>Passaggio 2</h5>
+  vengono inserite tutti gli insert che ci servono da mettere nel datbase, siccome per 
+  inserrili con il lock in lock out e per vedere problemi.  
+
+  <a href="./image/Calendario4.png">Dettaglio.</a>
         </div>
     </div>  
   </div> <!-- /container -->
@@ -255,10 +289,11 @@ defined('BASEPATH') OR exit('No direct script access allowed');
                 <option value="2018" >2018</option>
                 <option value="2019" >2019</option>
                 <option value="2020" >2020</option>
-                <option value="2021" selected="selected" >2021</option>
+                <option value="2021" selected >2021</option>
                 <option value="2022" >2022</option>
               </select>
               Giornata:<input type="number" id="Giornata"  min=1 max =50 name="partitaId" class="Giornata" size=3>
+              Attenzione , quando premi il tasto prepara viene incrementato di 1 la giornata.
                   
               <table>
                 <thead>  
