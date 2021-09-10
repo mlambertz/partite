@@ -164,7 +164,7 @@ if ( strlen($squadraA)>25  ) {
 			// fix  G-Osaka  invece di G/Osaka
 			// fix  C-Osaka  invece di c/Osaka
 
-			//  TODO fix me 
+			//  TODO fix me   ggg
 	
 	if(  trim($nome->sq_nome)=== trim($squadraB) ) {
 

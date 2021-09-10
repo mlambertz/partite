@@ -6,14 +6,14 @@ class Genius_model  extends CI_Model {
 
 
 
-	public function ProssimiPartite( $day = 4 ){
+	public function ProssimiPartite( $day = 3 ){
 
 	$res=NULL ;
 	$sql = NULL ;
 	$this->load->database();
 	
 
-	$sql  =" SELECT * FROM schedine.Calendario where data >= curdate() and  data  < DATE_ADD(curdate(),INTERVAL '{$day}' DAY)   order by data asc limit 15 ; " ;		
+	$sql  =" SELECT * FROM schedine.Calendario where data >= curdate() and  data  < DATE_ADD(curdate(),INTERVAL '{$day}' DAY)   order by data asc limit 45 ; " ;		
 
 	$risultatoObj  =   $this->db->query($sql); // $data included 3 param and binding & query to db
 	if ( isset($risultatoObj) ){		

@@ -256,6 +256,8 @@ defined('BASEPATH') OR exit('No direct script access allowed');
               <input type="submit" name="invia">
             </form>
       Ti ricorda gli ultimi elementi inseriti in   quella campionato      <?php  echo $sqlresult; ?>
+  
+
   <?php  echo $ultimiElementiINseriti ;  ?>
 
 

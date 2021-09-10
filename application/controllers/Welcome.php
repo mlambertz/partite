@@ -750,9 +750,12 @@ echo $val;
 	$web =	$this->table->generate($ultimiRisultati);	
 	$data['ultimiElementiINseriti']=$web;	
 	$web =$this->risultati->risultatiDoppi($campionato);
+
+
 	$c0 =  array('Gi.ta',  'Teams');
 	$this->table->set_heading($c0 );
 	$webTable = $this->table->generate(  $web );
+	
 	$data['NumeriEventiInGioranta']=$webTable;	
 	$this->load->model('Squadre_model','squadre');		
 	$data['tipologia_squadre']	= $this->squadre->select_drop_menu_squadre();

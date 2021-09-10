@@ -27,7 +27,7 @@ delle squadre
 
 public function select_drop_menu_squadre( ){
 
-  $query = $this->db->query("SELECT distinct squadra_campionato FROM schedine.squadre where squadra_campionato like '%[%'" );
+  $query = $this->db->query("SELECT distinct squadra_campionato FROM schedine.squadre where squadra_campionato like '%[%' " );
   $temparr =  $query->result_array();
 
   // TODO   metti le squadre in ordine  alfabetico  o asc 10:23 15 April 2021 (Thursday)

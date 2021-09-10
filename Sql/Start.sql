@@ -1,4 +1,4 @@
-CREATE DEFINER=`mlambertz`@`localhost` PROCEDURE `START`()
+CREATE DEFINER="mlambertz"@"localhost" PROCEDURE "START"()
 BEGIN  
 drop view TopTeam;
 #crea la vista TopTeam prendendo i dati da PowerSQuadra
@@ -12,7 +12,7 @@ schedine.PowerSquadra where mediaGol > 1.5 order by mediaGol desc ;
 # metto  il nome della squadra fuori casa 
 
 update  pronostici set SquadraFuori = substring(evento,instr(evento,'-')+1 ) ;
-update pronostici set SquadraHome =  mid( evento, instr(evento,']' )+1 , instr(evento," -")-instr(evento,"] " ))  ;
+update pronostici set SquadraHome =  mid( evento, instr(evento,']' )+1 , instr(evento,'-')-instr(evento,']' ))  ;
 update pronostici set SquadraFuori = trim( SquadraFuori) ;
 update pronostici set SquadraHome = trim( SquadraHome) ;
 
@@ -47,7 +47,7 @@ SET
 WHERE
     `parametro` = 'eventi_futuri';
 
-call Storico("Aggiornati i campi procedura Start",null) ;
+call Storico('Aggiornati i campi procedura Start',null) ;
 #resetto tutte quelle che generea il compure 
 
 update squadre  set squadra_valore =0 where squadra_valore =98 ; 
@@ -55,10 +55,10 @@ update squadre  set squadra_valore =0 where squadra_valore =98 ;
 update squadre as s 
   inner join  TopTeam  as   t  on  t.Squadra = s.squadra 
   set  s.squadra_valore = 98
-where  t.Last5 > 9 and t.Last10 >= 15 ;
+where  t.Last5 > 9 ; #and t.Last10 >= 15 ;
 
 
-call Storico("Aggiornati le squadre top team ",null) ;
+call Storico('Aggiornati le squadre top team ',null) ;
 
 
 
