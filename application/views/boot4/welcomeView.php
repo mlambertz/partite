@@ -493,10 +493,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
   </div>
 </div>
 <div class="disponi" >
-  <img width="100px" height="100px" src="./image/Raseone_Horseshoe.png" >
-  <img width="100px" height="100px" src="./image/horseshoe-symbol-label-good-luck-600w-721707436.webp ">
-  <img width="100px" height="100px" src="./image/little-cat-vector.webp" >
-  <img width="180px" height="209px" src="./image/locandina.jpg" >
+
 </div>
 <!-- Dialog history success -->
 <div id="ReportEventi"  title="Risultato:" >

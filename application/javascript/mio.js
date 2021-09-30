@@ -868,9 +868,7 @@ console.info(x );
 				console.log(" coomento >" + result  );
 							// converte da jason a ogetto jquery
 
-							if (result != ""){
-
-								
+							if (result != ""){						
 
 							
 							var data = jQuery.parseJSON(result);
